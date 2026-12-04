@@ -50,7 +50,9 @@ public class TextProductAttributeFieldSettingsDriver
             nameof(TextProductAttributeFieldSettings) + "_Edit",
             async viewModel =>
             {
-                // If the ContentTypePartDefinition is missing, create it assuming that the field belongs to the content type part.
+                // If the ContentTypePartDefinition is missing, create it assuming that the field belongs to the content
+                // type part. It remains null if this is on a reusable content part, so null checks on this property are
+                // still necessary.
                 model.ContentTypePartDefinition ??= (await _contentDefinitionManager.GetTypeDefinitionAsync(model.PartDefinition.Name))?
                     .Parts
                     .First(part => part.PartDefinition.Name == model.PartDefinition.Name);

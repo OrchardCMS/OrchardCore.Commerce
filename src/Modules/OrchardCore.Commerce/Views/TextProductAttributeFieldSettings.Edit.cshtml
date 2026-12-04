@@ -3,8 +3,11 @@
 @using OrchardCore.Commerce.Models
 
 @{
-    var hasPriceVariantsPart = Model.Definition.ContentTypePartDefinition.ContentTypeDefinition.Parts.Any(definition =>
-        definition.PartDefinition.Name == nameof(PriceVariantsPart));
+    // We can only determine this if the field belongs to a content type. This validation won't work on reusable parts,
+    // because then the editor isn't aware of the attached content type and if it has a PriceVariantsPart. Nothing can
+    // be done about that.
+    var hasPriceVariantsPart = Model.Definition?.ContentTypePartDefinition?.ContentTypeDefinition?.Parts?
+        .Any(definition =>  definition.PartDefinition.Name == nameof(PriceVariantsPart)) == true;
 }
 
 <div class="mb-3">
