@@ -82,7 +82,8 @@
                     {
                         <text>｜</text>
                     }
-                    @if (priceDisplaySettings.UseGrossPriceDisplay)
+                    @* If gross price display is enabled, or if both options are disabled because we have to display some price. *@
+                    @if (priceDisplaySettings.UseGrossPriceDisplay || !priceDisplaySettings.UseNetPriceDisplay)
                     {
                         @LocalizationHelpers.FormatPriceWithLabel(HtmlLocalizer, options.Value.GrossPrice, grossTotal)                       
                     }
