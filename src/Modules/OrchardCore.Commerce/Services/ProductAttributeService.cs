@@ -120,7 +120,8 @@ public class ProductAttributeService : IProductAttributeService
 
         return string
             .Join('-', predefinedAttributes.Select(attr => attr.UntypedPredefinedValue).Where(value => value != null))
-            .HtmlClassify();
+            .HtmlClassify()
+            .ToUpperInvariant();
     }
 
     public async Task UpdateInventoryPartFromProductAttributesAsync(ContentItem product)
