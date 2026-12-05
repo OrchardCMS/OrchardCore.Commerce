@@ -18,9 +18,9 @@
     <PackageVersion Include="Lombiq.HelpfulLibraries.Common" Version="13.1.0" />
     <PackageVersion Include="Lombiq.HelpfulLibraries.Refit" Version="13.1.0" />
     <PackageVersion Include="Lombiq.Tests" Version="6.0.1" />
-    <PackageVersion Include="Lombiq.Tests.UI" Version="16.0.1-alpha.3.osoe-1326" />
-    <PackageVersion Include="Lombiq.Tests.UI.AppExtensions" Version="16.0.1-alpha.3.osoe-1326" />
-    <PackageVersion Include="Lombiq.Tests.UI.Shortcuts" Version="16.0.1-alpha.3.osoe-1326" />
+    <PackageVersion Include="Lombiq.Tests.UI" Version="16.0.1-alpha.5.osoe-1168" />
+    <PackageVersion Include="Lombiq.Tests.UI.AppExtensions" Version="16.0.1-alpha.5.osoe-1168" />
+    <PackageVersion Include="Lombiq.Tests.UI.Shortcuts" Version="16.0.1-alpha.5.osoe-1168" />
     <PackageVersion Include="Microsoft.Identity.Web" Version="4.18.0" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageVersion Include="Microsoft.Testing.Extensions.GitHubActionsReport" Version="2.5.3" />
