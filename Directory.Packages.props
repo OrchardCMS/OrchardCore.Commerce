@@ -48,7 +48,10 @@
     <PackageVersion Include="OrchardCore.Templates" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Title" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Workflows.Abstractions" Version="$(OrchardCoreVersion)" />
-    <PackageVersion Include="Refit.Reflection" Version="16.4.0" />
+    <PackageVersion Include="Refit.Reflection" Version="16.4.0" Condition="!Exists($(LombiqHelpfulLibrariesPath))" />
+    <!-- Lombiq.HelpfulLibraries.Refit referenced from source (e.g. in DotNest Tenants Core) can depend on a newer Refit
+         major version than the published package used otherwise. -->
+    <PackageVersion Include="Refit.Reflection" Version="17.0.0" Condition="Exists($(LombiqHelpfulLibrariesPath))" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Stripe.net" Version="51.2.0" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
