@@ -13,10 +13,10 @@
     <PackageVersion Include="GraphQL.SystemTextJson" Version="8.8.5" />
     <PackageVersion Include="HtmlSanitizer" Version="9.2.1039" />
     <PackageVersion Include="Lombiq.Analyzers.OrchardCore" Version="7.0.0" />
-    <PackageVersion Include="Lombiq.HelpfulLibraries.OrchardCore" Version="13.1.0" />
-    <PackageVersion Include="Lombiq.HelpfulLibraries.AspNetCore" Version="13.1.0" />
-    <PackageVersion Include="Lombiq.HelpfulLibraries.Common" Version="13.1.0" />
-    <PackageVersion Include="Lombiq.HelpfulLibraries.Refit" Version="13.1.0" />
+    <PackageVersion Include="Lombiq.HelpfulLibraries.OrchardCore" Version="13.1.1-alpha.0.nest-683" />
+    <PackageVersion Include="Lombiq.HelpfulLibraries.AspNetCore" Version="13.1.1-alpha.0.nest-683" />
+    <PackageVersion Include="Lombiq.HelpfulLibraries.Common" Version="13.1.1-alpha.0.nest-683" />
+    <PackageVersion Include="Lombiq.HelpfulLibraries.Refit" Version="13.1.1-alpha.0.nest-683" />
     <PackageVersion Include="Lombiq.Tests" Version="6.0.1" />
     <PackageVersion Include="Lombiq.Tests.UI" Version="16.0.1-alpha.3.osoe-1326" />
     <PackageVersion Include="Lombiq.Tests.UI.AdminTheme" Version="16.0.1-alpha.3.osoe-1326" />
@@ -48,10 +48,7 @@
     <PackageVersion Include="OrchardCore.Templates" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Title" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Workflows.Abstractions" Version="$(OrchardCoreVersion)" />
-    <PackageVersion Include="Refit.Reflection" Version="16.4.0" Condition="!Exists($(LombiqHelpfulLibrariesPath))" />
-    <!-- Lombiq.HelpfulLibraries.Refit referenced from source (e.g. in DotNest Tenants Core) can depend on a newer Refit
-         major version than the published package used otherwise. -->
-    <PackageVersion Include="Refit.Reflection" Version="17.0.0" Condition="Exists($(LombiqHelpfulLibrariesPath))" />
+    <PackageVersion Include="Refit.Reflection" Version="17.0.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Stripe.net" Version="51.2.0" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
