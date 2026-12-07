@@ -63,17 +63,17 @@ public class TaxShoppingCartEvents : ShoppingCartEventsBase
             line.UnitPrice = price;
         }
 
-        var newHeaders = headers
-            .Select(header => header.Name == _options.Price ? H[_options.GrossPrice] : header)
-            .ToList();
+        var priceDisplaySettings = await _siteService.GetSettingsAsync<PriceDisplaySettings>() ?? new();
+        var (showNet, showGross) = priceDisplaySettings.EffectiveDisplayFlags;
 
-        // When taxes are specified, Gross Price is always applicable, while Net Price is optional.
-        var priceDisplaySettings = (await _siteService.GetSiteSettingsAsync()).GetOrCreate<PriceDisplaySettings>();
-        if (priceDisplaySettings.UseNetPriceDisplay)
-        {
-            var grossIndex = newHeaders.FindIndex(header => header.Name == _options.GrossPrice);
-            newHeaders.Insert(grossIndex, H[_options.NetPrice]);
-        }
+        var priceHeaders = new List<LocalizedHtmlString>(2);
+        if (showNet) priceHeaders.Add(H[_options.NetPrice]);
+        if (showGross) priceHeaders.Add(H[_options.GrossPrice]);
+
+        var newHeaders = headers
+            .SelectMany<LocalizedHtmlString, LocalizedHtmlString>(header =>
+                header.Name == _options.Price ? priceHeaders : [header])
+            .ToList();
 
         return (newHeaders, lines);
     }
