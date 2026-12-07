@@ -1,13 +1,50 @@
+@using Microsoft.AspNetCore.Mvc.Localization
 @using Microsoft.Extensions.Options
 @using OrchardCore.Commerce.Abstractions
+@using OrchardCore.Commerce.Abstractions.Helpers
 @using OrchardCore.Commerce.Drivers
+@using OrchardCore.Commerce.Models
+@using OrchardCore.Commerce.Promotion.Extensions
+@using OrchardCore.Commerce.Tax.Extensions
+@using OrchardCore.ContentManagement
+@using OrchardCore.Settings
 @model OrchardCore.Commerce.ContentFields.ViewModels.PriceFieldDisplayViewModel
-@inject IOptions<HeadersDisplayNamesOptions> options;
+@inject IOptions<HeadersDisplayNamesOptions> Options
+@inject IHtmlLocalizer<HeadersDisplayNamesOptions> HtmlLocalizer
+@inject ISiteService SiteService
+@inject IProductDisplayEstimationService ProductDisplayEstimationService
+
 @{
-    if (!Model.Field.Amount.IsValid || Context.Items[nameof(TaxRateTaxPartDisplayDriver)] is true) { return; }
+    if (!Model.Field.Amount.IsValid || Context.Items[nameof(TaxRateTaxPartDisplayDriver)] is true)
+    {
+        return;
+    }
+
+    var (_, showGross) = (await SiteService.GetSettingsAsync<PriceDisplaySettings>() ?? new()).EffectiveDisplayFlags;
+    if (!showGross)
+    {
+        return;
+    }
+
+    var productPart = Model.Part?.ContentItem?.GetMaybe<ProductPart>();
+    var estimatedLine = productPart is not null
+        ? await ProductDisplayEstimationService.EstimateProductAsync(productPart.Sku)
+        : null;
+    var hasEstimatedGross = estimatedLine?.AdditionalData.HasGrossPrice() == true;
+    var grossPrice = hasEstimatedGross ? estimatedLine.AdditionalData.GetGrossPrice() : Model.Field.Amount;
+    var oldGrossPrice = hasEstimatedGross && estimatedLine.AdditionalData.GetDiscounts().Any()
+        ? estimatedLine.AdditionalData.GetOldPrices().Gross
+        : null;
 }
 
 <div class="pb-3 field field-type-pricefield field-name-tax-part-gross-price-field">
-    <strong class="price-part-price-field-title">@T[options.Value.GrossPrice]</strong>
-    <span class="price-part-price-field-value">@Model.Field.Amount</span>
+    <strong class="tax-part-gross-price-title">@LocalizationHelpers.GetLocalizedGrossPriceName(HtmlLocalizer, Options.Value):</strong>
+    @if (oldGrossPrice is { IsValid: true } oldPrice)
+    {
+        <span class="tax-part-gross-price-value"><del class="text-danger">@oldPrice</del> <span>@grossPrice</span></span>
+    }
+    else
+    {
+        <span class="tax-part-gross-price-value">@grossPrice</span>
+    }
 </div>
