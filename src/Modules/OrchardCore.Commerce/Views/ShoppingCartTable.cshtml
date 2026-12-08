@@ -14,7 +14,8 @@
 @{
     var viewModel = (ShoppingCartViewModel)Model.ShoppingCartViewModel;
     var lines = viewModel.Lines;
-    var priceDisplaySettings = await SiteService.GetSettingsAsync<PriceDisplaySettings>();
+    var priceDisplaySettings = await SiteService.GetSettingsAsync<PriceDisplaySettings>() ?? new();
+    var (showNet, showGross) = priceDisplaySettings.EffectiveDisplayFlags;
 
     var currency = viewModel.Totals.Any() ? viewModel.Totals.First().Currency : lines.FirstOrDefault()?.LinePrice.Currency;
     var netTotal = new Amount(0, currency);
@@ -74,18 +75,17 @@
             else
             {
                 <p>
-                    @if (priceDisplaySettings.UseNetPriceDisplay)
+                    @if (showNet)
                     {
-                        @LocalizationHelpers.FormatPriceWithLabel(HtmlLocalizer, options.Value.NetPrice, netTotal)                       
+                        @LocalizationHelpers.FormatPriceWithLabel(HtmlLocalizer, options.Value.NetPrice, netTotal)
                     }
-                    @if (priceDisplaySettings.UseNetPriceDisplay && priceDisplaySettings.UseGrossPriceDisplay)
+                    @if (showNet && showGross)
                     {
                         <text>｜</text>
                     }
-                    @* If gross price display is enabled, or if both options are disabled because we have to display some price. *@
-                    @if (priceDisplaySettings.UseGrossPriceDisplay || !priceDisplaySettings.UseNetPriceDisplay)
+                    @if (showGross)
                     {
-                        @LocalizationHelpers.FormatPriceWithLabel(HtmlLocalizer, options.Value.GrossPrice, grossTotal)                       
+                        @LocalizationHelpers.FormatPriceWithLabel(HtmlLocalizer, options.Value.GrossPrice, grossTotal)
                     }
                 </p>
             }

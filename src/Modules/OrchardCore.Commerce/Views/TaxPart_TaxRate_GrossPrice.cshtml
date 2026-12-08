@@ -11,6 +11,13 @@
     <div class="pb-3 field field-type-pricefield field-name-tax-rate-gross-price"
          title="@T["Estimate, the final value is calculated during checkout."]">
         <strong class="tax-rate-gross-price-title">@LocalizationHelpers.GetLocalizedGrossPriceName(HtmlLocalizer, options.Value):</strong>
-        <span class="tax-rate-gross-price-value">@price</span>
+        @if (Model.OldGrossPrice is { IsValid: true } oldGrossPrice)
+        {
+            <span class="tax-rate-gross-price-value"><del class="text-danger">@oldGrossPrice</del> <span>@price</span></span>
+        }
+        else
+        {
+            <span class="tax-rate-gross-price-value">@price</span>
+        }
     </div>
 }
