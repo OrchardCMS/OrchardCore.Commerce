@@ -1,5 +1,3 @@
-#nullable enable
-
 namespace OrchardCore.Commerce.Payment.Stripe.Models;
 
 public class StripePaymentProviderData
