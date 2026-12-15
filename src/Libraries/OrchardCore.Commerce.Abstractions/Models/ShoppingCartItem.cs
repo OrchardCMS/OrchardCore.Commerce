@@ -34,13 +34,13 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// <summary>
     /// Gets the available prices.
     /// </summary>
-    public IReadOnlyList<PrioritizedPrice> Prices { get; }
+    public IReadOnlyList<PrioritizedPrice?> Prices { get; }
 
     public ShoppingCartItem(
         int quantity,
         string productSku,
-        IEnumerable<IProductAttributeValue> attributes = null,
-        IEnumerable<PrioritizedPrice> prices = null)
+        IEnumerable<IProductAttributeValue>? attributes = null,
+        IEnumerable<PrioritizedPrice?>? prices = null)
     {
         ArgumentNullException.ThrowIfNull(productSku);
         ArgumentOutOfRangeException.ThrowIfNegative(quantity);
@@ -51,8 +51,8 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
             ? []
             : new HashSet<IProductAttributeValue>(attributes);
         Prices = prices is null
-            ? new List<PrioritizedPrice>().AsReadOnly()
-            : new List<PrioritizedPrice>(prices).AsReadOnly();
+            ? new List<PrioritizedPrice?>().AsReadOnly()
+            : new List<PrioritizedPrice?>(prices).AsReadOnly();
     }
 
     [Obsolete("Use IPredefinedValuesProductAttributeService.GetProductKey() in OrchardCore.Commerce instead.")]
@@ -61,7 +61,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
         var predefinedAttributes = Attributes
             .OfType<IPredefinedValuesProductAttributeValue>()
             .Where(attribute => predefinedAttributeValues.Contains(attribute.AttributeName))
-            .OrderBy(value => value.AttributeName);
+            .OrderBy(value => value.AttributeName, StringComparer.Ordinal);
 
         return string.Join(
                 '-',
@@ -76,14 +76,15 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// Returns a <see langword="string"/> describing the prices ordered by <see cref="PrioritizedPrice.Priority"/> in a
     /// simplified format, that can be used for debugging or comparison.
     /// </summary>
-    public string GetPricesSimple() =>
-        string.Join(
-            ", ",
-            Prices?
-                .OrderBy(price => price?.Priority)
-                .Select(price => price == null
-                    ? "null"
-                    : string.Create(CultureInfo.InvariantCulture, $"{price.Price.Value} {price.Price.Currency?.CurrencyIsoCode}")));
+    public string GetPricesSimple()
+    {
+        var prices = Prices
+            .OrderBy(price => price?.Priority)
+            .Select(price => price == null
+                ? "null"
+                : string.Create(CultureInfo.InvariantCulture, $"{price.Price.Value} {price.Price.Currency?.CurrencyIsoCode}"));
+        return string.Join(", ", prices);
+    }
 
     /// <summary>
     /// Creates a new shopping cart item that is a clone of this, but with prices replaced with new ones.
@@ -107,10 +108,10 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     public ShoppingCartItem WithQuantity(int quantity) =>
         new(quantity, ProductSku, Attributes, Prices);
 
-    public override bool Equals(object obj) =>
+    public override bool Equals(object? obj) =>
         obj is not null && (ReferenceEquals(this, obj) || Equals(obj as ShoppingCartItem));
 
-    public bool Equals(ShoppingCartItem other) =>
+    public bool Equals(ShoppingCartItem? other) =>
         other is not null && other.Quantity == Quantity && other.IsSameProductAs(this);
 
     /// <summary>
@@ -119,7 +120,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     public override string ToString() =>
         $"{Quantity} x {ProductSku}" + (Attributes.Count != 0 ? $" ({string.Join(", ", Attributes)})" : string.Empty);
 
-    public bool IsSameProductAs(ShoppingCartItem other) =>
+    public bool IsSameProductAs(ShoppingCartItem? other) =>
         other != null && ProductSku == other.ProductSku && Attributes.SetEquals(other.Attributes);
 
     public bool HasRawAttributes() => Attributes.HasRawAttributes();

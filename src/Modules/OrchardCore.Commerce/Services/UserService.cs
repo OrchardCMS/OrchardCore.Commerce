@@ -27,7 +27,7 @@ public class UserService : IUserService
         _userManager = userManager;
     }
 
-    public async Task<User> GetFullUserAsync(ClaimsPrincipal claimsPrincipal) =>
+    public async Task<User?> GetFullUserAsync(ClaimsPrincipal? claimsPrincipal) =>
         claimsPrincipal == null ? null : await _userManager.GetUserAsync(claimsPrincipal) as User;
 
     public async Task AlterUserSettingAsync(User user, string contentType, Func<JsonObject, JsonObject> updateContentItemJson)
@@ -42,6 +42,6 @@ public class UserService : IUserService
         await _session.SaveAsync(user);
     }
 
-    public ContentItem GetUserSetting(User user, string contentType) =>
+    public ContentItem? GetUserSetting(User? user, string contentType) =>
         user?.Properties[contentType]?.ToObject<ContentItem>();
 }

@@ -32,8 +32,8 @@ public class OrderLineItem
         Amount unitPrice,
         Amount linePrice,
         string contentItemVersion,
-        IEnumerable<IProductAttributeValue> attributes = null,
-        IDictionary<string, IDictionary<string, string>> selectedAttributes = null)
+        IEnumerable<IProductAttributeValue>? attributes = null,
+        IDictionary<string, IDictionary<string, string>>? selectedAttributes = null)
 #pragma warning restore S107 // Methods should not have too many parameters
     {
         ArgumentNullException.ThrowIfNull(productSku);

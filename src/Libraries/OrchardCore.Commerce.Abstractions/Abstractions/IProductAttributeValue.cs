@@ -20,7 +20,7 @@ public interface IProductAttributeValue
     /// <summary>
     /// Gets the value of the attribute without a known type.
     /// </summary>
-    object UntypedValue { get; }
+    object? UntypedValue { get; }
 
     /// <summary>
     /// Gets the first part of the <see cref="AttributeName"/>.
@@ -35,7 +35,7 @@ public interface IProductAttributeValue
     /// <summary>
     /// Returns the user-facing string for this attribute value.
     /// </summary>
-    string Display(CultureInfo culture = null);
+    string Display(CultureInfo? culture = null);
 }
 
 /// <summary>
@@ -48,5 +48,5 @@ public interface IProductAttributeValue<T> : IProductAttributeValue, IEquatable<
     /// <summary>
     /// Gets the value of the attribute with a known type of <typeparamref name="T"/>.
     /// </summary>
-    T Value { get; }
+    T? Value { get; }
 }

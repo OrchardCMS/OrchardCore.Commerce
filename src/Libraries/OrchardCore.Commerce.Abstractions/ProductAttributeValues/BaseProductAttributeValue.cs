@@ -7,9 +7,9 @@ namespace OrchardCore.Commerce.Abstractions.ProductAttributeValues;
 
 public class BaseProductAttributeValue<T> : IProductAttributeValue<T>
 {
-    public virtual T Value { get; }
+    public virtual T? Value { get; }
 
-    public object UntypedValue => Value;
+    public object? UntypedValue => Value;
 
     public string FieldName
     {

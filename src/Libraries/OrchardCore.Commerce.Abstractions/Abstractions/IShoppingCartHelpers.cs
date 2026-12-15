@@ -22,8 +22,8 @@ public interface IShoppingCartHelpers
     /// </summary>
     Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
         string shoppingCartId,
-        Address shipping = null,
-        Address billing = null);
+        Address? shipping = null,
+        Address? billing = null);
 
     /// <summary>
     /// Returns a <see cref="ShoppingCart"/> identified by <paramref name="shoppingCartId"/>.
@@ -68,8 +68,8 @@ public interface IShoppingCartHelpers
     Task<ShoppingCartLineViewModel> EstimateProductAsync(
         string shoppingCartId,
         string sku,
-        Address shipping = null,
-        Address billing = null);
+        Address? shipping = null,
+        Address? billing = null);
 
     /// <summary>
     /// Returns a <see cref="OrderLineItem"/> list from the given <paramref name="shoppingCart"/> items.

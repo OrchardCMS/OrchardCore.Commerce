@@ -8,7 +8,7 @@ public interface IPredefinedValuesProductAttributeValue : IProductAttributeValue
     /// <summary>
     /// Gets a predefined value a product attribute field can take.
     /// </summary>
-    public object UntypedPredefinedValue { get; }
+    public object? UntypedPredefinedValue { get; }
 }
 
 /// <summary>

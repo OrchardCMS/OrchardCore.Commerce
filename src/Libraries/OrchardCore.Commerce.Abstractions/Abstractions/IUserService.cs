@@ -16,7 +16,7 @@ public interface IUserService
     /// <summary>
     /// Returns the user associated with the <paramref name="claimsPrincipal"/>, but only if it's a <see cref="User"/>.
     /// </summary>
-    Task<User> GetFullUserAsync(ClaimsPrincipal claimsPrincipal);
+    Task<User?> GetFullUserAsync(ClaimsPrincipal? claimsPrincipal);
 
     /// <summary>
     /// Alters the JSON of a custom user setting content item and saves the result. If the setting doesn't exist for the
@@ -27,17 +27,17 @@ public interface IUserService
     /// <summary>
     /// Retrieves a <see cref="ContentItem"/> that belongs to the custom user setting.
     /// </summary>
-    ContentItem GetUserSetting(User user, string contentType);
+    ContentItem? GetUserSetting(User? user, string contentType);
 }
 
 public static class UserServiceExtensions
 {
-    public static Task<User> GetCurrentFullUserAsync(this IUserService service, IHttpContextAccessor hca) =>
+    public static Task<User?> GetCurrentFullUserAsync(this IUserService service, IHttpContextAccessor hca) =>
         hca.HttpContext?.User is { Identity.IsAuthenticated: true } user
             ? service.GetFullUserAsync(user)
-            : Task.FromResult<User>(null);
+            : Task.FromResult<User?>(null);
 
-    public static TPart GetUserSetting<TPart>(this IUserService service, User user, string contentType = null)
+    public static TPart? GetUserSetting<TPart>(this IUserService service, User user, string? contentType = null)
         where TPart : ContentPart, new()
     {
         contentType ??= typeof(TPart).Name.RegexReplace("Part$", string.Empty);

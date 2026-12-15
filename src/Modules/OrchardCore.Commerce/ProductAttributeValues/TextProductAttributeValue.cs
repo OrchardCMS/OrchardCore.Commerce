@@ -9,7 +9,7 @@ namespace OrchardCore.Commerce.ProductAttributeValues;
 public class TextProductAttributeValue
     : BaseProductAttributeValue<IEnumerable<string>>, IPredefinedValuesProductAttributeValue<string>
 {
-    public object UntypedPredefinedValue => PredefinedValue;
+    public object? UntypedPredefinedValue => PredefinedValue;
 
     public string PredefinedValue => Value?.FirstOrDefault();
 

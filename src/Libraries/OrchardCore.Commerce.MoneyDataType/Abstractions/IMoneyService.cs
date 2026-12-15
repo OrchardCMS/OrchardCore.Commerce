@@ -44,7 +44,7 @@ public interface IMoneyService
     /// <exception cref="ArgumentOutOfRangeException">
     /// Throws if the currency code is not found from any active provider.
     /// </exception>
-    Amount Create(decimal value, string currencyIsoCode = null);
+    Amount Create(decimal value, string? currencyIsoCode = null);
 
     /// <summary>
     /// Returns a new <see cref="Amount"/> that has been verified using <see cref="Currency.FromIsoCode"/> to ensure its
