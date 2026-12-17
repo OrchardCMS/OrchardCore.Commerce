@@ -49,10 +49,10 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
     }
 
     public Currency(
-        string nativeName,
-        string englishName,
-        string symbol,
-        string isoSymbol,
+        string? nativeName,
+        string? englishName,
+        string? symbol,
+        string? isoSymbol,
         int decimalDigits = DefaultDecimalDigits)
     {
         ThrowIfMissing(nativeName);
@@ -68,10 +68,10 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
         }
 
         Culture = null;
-        NativeName = nativeName;
-        EnglishName = englishName;
-        Symbol = symbol;
-        CurrencyIsoCode = isoSymbol;
+        NativeName = nativeName!;
+        EnglishName = englishName!;
+        Symbol = symbol!;
+        CurrencyIsoCode = isoSymbol!;
         DecimalPlaces = decimalDigits;
     }
 
@@ -102,7 +102,7 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
 
     public static bool operator !=(Currency left, Currency right) => !(left == right);
 
-    private static void ThrowIfMissing(string argument, [CallerArgumentExpression(nameof(argument))] string? name = null)
+    private static void ThrowIfMissing(string? argument, [CallerArgumentExpression(nameof(argument))] string? name = null)
     {
         if (string.IsNullOrWhiteSpace(argument))
         {

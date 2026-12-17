@@ -21,15 +21,15 @@ public class BaseProductAttributeValue<T> : IProductAttributeValue<T>
         }
     }
 
-    public virtual string AttributeName { get; protected set; }
+    public virtual string? AttributeName { get; protected set; }
 
-    public BaseProductAttributeValue(string attributeName, T value)
+    public BaseProductAttributeValue(string? attributeName, T value)
     {
         AttributeName = attributeName;
         Value = value;
     }
 
-    public virtual string Display(CultureInfo culture = null) =>
+    public virtual string Display(CultureInfo? culture = null) =>
         FieldName + ": " + Convert.ToString(Value, culture ?? CultureInfo.InvariantCulture);
 
     [SuppressMessage(
@@ -38,12 +38,12 @@ public class BaseProductAttributeValue<T> : IProductAttributeValue<T>
         Justification = "Testing against an internal class.")]
     public bool IsRaw() => this is RawProductAttributeValue;
 
-    public virtual bool Equals(IProductAttributeValue<T> other) =>
+    public virtual bool Equals(IProductAttributeValue<T>? other) =>
         other != null &&
         AttributeName == other.AttributeName &&
         ((Value is null && other.Value is null) || Value?.Equals(other.Value) == true);
 
-    public override bool Equals(object obj) => obj is IProductAttributeValue<T> other && Equals(other);
+    public override bool Equals(object? obj) => obj is IProductAttributeValue<T> other && Equals(other);
 
     public override int GetHashCode() => (AttributeName, Value).GetHashCode();
 

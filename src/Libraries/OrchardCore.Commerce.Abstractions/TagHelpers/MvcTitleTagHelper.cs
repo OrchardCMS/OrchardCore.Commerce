@@ -17,7 +17,7 @@ public class MvcTitleTagHelper : TagHelper
     private readonly IDisplayHelper _displayHelper;
 
     [HtmlAttributeName("text")]
-    public IHtmlContent Text { get; set; }
+    public IHtmlContent? Text { get; set; }
     public MvcTitleTagHelper(IContentItemDisplayManager contentItemDisplayManager, IDisplayHelper displayHelper)
     {
         _contentItemDisplayManager = contentItemDisplayManager;

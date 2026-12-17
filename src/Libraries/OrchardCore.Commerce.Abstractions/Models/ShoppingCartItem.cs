@@ -34,11 +34,11 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// <summary>
     /// Gets the available prices.
     /// </summary>
-    public IReadOnlyList<PrioritizedPrice?> Prices { get; }
+    public IReadOnlyList<PrioritizedPrice?>? Prices { get; }
 
     public ShoppingCartItem(
         int quantity,
-        string productSku,
+        string? productSku,
         IEnumerable<IProductAttributeValue>? attributes = null,
         IEnumerable<PrioritizedPrice?>? prices = null)
     {
@@ -60,7 +60,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     {
         var predefinedAttributes = Attributes
             .OfType<IPredefinedValuesProductAttributeValue>()
-            .Where(attribute => predefinedAttributeValues.Contains(attribute.AttributeName))
+            .Where(attribute => attribute.AttributeName != null && predefinedAttributeValues.Contains(attribute.AttributeName))
             .OrderBy(value => value.AttributeName, StringComparer.Ordinal);
 
         return string.Join(
@@ -78,12 +78,12 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// </summary>
     public string GetPricesSimple()
     {
-        var prices = Prices
+        var prices = Prices?
             .OrderBy(price => price?.Priority)
             .Select(price => price == null
                 ? "null"
                 : string.Create(CultureInfo.InvariantCulture, $"{price.Price.Value} {price.Price.Currency?.CurrencyIsoCode}"));
-        return string.Join(", ", prices);
+        return string.Join(", ", prices ?? []);
     }
 
     /// <summary>
@@ -100,7 +100,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// <param name="price">The price to add.</param>
     /// <returns>The new shopping cart item.</returns>
     public ShoppingCartItem WithPrice(PrioritizedPrice price) =>
-        new(Quantity, ProductSku, Attributes, Prices.Concat([price]));
+        new(Quantity, ProductSku, Attributes, (Prices ?? []).Concat([price]));
 
     /// <summary>
     /// Creates a new shopping cart item that is a clone of this, but with a different quantity.

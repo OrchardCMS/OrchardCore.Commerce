@@ -19,9 +19,9 @@ public sealed class ShoppingCartItemConverter : JsonConverter<ShoppingCartItem>
     public override ShoppingCartItem Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         var quantity = 1;
-        string sku = null;
-        ISet<IProductAttributeValue> attributes = null;
-        IList<PrioritizedPrice> prices = null;
+        string? sku = null;
+        ISet<IProductAttributeValue>? attributes = null;
+        IList<PrioritizedPrice>? prices = null;
 
         foreach (var (propertyName, value) in JsonNode.Parse(ref reader)!.AsObject())
         {

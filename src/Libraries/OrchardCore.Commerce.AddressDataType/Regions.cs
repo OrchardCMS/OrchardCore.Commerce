@@ -30,7 +30,7 @@ public static class Regions
             .Where(region =>
                 region is { TwoLetterISORegionName.Length: 2 } && // Filter out world and other 3-digit regions.
                 !string.IsNullOrEmpty(region.EnglishName))
-            .Distinct()
+            .OfType<RegionInfo>()
             .Select(Region.FromRegionInfo)
             .ToList();
 

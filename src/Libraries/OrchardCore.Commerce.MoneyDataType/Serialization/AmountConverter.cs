@@ -22,16 +22,16 @@ public sealed class AmountConverter : JsonConverter<Amount>
     public override Amount Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         decimal value = default;
-        ICurrency currency = null;
-        string nativeName = null;
-        string englishName = null;
-        string symbol = null;
-        string iso = null;
+        ICurrency? currency = null;
+        string? nativeName = null;
+        string? englishName = null;
+        string? symbol = null;
+        string? iso = null;
         int? decimalDigits = null;
 
         if (reader.TokenType == JsonTokenType.String)
         {
-            return ReadString(reader.GetString());
+            return ReadString(reader.GetString()!);
         }
 
         while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
@@ -105,10 +105,10 @@ public sealed class AmountConverter : JsonConverter<Amount>
 
     private static ICurrency HandleUnknownCurrency(
         ICurrency? currency,
-        string nativeName,
-        string englishName,
-        string symbol,
-        string iso,
+        string? nativeName,
+        string? englishName,
+        string? symbol,
+        string? iso,
         int? decimalDigits)
     {
         if (!IsKnownCurrency(currency?.CurrencyIsoCode ?? string.Empty))

@@ -15,7 +15,7 @@ public interface IProductAttributeValue
     /// <summary>
     /// Gets the name of the attribute.
     /// </summary>
-    string AttributeName { get; }
+    string? AttributeName { get; }
 
     /// <summary>
     /// Gets the value of the attribute without a known type.

@@ -11,7 +11,7 @@ internal static class KnownCurrencyTable
 {
     private static readonly Lock _lockObject = new();
 
-    internal static IDictionary<string, ICurrency> CurrencyTable { get; private set; }
+    internal static IDictionary<string, ICurrency>? CurrencyTable { get; private set; }
 
     internal static void EnsureCurrencyTable()
     {
@@ -21,7 +21,7 @@ internal static class KnownCurrencyTable
     internal static ICurrency FromIsoCode(string isoCode)
     {
         EnsureCurrencyTable();
-        return CurrencyTable[isoCode];
+        return CurrencyTable![isoCode];
     }
 
     private static void InitCurrencyCodeTable()
@@ -71,11 +71,11 @@ internal static class KnownCurrencyTable
         }
     }
 
-    private static void AddCurrency(ICurrency currency) => CurrencyTable.Add(currency.CurrencyIsoCode, currency);
+    private static void AddCurrency(ICurrency currency) => CurrencyTable?.Add(currency.CurrencyIsoCode, currency);
 
     private sealed class CurrencyEqualityComparer : IEqualityComparer<ICurrency>
     {
-        public bool Equals(ICurrency left, ICurrency right) =>
+        public bool Equals(ICurrency? left, ICurrency? right) =>
             (left is null && right is null) ||
             StringComparer.OrdinalIgnoreCase.Equals(left?.CurrencyIsoCode, right?.CurrencyIsoCode);
 
