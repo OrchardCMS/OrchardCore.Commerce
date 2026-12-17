@@ -16,9 +16,9 @@ public static class MoneyServiceExtensions
     public static SelectList GetSelectableCurrencies(
         this IMoneyService moneyService,
         CurrencySelectionMode mode,
-        string specificCurrencyIsoCode = null,
-        IStringLocalizer localizer = null,
-        string currentValue = null)
+        string? specificCurrencyIsoCode = null,
+        IStringLocalizer? localizer = null,
+        string? currentValue = null)
     {
         var currencies = mode switch
         {

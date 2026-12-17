@@ -16,7 +16,7 @@ public interface ICurrencyProvider
     /// Finds the currency object for the provided three letter currency code, like USD and EUR.
     /// </summary>
     /// <param name="isoCode">The three-letter ISO 4217 code for the currency.</param>
-    ICurrency GetCurrency(string isoCode);
+    ICurrency? GetCurrency(string isoCode);
 
     /// <summary>
     /// Returns <see langword="true"/> if the <see cref="Currency.CurrencyIsoCode"/> defined by <paramref

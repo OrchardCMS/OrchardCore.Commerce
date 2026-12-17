@@ -31,7 +31,7 @@ public interface IMoneyService
     /// <exception cref="ArgumentOutOfRangeException">
     /// Throws if the currency code is not found from any active provider.
     /// </exception>
-    ICurrency GetCurrency(string currencyIsoCode);
+    ICurrency GetCurrency(string? currencyIsoCode);
 
     /// <summary>
     /// Creates an amount object from a value and a currency symbol.
@@ -47,7 +47,7 @@ public interface IMoneyService
     Amount Create(decimal value, string? currencyIsoCode = null);
 
     /// <summary>
-    /// Returns a new <see cref="Amount"/> that has been verified using <see cref="Currency.FromIsoCode"/> to ensure its
+    /// Returns a new <see cref="Amount"/> that has been verified using <see cref="Currency.FromIsoCurrencyCode"/> to ensure its
     /// currency is a known ISO 4217 code.
     /// </summary>
     Amount EnsureCurrency(Amount amount);

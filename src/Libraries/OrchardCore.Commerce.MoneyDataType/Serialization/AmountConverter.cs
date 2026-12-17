@@ -45,7 +45,7 @@ public sealed class AmountConverter : JsonConverter<Amount>
                     value = reader.GetDecimal();
                     break;
                 case CurrencyName:
-                    currency = FromIsoCode(reader.GetString());
+                    currency = FromIsoCurrencyCode(reader.GetString());
                     break;
                 case Name: // Kept for backwards compatibility
                 case NativeName:
@@ -104,7 +104,7 @@ public sealed class AmountConverter : JsonConverter<Amount>
     }
 
     private static ICurrency HandleUnknownCurrency(
-        ICurrency currency,
+        ICurrency? currency,
         string nativeName,
         string englishName,
         string symbol,
@@ -136,7 +136,7 @@ public sealed class AmountConverter : JsonConverter<Amount>
             throw new InvalidOperationException($"Unable to parse string amount \"{text}\".");
         }
 
-        var currency = FromIsoCode(parts[0]);
+        var currency = FromIsoCurrencyCode(parts[0]);
         var value = decimal.Parse(string.Join(string.Empty, parts.Skip(1)), CultureInfo.InvariantCulture);
 
         return new(value, currency);

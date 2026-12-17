@@ -13,12 +13,14 @@ public class CurrencyProvider : ICurrencyProvider
 
     static CurrencyProvider() => KnownCurrencyTable.EnsureCurrencyTable();
 
-    public ICurrency GetCurrency(string isoCode)
+    public ICurrency? GetCurrency(string? isoCode)
     {
         if (isoCode is null) return Currency.UnspecifiedCurrency;
 
         return KnownCurrencyTable.CurrencyTable.TryGetValue(isoCode, out var value) ? value : null;
     }
 
-    public bool IsKnownCurrency(string isoCode) => isoCode is not null && KnownCurrencyTable.CurrencyTable.ContainsKey(isoCode);
+    public bool IsKnownCurrency(string? isoCode) =>
+        isoCode is not null &&
+        KnownCurrencyTable.CurrencyTable.ContainsKey(isoCode);
 }
