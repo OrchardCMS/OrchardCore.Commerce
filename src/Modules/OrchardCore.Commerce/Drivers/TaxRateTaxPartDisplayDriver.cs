@@ -46,7 +46,7 @@ public class TaxRateTaxPartDisplayDriver : ContentPartDisplayDriver<TaxPart>
                 addresses?.GetSafeShippingAddress(),
                 addresses?.GetSafeBillingAddress());
 
-            if (!model.AdditionalData.HasGrossPrice() || model.Product == null) return null;
+            if (model?.Product == null || !model.AdditionalData.HasGrossPrice()) return null;
 
             httpContext.Items[nameof(TaxRateTaxPartDisplayDriver)] = true;
 

@@ -76,7 +76,11 @@ public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
 
             try
             {
-                var model = await _shoppingCartHelpers.EstimateProductAsync(shoppingCartId: null, part.Sku);
+                if (await _shoppingCartHelpers.EstimateProductAsync(shoppingCartId: null, part.Sku) is not { } model)
+                {
+                    return null;
+                }
+
                 var data = model.AdditionalData;
 
                 var discounts = data.GetDiscounts().ToList();

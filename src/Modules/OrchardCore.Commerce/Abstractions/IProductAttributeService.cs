@@ -58,7 +58,7 @@ public static class ProductAttributeServiceExtensions
         this Service service, ContentItem product) =>
         (await service.GetProductAttributesRestrictedToPredefinedValuesAsync(product))
         .Where(description => description.Settings is FieldSettings)
-        .Select(description => ((FieldSettings)description.Settings).PredefinedValues.ToList())
+        .Select(description => ((FieldSettings?)description.Settings)?.PredefinedValues.ToList() ?? [])
         .ToList();
 
     public static async Task<IEnumerable<string>> GetProductAttributesCombinationsAsync(

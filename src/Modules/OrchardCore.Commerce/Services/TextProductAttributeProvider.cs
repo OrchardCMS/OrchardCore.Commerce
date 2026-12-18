@@ -64,8 +64,8 @@ public class TextProductAttributeProvider : IProductAttributeProvider
             var (attributePartDefinition, attributeFieldDefinition) = _productAttributeService.GetFieldDefinition(
                 type, type.Name + "." + attribute.Name);
 
-            var settings = (TextProductAttributeFieldSettings)attribute.Settings;
-            var predefinedStrings = settings.PredefinedValues.Select(value => value.ToString());
+            var settings = attribute.Settings as TextProductAttributeFieldSettings;
+            var predefinedStrings = settings?.PredefinedValues.SelectWhere(value => value.ToString()) ?? [];
 
             var value = predefinedStrings.First(item => item == selectedTextAttributes[attribute.Name]);
 

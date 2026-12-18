@@ -161,14 +161,14 @@ public class OrderLineItemService : IOrderLineItemService
                         .Where(attribute => attribute.Settings is NumericProductAttributeFieldSettings)
                         .ToDictionary(
                             attribute => attribute.Name,
-                            attribute => (NumericProductAttributeFieldSettings)attribute.Settings));
+                            attribute => (NumericProductAttributeFieldSettings)attribute.Settings!));
             }
 
             var textAttributes = await _productAttributeService.GetProductAttributesRestrictedToPredefinedValuesAsync(product);
             foreach (var attribute in textAttributes)
             {
-                var settings = (TextProductAttributeFieldSettings)attribute.Settings;
-                var predefinedStrings = settings.PredefinedValues.Select(value => value.ToString()).NotNull().ToList();
+                var settings = attribute.Settings as TextProductAttributeFieldSettings;
+                var predefinedStrings = settings?.PredefinedValues.SelectWhere(value => value.ToString()).ToList() ?? [];
 
                 var attributesValuesByAttributeNames = new Dictionary<string, List<string>>
                 {
@@ -203,7 +203,7 @@ public class OrderLineItemService : IOrderLineItemService
         IDictionary<string, ProductPart> products,
         OrderLineItem lineItem)
     {
-        var productPart = products[lineItem.ProductSku];
+        var productPart = products[lineItem.ProductSku!];
         var metaData = await _contentManager.GetContentItemMetadataAsync(productPart);
 
         var fullSku = lineItem.FullSku;

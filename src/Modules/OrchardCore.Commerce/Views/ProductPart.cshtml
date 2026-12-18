@@ -43,7 +43,7 @@
     @foreach (var (attribute, index) in attributes)
     {
         <li>
-            <shape Type="@(attribute.Field.GetType().Name)"
+            <shape Type="@(attribute.Field!.GetType().Name)"
                     prop-index="@index"
                     prop-attributeDescription="@(attribute)"
                     prop-idPrefix="@id"
