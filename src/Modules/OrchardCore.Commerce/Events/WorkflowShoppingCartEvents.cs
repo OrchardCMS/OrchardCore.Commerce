@@ -52,7 +52,7 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         return (headers, lines);
     }
 
-    public async Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem item) =>
+    public async Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem? item) =>
         GetOutput<SerializableLocalizedHtmlString>(
             await TriggerEventAsync<CartVerifyingItemEvent>(item),
             "Error");
@@ -62,8 +62,10 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
             await TriggerEventAsync<CartLoadedEvent>(shoppingCart),
             nameof(ShoppingCart)) ?? shoppingCart;
 
-    private async Task<IList<WorkflowExecutionContext>> TriggerEventAsync<T>(object input)
+    private async Task<IList<WorkflowExecutionContext>> TriggerEventAsync<T>(object? input)
     {
+        input ??= new();
+
         var name = typeof(T).Name;
         var values = new Dictionary<string, object>
         {

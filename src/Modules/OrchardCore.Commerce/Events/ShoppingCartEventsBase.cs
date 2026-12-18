@@ -16,7 +16,7 @@ public abstract class ShoppingCartEventsBase : IShoppingCartEvents
         ShoppingCartDisplayingEventContext eventContext) =>
         Task.FromResult((eventContext.Headers, eventContext.Lines));
 
-    public virtual Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem item) =>
+    public virtual Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem? item) =>
         Task.FromResult<LocalizedHtmlString?>(null);
 
     public Task<ShoppingCart> LoadedAsync(ShoppingCart shoppingCart) => Task.FromResult(shoppingCart);

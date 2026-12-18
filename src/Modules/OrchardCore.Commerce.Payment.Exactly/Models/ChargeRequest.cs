@@ -25,8 +25,8 @@ public class ChargeRequest : IExactlyRequestAttributes, IExactlyAmount
 
     public string ProjectId { get; set; }
     public string PaymentMethod { get; set; } = "card";
-    public string Amount { get; set; }
-    public string Currency { get; set; }
+    public string? Amount { get; set; }
+    public string? Currency { get; set; }
     public string ReferenceId { get; set; }
     public string CustomerDescription { get; set; }
     public string ReturnUrl { get; set; }
