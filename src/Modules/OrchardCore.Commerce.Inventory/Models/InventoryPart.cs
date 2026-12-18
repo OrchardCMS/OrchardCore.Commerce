@@ -34,7 +34,7 @@ public class InventoryPart : ContentPart
     }
 
     public int GetCount(string? inventoryIdentifier) =>
-        GetKeyAndCount().Count;
+        GetKeyAndCount(inventoryIdentifier).Count;
 
     public void SetInventory(IList<string> keys, IList<int> inventory)
     {
