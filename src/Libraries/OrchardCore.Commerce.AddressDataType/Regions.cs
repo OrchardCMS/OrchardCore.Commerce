@@ -32,6 +32,7 @@ public static class Regions
                 !string.IsNullOrEmpty(region.EnglishName))
             .OfType<RegionInfo>()
             .Select(Region.FromRegionInfo)
+            .Distinct()
             .ToList();
 
     /// <summary>

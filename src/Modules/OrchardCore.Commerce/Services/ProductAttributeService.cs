@@ -37,15 +37,22 @@ public class ProductAttributeService : IProductAttributeService
             .Parts
             .SelectMany(typePartDefinition => typePartDefinition.PartDefinition.Fields
                 .Where(partFieldDefinition => productAttributeTypes.ContainsKey(partFieldDefinition.FieldDefinition.Name))
-                .Select(partFieldDefinition =>
+                .SelectWhere(partFieldDefinition =>
                 {
                     var field = GetContentField(product, productAttributeTypes, typePartDefinition, partFieldDefinition);
                     var settings = GetFieldSettings(partFieldDefinition, field);
-                    return new ProductAttributeDescription(
-                        name: partFieldDefinition.Name,
-                        partName: typePartDefinition.Name,
-                        field: field,
-                        settings: settings);
+
+                    return
+                        string.IsNullOrEmpty(partFieldDefinition.Name) ||
+                        string.IsNullOrEmpty(typePartDefinition.Name) ||
+                        field == null ||
+                        settings == null
+                            ? null
+                            : new ProductAttributeDescription(
+                                name: partFieldDefinition.Name,
+                                partName: typePartDefinition.Name,
+                                field: field,
+                                settings: settings);
                 }));
     }
 
