@@ -38,7 +38,7 @@ public interface IProductAttributeProvider
     /// <summary>
     /// Parses the provided attribute value.
     /// </summary>
-    IProductAttributeValue CreateFromValue(
+    IProductAttributeValue? CreateFromValue(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
         object? value) =>
@@ -62,7 +62,7 @@ public interface IProductAttributeProvider
 
 public static class ProductAttributeProviderExtensions
 {
-    public static IProductAttributeValue Parse(
+    public static IProductAttributeValue? Parse(
         this IProductAttributeProvider provider,
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,

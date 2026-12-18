@@ -40,7 +40,7 @@ public class OrderContentTypeDefinitionDisplayDriver : ContentTypeDefinitionDisp
         _orderContentTypeDefinitionExclusionProviders = orderContentTypeDefinitionExclusionProviders;
     }
 
-    public override IDisplayResult Edit(ContentTypeDefinition model, BuildEditorContext context)
+    public override IDisplayResult? Edit(ContentTypeDefinition model, BuildEditorContext context)
     {
         if (model.Name != Order)
         {

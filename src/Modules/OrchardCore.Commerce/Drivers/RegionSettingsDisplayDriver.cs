@@ -42,7 +42,7 @@ public class RegionSettingsDisplayDriver : SiteDisplayDriver<RegionSettings>
     protected override string SettingsGroupId
         => GroupId;
 
-    public override async Task<IDisplayResult> EditAsync(ISite model, RegionSettings section, BuildEditorContext context)
+    public override async Task<IDisplayResult?> EditAsync(ISite model, RegionSettings section, BuildEditorContext context)
     {
         if (!await AuthorizeAsync())
         {

@@ -13,13 +13,13 @@ public class TextProductAttributeValue
 
     public string? PredefinedValue => Value?.FirstOrDefault();
 
-    public TextProductAttributeValue(string attributeName, IEnumerable<string> values)
-        : base(attributeName, values)
+    public TextProductAttributeValue(string attributeName, IEnumerable<string?> values)
+        : base(attributeName, values.NotNull())
     {
     }
 
-    public TextProductAttributeValue(string attributeName, params string[] values)
-        : this(attributeName, (IEnumerable<string>)values)
+    public TextProductAttributeValue(string attributeName, params string?[] values)
+        : this(attributeName, (IEnumerable<string?>)values)
     {
     }
 

@@ -61,7 +61,7 @@ public class ShoppingCartService : IShoppingCartService
         return errored;
     }
 
-    public async Task<string> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string? shoppingCartId = null)
+    public async Task<string?> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string? shoppingCartId = null)
     {
         if (await _shoppingCartSerializer.ParseCartLineAsync(line) is not { } shoppingCartItem)
         {
@@ -92,7 +92,7 @@ public class ShoppingCartService : IShoppingCartService
             $"ShoppingCart-{token}-{shoppingCartId}");
     }
 
-    public Task<ShoppingCartViewModel> GetAsync(string? shoppingCartId = null) =>
+    public Task<ShoppingCartViewModel?> GetAsync(string? shoppingCartId = null) =>
         _shoppingCartHelpers.CreateShoppingCartViewModelAsync(shoppingCartId);
 
     public async Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string token, string? shoppingCartId = null)
@@ -132,7 +132,7 @@ public class ShoppingCartService : IShoppingCartService
             // Preserve invalid lines in the cart, but modify their Quantity values to valid ones.
             if (!string.IsNullOrEmpty(errored))
             {
-                var minOrderQuantity = (await _productService.GetProductAsync(line.ProductSku))
+                var minOrderQuantity = (await _productService.GetProductAsync(line.ProductSku))?
                     .GetOrCreate<InventoryPart>().MinimumOrderQuantity.Value;
 
                 // Choose new quantity based on whether Minimum Order Quantity has a value.

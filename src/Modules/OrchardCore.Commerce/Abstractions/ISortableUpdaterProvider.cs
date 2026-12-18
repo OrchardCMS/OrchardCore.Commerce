@@ -34,7 +34,7 @@ public static class SortableUpdaterProviderExtensions
     /// Selects the first provider where <see cref="ISortableUpdaterProvider{TModel}.IsApplicableAsync"/> evaluates to
     /// <see langword="true"/>.
     /// </summary>
-    public static async Task<ISortableUpdaterProvider<TModel>> GetFirstApplicableProviderAsync<TModel>(
+    public static async Task<ISortableUpdaterProvider<TModel>?> GetFirstApplicableProviderAsync<TModel>(
         this IEnumerable<ISortableUpdaterProvider<TModel>> providers,
         TModel model)
     {

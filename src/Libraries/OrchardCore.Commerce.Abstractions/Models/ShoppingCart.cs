@@ -86,7 +86,7 @@ public class ShoppingCart
     /// Removes an item from the cart.
     /// </summary>
     /// <param name="item">The product variant to remove. Quantity will be ignored.</param>
-    public void RemoveItem(ShoppingCartItem item)
+    public void RemoveItem(ShoppingCartItem? item)
     {
         if (Items.FirstOrDefault(line => line.IsSameProductAs(item)) is { } itemToRemove)
         {

@@ -31,7 +31,7 @@ public class LocalInventoryProvider : IProductInventoryProvider
 
     public Task<bool> IsApplicableAsync(IList<ShoppingCartItem> model) => Task.FromResult(true);
 
-    public async Task<IDictionary<string, int>> QueryAllInventoriesAsync(string sku) =>
+    public async Task<IDictionary<string, int>?> QueryAllInventoriesAsync(string sku) =>
         (await _productService.GetProductAsync(sku))?.GetMaybe<InventoryPart>()?.Inventory;
 
     public async Task<int> QueryInventoryAsync(string sku, string? fullSku = null)
