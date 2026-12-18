@@ -15,7 +15,7 @@ public class UserAddressesUserDisplayDriver : DisplayDriver<User>
     public UserAddressesUserDisplayDriver(IResourceManager resourceManager) =>
         _resourceManager = resourceManager;
 
-    public override Task<IDisplayResult> EditAsync(User model, BuildEditorContext context)
+    public override Task<IDisplayResult?> EditAsync(User model, BuildEditorContext context)
     {
         _resourceManager.RegisterResource("script", ResourceNames.ToggleSecondAddress).AtFoot();
 
