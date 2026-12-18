@@ -1,5 +1,3 @@
-#nullable enable
-
 using OrchardCore.ContentManagement;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,4 +1,5 @@
 using OrchardCore.Commerce.Abstractions;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.Abstractions.Models;
 using System.Collections.Generic;
 using System.Linq;
@@ -19,23 +20,27 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
     protected ShoppingCartPersistenceBase(IEnumerable<IShoppingCartEvents> shoppingCartEvents) =>
         _shoppingCartEvents = shoppingCartEvents;
 
-    public async Task<ShoppingCart> RetrieveAsync(string shoppingCartId)
+    public async Task<ShoppingCart> RetrieveAsync(string? shoppingCartId)
     {
+        shoppingCartId ??= string.Empty;
         var key = GetCacheId(shoppingCartId);
 
         // JSON object is stored for the sake of deep cloning. This ensures any modification of the returned instance
         // won't propagate back the next time RetrieveAsync is called.
-        if (_scopeCache.TryGetValue(key, out var jObject)) return jObject.ToObject<ShoppingCart>();
+        if (_scopeCache.TryGetValue(key, out var jObject) && jObject.ToObject<ShoppingCart>() is { } parsed)
+        {
+            return parsed;
+        }
 
-        var cart = await RetrieveInnerAsync(key) ?? new ShoppingCart();
+        var cart = await RetrieveInnerAsync(key);
         cart.Id = shoppingCartId;
 
         foreach (var shoppingCartEvent in _shoppingCartEvents.OrderBy(provider => provider.Order))
         {
-            cart = await shoppingCartEvent.LoadedAsync(cart) ?? cart;
+            cart = await shoppingCartEvent.LoadedAsync(cart);
         }
 
-        _scopeCache[key] = JObject.FromObject(cart);
+        _scopeCache[key] = StrictJsonHelpers.ToJsonObject(cart);
         return cart;
     }
 
@@ -49,7 +54,7 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
         }
     }
 
-    public async Task RemoveAsync(string shoppingCartId)
+    public async Task RemoveAsync(string? shoppingCartId)
     {
         var key = GetCacheId(shoppingCartId);
 
@@ -84,6 +89,6 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
     /// <param name="key">A prefix and (if set) the shopping cart ID combined.</param>
     /// <returns>A value indicating whether the removal was successful.</returns>
     protected abstract Task<bool> RemoveInnerAsync(string key);
-    protected string GetCacheId(string shoppingCartId) =>
+    protected string GetCacheId(string? shoppingCartId) =>
         string.IsNullOrEmpty(shoppingCartId) ? ShoppingCartPrefix : $"{ShoppingCartPrefix}_{shoppingCartId}";
 }

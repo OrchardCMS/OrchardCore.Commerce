@@ -10,5 +10,5 @@ public record ShoppingCartDisplayingEventContext(
     IList<Amount> Totals,
     IList<LocalizedHtmlString> Headers,
     IList<ShoppingCartLineViewModel> Lines,
-    Address ShippingAddress,
-    Address BillingAddress);
+    Address? ShippingAddress,
+    Address? BillingAddress);

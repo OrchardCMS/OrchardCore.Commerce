@@ -8,11 +8,11 @@ namespace OrchardCore.Commerce.Indexes;
 
 public class SubscriptionPartIndex : MapIndex
 {
-    public string Status { get; set; }
-    public string IdInPaymentProvider { get; set; }
-    public string PaymentProviderName { get; set; }
-    public string UserId { get; set; }
-    public string SerializedMetadata { get; set; }
+    public string? Status { get; set; }
+    public string? IdInPaymentProvider { get; set; }
+    public string? PaymentProviderName { get; set; }
+    public string? UserId { get; set; }
+    public string? SerializedMetadata { get; set; }
     public DateTime StartDateUtc { get; set; }
     public DateTime EndDateUtc { get; set; }
 }

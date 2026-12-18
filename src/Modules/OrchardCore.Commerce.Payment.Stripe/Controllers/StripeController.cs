@@ -25,8 +25,8 @@ public class StripeController : PaymentBaseController
     [AllowAnonymous]
     [HttpGet("stripe/middleware")]
     public async Task<IActionResult> PaymentConfirmation(
-        [FromQuery(Name = "payment_intent")] string paymentIntent = null,
-        [FromQuery] string shoppingCartId = null)
+        [FromQuery(Name = "payment_intent")] string? paymentIntent = null,
+        [FromQuery] string? shoppingCartId = null)
     {
         var result = await _stripePaymentService.PaymentConfirmationAsync(paymentIntent, shoppingCartId);
         return await ProduceActionResultAsync(result);

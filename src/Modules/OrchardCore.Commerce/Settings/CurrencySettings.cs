@@ -5,10 +5,12 @@ namespace OrchardCore.Commerce.Settings;
 /// </summary>
 public class CurrencySettings
 {
+    public const string DefaultValue = "USD";
+
     /// <summary>
     /// Gets or sets the default currency ISO code.
     /// </summary>
-    public string DefaultCurrency { get; set; }
+    public string? DefaultCurrency { get; set; }
 
-    public string CurrentDisplayCurrency { get; set; }
+    public string? CurrentDisplayCurrency { get; set; }
 }

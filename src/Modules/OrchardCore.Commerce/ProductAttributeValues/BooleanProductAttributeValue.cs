@@ -10,6 +10,6 @@ public class BooleanProductAttributeValue : BaseProductAttributeValue<bool>
     {
     }
 
-    public override string Display(CultureInfo culture = null) =>
+    public override string Display(CultureInfo? culture = null) =>
         Value ? FieldName : string.Empty;
 }

@@ -1,5 +1,6 @@
 using Fluid;
 using Fluid.Values;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
 using OrchardCore.Commerce.Settings;
@@ -29,12 +30,13 @@ public class AmountToStringLiquidFilter : ILiquidFilter
         {
             case FluidValues.Number:
                 var currencyCode = arguments["currency"].Or(arguments.At(1))?.ToStringValue() ??
-                                   (await _siteService.GetSettingsAsync<CurrencySettings>()).CurrentDisplayCurrency;
+                    (await _siteService.GetSettingsAsync<CurrencySettings>()).CurrentDisplayCurrency ??
+                    Currency.UnspecifiedCurrency.CurrencyIsoCode;
                 var currency = _currencyProvider.GetCurrency(currencyCode);
                 amount = new(input.ToNumberValue(), currency);
                 break;
             case FluidValues.Object:
-                amount = JObject.FromObject(input.ToObjectValue()).ToObject<Amount>();
+                amount = StrictJsonHelpers.ToJsonObject(input.ToObjectValue()).ToObject<Amount>();
                 break;
             case FluidValues.Array:
             case FluidValues.Blank:

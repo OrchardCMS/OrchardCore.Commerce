@@ -1,4 +1,3 @@
-#nullable enable
 using OrchardCore.Commerce.Payment.Stripe.Models;
 using System.Threading.Tasks;
 

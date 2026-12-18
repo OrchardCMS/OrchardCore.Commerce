@@ -43,7 +43,7 @@ public class ShoppingCartService : IShoppingCartService
         H = htmlLocalizer;
     }
 
-    public async Task<string> RemoveLineAsync(ShoppingCartLineUpdateModel line, string shoppingCartId = null)
+    public async Task<string> RemoveLineAsync(ShoppingCartLineUpdateModel line, string? shoppingCartId = null)
     {
         var errored = string.Empty;
         try
@@ -61,9 +61,9 @@ public class ShoppingCartService : IShoppingCartService
         return errored;
     }
 
-    public async Task<string> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string shoppingCartId = null)
+    public async Task<string?> AddItemAsync(ShoppingCartLineUpdateModel? line, string? token, string? shoppingCartId = null)
     {
-        if (await _shoppingCartSerializer.ParseCartLineAsync(line) is not { } shoppingCartItem)
+        if (line is null || await _shoppingCartSerializer.ParseCartLineAsync(line) is not { } shoppingCartItem)
         {
             return H["Not Found"].Value;
         }
@@ -80,7 +80,7 @@ public class ShoppingCartService : IShoppingCartService
         }
     }
 
-    public async Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string token, string shoppingCartId)
+    public async Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string? token, string? shoppingCartId)
     {
         var parsedLine = await _shoppingCartHelpers.AddToCartAsync(
             shoppingCartId,
@@ -92,10 +92,10 @@ public class ShoppingCartService : IShoppingCartService
             $"ShoppingCart-{token}-{shoppingCartId}");
     }
 
-    public Task<ShoppingCartViewModel> GetAsync(string shoppingCartId = null) =>
+    public Task<ShoppingCartViewModel?> GetAsync(string? shoppingCartId = null) =>
         _shoppingCartHelpers.CreateShoppingCartViewModelAsync(shoppingCartId);
 
-    public async Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string token, string shoppingCartId = null)
+    public async Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string? token, string? shoppingCartId = null)
     {
         var errored = string.Empty;
         var updatedLines = new List<ShoppingCartLineUpdateModel>();
@@ -132,7 +132,7 @@ public class ShoppingCartService : IShoppingCartService
             // Preserve invalid lines in the cart, but modify their Quantity values to valid ones.
             if (!string.IsNullOrEmpty(errored))
             {
-                var minOrderQuantity = (await _productService.GetProductAsync(line.ProductSku))
+                var minOrderQuantity = (await _productService.GetProductAsync(line.ProductSku))?
                     .GetOrCreate<InventoryPart>().MinimumOrderQuantity.Value;
 
                 // Choose new quantity based on whether Minimum Order Quantity has a value.

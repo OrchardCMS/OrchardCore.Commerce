@@ -65,7 +65,7 @@ public class ShoppingCartController : Controller
 
     [HttpGet]
     [Route("cart")]
-    public async Task<ActionResult> Index(string shoppingCartId = null)
+    public async Task<ActionResult> Index(string? shoppingCartId = null)
     {
         if (await _shoppingCartHelpers.CreateShoppingCartViewModelAsync(shoppingCartId) is not { } model)
         {
@@ -122,7 +122,7 @@ public class ShoppingCartController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<ActionResult> Update(ShoppingCartUpdateModel cart, string shoppingCartId)
+    public async Task<ActionResult> Update(ShoppingCartUpdateModel cart, string? shoppingCartId)
     {
         var updatedLines = new List<ShoppingCartLineUpdateModel>();
 
@@ -182,12 +182,12 @@ public class ShoppingCartController : Controller
     }
 
     [HttpGet]
-    public Task<ShoppingCart> Get(string shoppingCartId = null) =>
+    public Task<ShoppingCart> Get(string? shoppingCartId = null) =>
         _shoppingCartPersistence.RetrieveAsync(shoppingCartId);
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<ActionResult> AddItem(ShoppingCartLineUpdateModel line, string shoppingCartId = null)
+    public async Task<ActionResult> AddItem(ShoppingCartLineUpdateModel line, string? shoppingCartId = null)
     {
         try
         {
@@ -208,7 +208,7 @@ public class ShoppingCartController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<ActionResult> RemoveItem(ShoppingCartLineUpdateModel line, string shoppingCartId = null)
+    public async Task<ActionResult> RemoveItem(ShoppingCartLineUpdateModel line, string? shoppingCartId = null)
     {
         if (ModelState.IsValid)
         {

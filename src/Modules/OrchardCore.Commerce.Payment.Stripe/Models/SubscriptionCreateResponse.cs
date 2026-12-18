@@ -2,6 +2,6 @@
 
 public class SubscriptionCreateResponse
 {
-    public string Type { get; set; }
-    public string ClientSecret { get; set; }
+    public string? Type { get; set; }
+    public string? ClientSecret { get; set; }
 }

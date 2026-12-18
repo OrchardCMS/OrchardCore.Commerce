@@ -2,6 +2,7 @@ using OrchardCore.Commerce.Abstractions;
 using OrchardCore.Commerce.Abstractions.Abstractions;
 using OrchardCore.Commerce.Models;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 
 namespace OrchardCore.Commerce.Services;
 
@@ -20,7 +21,7 @@ public class SkuService : ISkuService
             return;
         }
 
-        part.Sku = part.Sku.ToUpperInvariant();
+        part.Sku = part.Sku?.ToUpperInvariant();
     }
 
     /// <summary>Tries to retrieve an SKU generator, if possible.</summary>
@@ -31,7 +32,7 @@ public class SkuService : ISkuService
     /// the system should overwrite the submitted value with a generated one(false || true).
     /// Keep virtual for different implementations to override the default behavior.
     /// </para></remarks>
-    public virtual bool TryGetGenerator(ProductPart part, out ISkuGenerator skuGenerator)
+    public virtual bool TryGetGenerator(ProductPart part, [NotNullWhen(true)] out ISkuGenerator? skuGenerator)
     {
         skuGenerator = _skuGenerators.HighestPriority();
 

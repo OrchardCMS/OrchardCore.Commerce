@@ -44,7 +44,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
 
     protected override string SettingsGroupId => GroupId;
 
-    public override async Task<IDisplayResult> EditAsync(
+    public override async Task<IDisplayResult?> EditAsync(
         ISite model,
         StripeApiSettings section,
         BuildEditorContext context
@@ -68,7 +68,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
                     // Decrypting key.
                     model.SecretKey = section.DecryptSecretKey(_dataProtectionProvider, _logger);
 
-                    model.WebhookSigningSecret = section.WebhookSigningSecret.DecryptStripeApiKey(
+                    model.WebhookSigningSecret = section.WebhookSigningSecret?.DecryptStripeApiKey(
                         _dataProtectionProvider,
                         _logger
                     );
@@ -78,7 +78,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
             .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(
+    public override async Task<IDisplayResult?> UpdateAsync(
         ISite model,
         StripeApiSettings section,
         UpdateEditorContext context
@@ -101,7 +101,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
                 var protector = _dataProtectionProvider.CreateProtector(
                     nameof(StripeApiSettingsConfiguration)
                 );
-                section.SecretKey = protector.Protect(viewModel.SecretKey?.Trim());
+                section.SecretKey = protector.Protect(viewModel.SecretKey?.Trim()!);
             }
 
             section.AccountId = string.IsNullOrWhiteSpace(viewModel.AccountId)
@@ -117,9 +117,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
                 var protector = _dataProtectionProvider.CreateProtector(
                     nameof(StripeApiSettingsConfiguration)
                 );
-                section.WebhookSigningSecret = protector.Protect(
-                    viewModel.WebhookSigningSecret?.Trim()
-                );
+                section.WebhookSigningSecret = protector.Protect(viewModel.WebhookSigningSecret!.Trim());
             }
 
             // Release the tenant to apply settings.

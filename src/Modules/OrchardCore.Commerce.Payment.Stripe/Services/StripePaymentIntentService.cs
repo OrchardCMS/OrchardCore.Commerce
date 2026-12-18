@@ -51,7 +51,7 @@ public class StripePaymentIntentService : IStripePaymentIntentService
             Aborted);
     }
 
-    public async Task<PaymentIntent> CreatePaymentIntentAsync(Amount total, string shoppingCartId = null)
+    public async Task<PaymentIntent> CreatePaymentIntentAsync(Amount total, string? shoppingCartId = null)
     {
         var paymentIntentInfo = await _paymentIntentPersistence.RetrieveAsync(shoppingCartId);
         if (paymentIntentInfo?.Amount == total &&

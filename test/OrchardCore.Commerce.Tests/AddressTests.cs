@@ -66,7 +66,7 @@ public class AddressTests
             regions.Single(region => region.TwoLetterISORegionName == "US");
 
         var json = JsonSerializer.Serialize(Regions.All);
-        var regionsDeserialized = JsonSerializer.Deserialize<IEnumerable<Region>>(json).ToList();
+        var regionsDeserialized = JsonSerializer.Deserialize<IEnumerable<Region>>(json)?.ToList() ?? [];
 
         var original = FindUs(Regions.All);
         JsonSerializer.Serialize(original).ShouldBe(

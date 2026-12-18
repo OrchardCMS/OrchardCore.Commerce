@@ -2,9 +2,12 @@ using OrchardCore.Commerce.Abstractions;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.Extensions;
 using OrchardCore.Commerce.Models;
+using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
+using OrchardCore.Commerce.Settings;
 using OrchardCore.ContentManagement;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -50,11 +53,38 @@ public class PriceProvider : IPriceProvider
 
     private ShoppingCartItem AddPriceToShoppingCartItem(ShoppingCartItem item, ProductPart productPart)
     {
-        var newPrices = productPart
-            .ContentItem
-            .OfType<PricePart>()
-            .Where(pricePart => pricePart.Price.Currency.Equals(_moneyService.CurrentDisplayCurrency))
-            .Select(pricePart => new PrioritizedPrice(0, pricePart.Price));
+        var currency = _moneyService.CurrentDisplayCurrency;
+        var pricePartsList = productPart.ContentItem.OfType<PricePart>().ToList();
+        var priceParts = pricePartsList.AsEnumerable();
+
+        // Handle when there is no hard set currency in the settings.
+        if (currency.CurrencyIsoCode == Currency.UnspecifiedCurrency.CurrencyIsoCode)
+        {
+            if (pricePartsList.Count == 1)
+            {
+                return item.WithPrices([new PrioritizedPrice(0, pricePartsList[0].Price)]);
+            }
+
+            var displayCurrency = Currency.FromCulture(CultureInfo.CurrentUICulture).CurrencyIsoCode;
+            var defaultCurrency = _moneyService.DefaultCurrency.CurrencyIsoCode;
+            priceParts = priceParts.OrderBy(pricePart => pricePart.Price.Currency.CurrencyIsoCode switch
+            {
+                { } displayValue when displayValue == displayCurrency => 0,
+                { } defaultValue when defaultValue == defaultCurrency => 1,
+                CurrencySettings.DefaultValue => 2,
+                _ => 3,
+            });
+        }
+        else
+        {
+            priceParts = priceParts
+                .Where(pricePart => pricePart.Price.Currency.Equals(currency));
+        }
+
+        var newPrices = priceParts
+            .Reverse()
+            .Select((pricePart, index) => new PrioritizedPrice(index, pricePart.Price))
+            .Reverse();
         return item.WithPrices(newPrices);
     }
 }

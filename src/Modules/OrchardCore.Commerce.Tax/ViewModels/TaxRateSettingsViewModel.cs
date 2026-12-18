@@ -5,7 +5,7 @@ namespace OrchardCore.Commerce.Tax.ViewModels;
 
 public class TaxRateSettingsViewModel : TaxRateSettings
 {
-    public string RatesJson { get; set; }
+    public string? RatesJson { get; set; }
 
     public override void CopyFrom(TaxRateSettings other)
     {

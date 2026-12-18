@@ -24,23 +24,23 @@ namespace OrchardCore.Commerce.Tests;
 public class ShoppingCartControllerTests
 {
 #pragma warning disable CA1859 // Use concrete types when possible for improved performance
-    // This change would break the IShoppingCartPersistence reference in the consumer classes and
-    // it would lead to multiple test failing due to NRE when accessing methods in IShoppingCartPersistence.
+    // This change would break the IShoppingCartPersistence reference in the consumer classes, and it would lead to
+    // multiple test failing due to NRE when accessing methods in IShoppingCartPersistence.
     private readonly IShoppingCartPersistence _cartStorage = new FakeCartStorage();
 #pragma warning restore CA1859 // Use concrete types when possible for improved performance
 
     private readonly Dictionary<string, string[]> _attrSet1 = new()
     {
-        { "ProductPart3.attr1", new[] { "true" } },
+        { "ProductPart3.attr1", ["true"] },
     };
     private readonly Dictionary<string, string[]> _attrSet2 = new()
     {
-        { "ProductPart3.attr1", new[] { "false" } },
+        { "ProductPart3.attr1", ["false"] },
     };
     private readonly Dictionary<string, string[]> _attrSet3 = new()
     {
-        { "ProductPart3.attr1", new[] { "true" } },
-        { "ProductPart3.attr2", new[] { "bar", "baz" } },
+        { "ProductPart3.attr1", ["true"] },
+        { "ProductPart3.attr2", ["bar", "baz"] },
     };
     private readonly HashSet<IProductAttributeValue> _attrSet1Parsed =
     [
@@ -222,16 +222,16 @@ public class ShoppingCartControllerTests
 
     private static Task<ActionResult> AddItemAsync(
         ShoppingCartController controller,
-        string cartId,
+        string? cartId,
         int quantity,
         string sku,
-        IDictionary<string, string[]> attributes = null) =>
+        IDictionary<string, string[]>? attributes = null) =>
         controller.AddItem(
             new ShoppingCartLineUpdateModel
             {
                 Quantity = quantity,
                 ProductSku = sku,
-                Attributes = attributes,
+                Attributes = attributes ?? new Dictionary<string, string[]>(),
             },
             cartId);
 }

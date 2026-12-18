@@ -1,7 +1,8 @@
 @model DiscountPartViewModel
 
 @{
-    var discount = Model.Discount;
+    if (Model.Discount is not { } discount) { return; }
+
     var discountPercentageValue = discount.DiscountPercentage;
     var maximumProducts = discount.MaximumProducts;
     var minimumProducts = discount.MinimumProducts;

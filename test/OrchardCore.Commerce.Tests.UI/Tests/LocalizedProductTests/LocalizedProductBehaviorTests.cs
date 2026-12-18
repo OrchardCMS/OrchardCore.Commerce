@@ -46,6 +46,7 @@ public class LocalizedProductBehaviorTests : UITestBase
                 await context.GoToAdminRelativeUrlAsync("/Settings/commerce");
                 await context.SetDropdownByValueAsync(By.Id("ISite_CurrencySettings_CurrentDisplayCurrency"), _localizedCurrency);
                 await context.ClickReliablyOnAsync(By.ClassName("save"));
+                context.ErrorMessageShouldNotExist();
 
                 await GoToLocalizedProductAsync(context);
                 await context.ClickReliablyOnAsync(By.LinkText("View"));

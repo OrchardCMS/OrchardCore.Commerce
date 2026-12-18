@@ -53,7 +53,7 @@ public class PriceVariantProvider : IPriceProvider
         return [.. updatedModel];
     }
 
-    private async Task<ShoppingCartItem> AddPriceToShoppingCartItemAsync(ShoppingCartItem item, ProductPart productPart)
+    private async Task<ShoppingCartItem?> AddPriceToShoppingCartItemAsync(ShoppingCartItem item, ProductPart productPart)
     {
         var priceVariantsPart = productPart.ContentItem.GetMaybe<PriceVariantsPart>();
 

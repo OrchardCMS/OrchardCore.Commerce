@@ -45,7 +45,7 @@ public class WebhookController : ControllerBase
         try
         {
             var stripeApiSettings = (await _siteService.GetSiteSettingsAsync()).GetOrCreate<StripeApiSettings>();
-            var webhookSigningKey = stripeApiSettings.DecryptWebhookSigningSecret(_dataProtectionProvider, _logger);
+            var webhookSigningKey = stripeApiSettings.DecryptWebhookSigningSecret(_dataProtectionProvider, _logger)!;
 
             var stripeEvent = _stripeHelperService.PrepareStripeEvent(
                 json,

@@ -7,8 +7,8 @@ namespace OrchardCore.Commerce.Payment.Exactly.Models;
 public class ExactlyResponse<T>
     where T : IExactlyResponseData
 {
-    public T Data { get; set; }
-    public IEnumerable<ExactlyError> Errors { get; set; }
+    public T? Data { get; set; }
+    public IEnumerable<ExactlyError>? Errors { get; set; }
 
     public void ThrowIfHasErrors()
     {

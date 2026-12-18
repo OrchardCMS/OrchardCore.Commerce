@@ -29,7 +29,7 @@ public class OrderSuccessTests : UITestBase
                 // Create order with successful payment.
                 var orderCreateTime = DateTime.UtcNow.Ticks;
                 await context.GoToAsync<OrderController>(controller =>
-                    controller.CreateOrderWithSuccessfulPayment(orderCreateTime, null));
+                    controller.CreateOrderWithSuccessfulPayment(orderCreateTime, shoppingCartId: null));
                 context.Exists(By.XPath("//h4[contains(.,'Thank you for your purchase!')]"));
             });
 
@@ -47,8 +47,8 @@ public class OrderSuccessTests : UITestBase
                 await context.ClickAndFillInWithRetriesAsync(QuantityFieldBy(2), "2");
                 await context.ClickReliablyOnAsync(By.XPath("//button[contains(., 'Update')]"));
 
-                context.Get(QuantityFieldBy(1)).GetAttribute("value").ShouldBeAsString(2);
-                context.Get(QuantityFieldBy(2)).GetAttribute("value").ShouldBeAsString(2);
+                context.Get(QuantityFieldBy(1)).GetAttribute("value").ShouldNotBeNull().ShouldBeAsString(2);
+                context.Get(QuantityFieldBy(2)).GetAttribute("value").ShouldNotBeNull().ShouldBeAsString(2);
             });
 
     private static async Task AddProductToCartAsync(UITestContext context, string contentItemId)

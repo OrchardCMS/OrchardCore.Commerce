@@ -7,7 +7,7 @@
 @{
     var serializedAvailableCurrencyCodes = JsonSerializer.Serialize(
         MoneyService.Currencies.ToDictionary(currency => currency.CurrencyIsoCode, currency => currency.Symbol));
-    var defaultCurrencyCode = MoneyService.DefaultCurrency.CurrencyIsoCode ?? "USD";
+    var defaultCurrencyCode = MoneyService.DefaultCurrency.CurrencyIsoCode;
 }
 
 <section id="shopping-cart">

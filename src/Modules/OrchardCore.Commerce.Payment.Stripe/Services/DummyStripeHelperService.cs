@@ -6,8 +6,8 @@ namespace OrchardCore.Commerce.Payment.Stripe.Services;
 public class DummyStripeHelperService : IStripeHelperService
 {
     // Set the event type to what you want to return.
-    public static string Type { get; set; }
-    public static IHasObject EventDataObject { get; set; }
+    public static string? Type { get; set; }
+    public static IHasObject? EventDataObject { get; set; }
 
     public Event PrepareStripeEvent(
         string json,

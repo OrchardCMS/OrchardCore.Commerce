@@ -22,7 +22,7 @@ namespace OrchardCore.Commerce.Drivers;
 
 public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
 {
-    public override IDisplayResult Display(DiscountPart part, BuildPartDisplayContext context) =>
+    public override IDisplayResult? Display(DiscountPart part, BuildPartDisplayContext context) =>
         part.IsValidAndActive() && CalculateNewPrice((DiscountInformation)part, part) is { IsValid: true } newPrice
             ? Initialize<DiscountPartViewModel>(nameof(DiscountPart), viewModel =>
                     BuildViewModel(viewModel, (DiscountInformation)part, part, newPrice))
@@ -45,10 +45,10 @@ public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
         if (newPrice != null) model.NewPrice.Amount = newPrice.Value;
     }
 
-    private static Amount? CalculateNewPrice(DiscountInformation discount, DiscountPart part)
+    private static Amount? CalculateNewPrice(DiscountInformation discount, DiscountPart? part)
     {
         var contentItem = part?.ContentItem;
-        var newPrice = contentItem?.GetMaybe<TaxPart>()?.GrossPrice?.Amount is { IsValid: true } grossPrice
+        var newPrice = contentItem?.GetMaybe<TaxPart>()?.GrossPrice.Amount is { IsValid: true } grossPrice
             ? grossPrice
             : contentItem?.GetMaybe<PricePart>()?.Price;
 
@@ -70,13 +70,17 @@ public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
             _shoppingCartHelpers = shoppingCartHelpers;
         }
 
-        public override async Task<IDisplayResult> DisplayAsync(ProductPart part, BuildPartDisplayContext context)
+        public override async Task<IDisplayResult?> DisplayAsync(ProductPart part, BuildPartDisplayContext context)
         {
-            if (context.DisplayType == CommonContentDisplayTypes.SummaryAdmin) return null;
+            if (context.DisplayType == CommonContentDisplayTypes.SummaryAdmin || part.Sku == null) return null;
 
             try
             {
-                var model = await _shoppingCartHelpers.EstimateProductAsync(shoppingCartId: null, part.Sku);
+                if (await _shoppingCartHelpers.EstimateProductAsync(shoppingCartId: null, part.Sku) is not { } model)
+                {
+                    return null;
+                }
+
                 var data = model.AdditionalData;
 
                 var discounts = data.GetDiscounts().ToList();

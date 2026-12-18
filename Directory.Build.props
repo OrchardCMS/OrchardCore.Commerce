@@ -1,8 +1,9 @@
 <Project>
-  <!-- Uncomment this to run .NET static code analyzers during rebuilds. -->
-  <!--<PropertyGroup>
-    <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild>
-  </PropertyGroup>-->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <!-- Uncomment this to run .NET static code analyzers during rebuilds. -->
+    <!-- <RunAnalyzersDuringBuild>true</RunAnalyzersDuringBuild> -->
+  </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Condition="!Exists($(LombiqAnalyzersPath))" Include="Lombiq.Analyzers.OrchardCore">

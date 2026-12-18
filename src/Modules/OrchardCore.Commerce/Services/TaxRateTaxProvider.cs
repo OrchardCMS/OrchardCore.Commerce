@@ -32,7 +32,7 @@ public class TaxRateTaxProvider : ITaxProvider
                 var taxRate = MatchTaxRate(
                     taxRates.Rates,
                     model.ShippingAddress,
-                    item.Content.GetMaybe<TaxPart>()?.ProductTaxCode?.Text,
+                    item.Content.GetMaybe<TaxPart>()?.ProductTaxCode.Text,
                     model.VatNumber,
                     model.IsCorporation);
 
@@ -58,19 +58,19 @@ public class TaxRateTaxProvider : ITaxProvider
                 MatchTaxRate(
                     taxRates.Rates,
                     model.ShippingAddress,
-                    item.Content.GetMaybe<TaxPart>()?.ProductTaxCode?.Text,
+                    item.Content.GetMaybe<TaxPart>()?.ProductTaxCode.Text,
                     model.VatNumber,
                     model.IsCorporation) >= 0);
         });
 
-    private static bool IsMatchingOrEmptyPattern(string pattern, string text) =>
+    private static bool IsMatchingOrEmptyPattern(string? pattern, string? text) =>
         string.IsNullOrEmpty(pattern) || (text ?? string.Empty).RegexIsMatch(pattern);
 
     private static decimal MatchTaxRate(
         IEnumerable<TaxRateSetting> taxRates,
-        Address destinationAddress,
-        string taxCode,
-        string vatNumber,
+        Address? destinationAddress,
+        string? taxCode,
+        string? vatNumber,
         bool buyerIsCorporation)
     {
         destinationAddress ??= new Address();
