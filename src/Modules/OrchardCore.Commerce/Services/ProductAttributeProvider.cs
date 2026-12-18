@@ -25,7 +25,7 @@ public class ProductAttributeProvider : IProductAttributeProvider
     public IProductAttributeValue CreateFromValue(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        object value)
+        object? value)
     {
         var attributeFieldTypeName = attributeFieldDefinition.FieldDefinition.Name;
         if (value == null || !_supportedTypeNames.Contains(attributeFieldTypeName)) return null;
@@ -65,9 +65,9 @@ public class ProductAttributeProvider : IProductAttributeProvider
         IList<IProductAttributeValue> attributesList) => Task.CompletedTask;
 
     public IProductAttributeValue Parse(
-        ContentTypePartDefinition partDefinition,
-        ContentPartFieldDefinition attributeFieldDefinition,
-        string[] value)
+        ContentTypePartDefinition? partDefinition,
+        ContentPartFieldDefinition? attributeFieldDefinition,
+        string[]? value)
     {
         if (partDefinition?.Name is not { } partTypeName ||
             attributeFieldDefinition?.Name is not { } attributeFieldName ||

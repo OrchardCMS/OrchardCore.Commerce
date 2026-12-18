@@ -53,7 +53,7 @@ public class ProductService : IProductService
         return await FillContentItemsAndGetProductPartsAsync(contentItems);
     }
 
-    public async Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart productPart)
+    public async Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart? productPart)
     {
         var sku = item.ProductSku.ToUpperInvariant();
         if (productPart == null) return sku;

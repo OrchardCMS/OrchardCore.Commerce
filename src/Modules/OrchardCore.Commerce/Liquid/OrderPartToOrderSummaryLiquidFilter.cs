@@ -22,7 +22,7 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
     public OrderPartToOrderSummaryLiquidFilter(IOrderLineItemService orderLineItemService) =>
         _orderLineItemService = orderLineItemService;
 
-    public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context) =>
+    public ValueTask<FluidValue> ProcessAsync(FluidValue? input, FilterArguments arguments, LiquidTemplateContext context) =>
         input?.ToObjectValue() is { } objectOrderPart &&
         JObject.FromObject(objectOrderPart).ToObject<OrderPart>() is { } orderPart
             ? ProcessInnerAsync(orderPart)

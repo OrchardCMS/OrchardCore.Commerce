@@ -297,7 +297,7 @@ public class StripePaymentService : IStripePaymentService
 
     public async Task<PaymentIntentConfirmOptions> GetStripeConfirmParametersAsync(
         string returnUrl,
-        ContentItem order = null)
+        ContentItem? order = null)
     {
         if (order == null)
         {

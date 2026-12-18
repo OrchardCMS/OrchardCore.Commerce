@@ -32,7 +32,7 @@ public static class HttpContextExtensions
     }
 
     public static Task<(Address Shipping, Address Billing)> GetUserAddressIfNullAsync(
-        this IHttpContextAccessor hca,
+        this IHttpContextAccessor? hca,
         Address shipping,
         Address billing) =>
         GetUserAddressIfNullAsync(hca?.HttpContext, shipping, billing);

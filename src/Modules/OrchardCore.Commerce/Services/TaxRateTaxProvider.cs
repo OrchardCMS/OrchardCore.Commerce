@@ -63,12 +63,12 @@ public class TaxRateTaxProvider : ITaxProvider
                     model.IsCorporation) >= 0);
         });
 
-    private static bool IsMatchingOrEmptyPattern(string pattern, string text) =>
+    private static bool IsMatchingOrEmptyPattern(string pattern, string? text) =>
         string.IsNullOrEmpty(pattern) || (text ?? string.Empty).RegexIsMatch(pattern);
 
     private static decimal MatchTaxRate(
         IEnumerable<TaxRateSetting> taxRates,
-        Address destinationAddress,
+        Address? destinationAddress,
         string taxCode,
         string vatNumber,
         bool buyerIsCorporation)

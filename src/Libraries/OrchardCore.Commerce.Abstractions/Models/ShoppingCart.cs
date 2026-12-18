@@ -44,7 +44,7 @@ public class ShoppingCart
     /// sharing it and mutating the object passed in.
     /// </para>
     /// </remarks>
-    public ShoppingCart(IEnumerable<ShoppingCartItem> items) =>
+    public ShoppingCart(IEnumerable<ShoppingCartItem>? items) =>
         Items = new List<ShoppingCartItem>(items ?? []);
 
     /// <summary>

@@ -186,7 +186,7 @@ public class OrderLineItemService : IOrderLineItemService
     }
 
     private static IEnumerable<DiscountInformation> GetDiscounts(
-        IDictionary<string, IEnumerable<DiscountInformation>> storedDiscounts,
+        IDictionary<string, IEnumerable<DiscountInformation>>? storedDiscounts,
         OrderLineItemViewModel item)
     {
         var discounts = storedDiscounts?.GetMaybe(item.ProductSku)?.AsList();

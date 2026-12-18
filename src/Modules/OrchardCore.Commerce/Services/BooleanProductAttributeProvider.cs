@@ -30,7 +30,7 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
     public IProductAttributeValue Parse(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        string[] value) =>
+        string[]? value) =>
             new BooleanProductAttributeValue(
                 partDefinition.Name + "." + attributeFieldDefinition.Name,
                 value?.Contains("true", StringComparer.InvariantCultureIgnoreCase) == true);
@@ -73,8 +73,8 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
         }
     }
 
-    public IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
-        new Dictionary<string, IDictionary<string, string>>
+    public IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
+        new Dictionary<string, IDictionary<string, string?>>
         {
             {
                 Boolean,

@@ -45,7 +45,7 @@ public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
         if (newPrice != null) model.NewPrice.Amount = newPrice.Value;
     }
 
-    private static Amount? CalculateNewPrice(DiscountInformation discount, DiscountPart part)
+    private static Amount? CalculateNewPrice(DiscountInformation discount, DiscountPart? part)
     {
         var contentItem = part?.ContentItem;
         var newPrice = contentItem?.GetMaybe<TaxPart>()?.GrossPrice?.Amount is { IsValid: true } grossPrice

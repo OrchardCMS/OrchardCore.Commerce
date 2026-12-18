@@ -122,8 +122,8 @@ public class StripeCustomerService : IStripeCustomerService
     }
 
     private static CustomerUpdateOptions PopulateCustomerUpdateOptions(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
         string phone) =>
         new()
@@ -159,7 +159,7 @@ public class StripeCustomerService : IStripeCustomerService
         State = address.Province,
     };
 
-    private static ShippingOptions CreateShippingOptions(Address shippingAddress) =>
+    private static ShippingOptions CreateShippingOptions(Address? shippingAddress) =>
         shippingAddress?.Name != null
             ? new ShippingOptions
             {

@@ -117,7 +117,7 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
                                 .FirstOrDefault(attributeValue => attributeValue != null)
                             : null));
 
-    public async Task<ShoppingCartItem> ParseCartLineAsync(ShoppingCartLineUpdateModel line)
+    public async Task<ShoppingCartItem> ParseCartLineAsync(ShoppingCartLineUpdateModel? line)
     {
         if (await _productService.GetProductAsync(line?.ProductSku) is not { } product) return null;
 

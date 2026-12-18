@@ -30,7 +30,7 @@ public class TextProductAttributeValue
 
     public override bool Equals(object obj) => base.Equals(obj);
 
-    public override bool Equals(IProductAttributeValue<IEnumerable<string>> other) =>
+    public override bool Equals(IProductAttributeValue<IEnumerable<string>>? other) =>
         other?.Value == null || !other.Value.Any()
             ? Value == null || !Value.Any()
             : Value?.Any() == true &&

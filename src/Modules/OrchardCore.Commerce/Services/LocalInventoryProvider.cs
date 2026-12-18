@@ -61,7 +61,7 @@ public class LocalInventoryProvider : IProductInventoryProvider
         return model;
     }
 
-    private async Task UpdateInventoryAsync(ProductPart productPart, int difference, string fullSku = null)
+    private async Task UpdateInventoryAsync(ProductPart? productPart, int difference, string fullSku = null)
     {
         await _lock.WaitAsync();
 
