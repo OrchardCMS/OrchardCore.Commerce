@@ -45,7 +45,7 @@ public static class StripeSubscriptionEndpoint
         // Create customer if it doesn't exist.
         if (string.IsNullOrEmpty(viewModel.CustomerId))
         {
-            var orderPart = viewModel.OrderPart;
+            var orderPart = viewModel.OrderPart ?? new();
             var shippingAddress = orderPart.ShippingAddress.Address;
             var billingAddress = orderPart.BillingAddress.Address;
             var options = new CustomerCreateOptions

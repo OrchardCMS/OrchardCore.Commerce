@@ -24,6 +24,6 @@ public class StripeConfirmationTokenService : IStripeConfirmationTokenService
     public async Task<ConfirmationToken> GetConfirmationTokenAsync(string confirmationTokenId) =>
         await _confirmationTokenService.GetAsync(
             confirmationTokenId,
-            cancellationToken: _hca.HttpContext.RequestAborted,
+            cancellationToken: _hca.HttpContext?.RequestAborted ?? default,
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync());
 }

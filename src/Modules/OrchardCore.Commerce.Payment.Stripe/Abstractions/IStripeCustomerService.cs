@@ -29,10 +29,10 @@ public interface IStripeCustomerService
     /// </summary>
     /// <param name="email">If not provided the current user's email will be used.</param>
     Task<Customer> GetAndUpdateOrCreateCustomerAsync(
-        Address billingAddress,
-        Address shippingAddress,
-        string email,
-        string phone);
+        Address? billingAddress,
+        Address? shippingAddress,
+        string? email,
+        string? phone);
 
     /// <summary>
     /// Create a new customer in Stripe with the given <paramref name="customerCreateOptions"/>.

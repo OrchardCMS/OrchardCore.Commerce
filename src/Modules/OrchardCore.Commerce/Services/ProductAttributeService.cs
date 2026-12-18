@@ -26,8 +26,10 @@ public class ProductAttributeService : IProductAttributeService
     public ProductAttributeService(IContentDefinitionManager contentDefinitionManager) =>
         _contentDefinitionManager = contentDefinitionManager;
 
-    public async Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem product)
+    public async Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem? product)
     {
+        if (product == null) return [];
+
         var productAttributeTypes = product.GetFieldTypes<ProductAttributeField>();
         var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(product.ContentType);
 
@@ -44,8 +46,7 @@ public class ProductAttributeService : IProductAttributeService
                         partName: typePartDefinition.Name,
                         field: field,
                         settings: settings);
-                }))
-            .Where(description => description.Field != null);
+                }));
     }
 
     public (ContentTypePartDefinition PartDefinition, ContentPartFieldDefinition FieldDefinition)
@@ -115,7 +116,7 @@ public class ProductAttributeService : IProductAttributeService
 
         var predefinedAttributes = attributes
             .OfType<IPredefinedValuesProductAttributeValue>()
-            .Where(attribute => predefinedAttributeValues.Contains(attribute.AttributeName))
+            .Where(attribute => attribute.AttributeName != null && predefinedAttributeValues.Contains(attribute.AttributeName))
             .OrderBy(value => value.AttributeName, StringComparer.Ordinal);
 
         return string

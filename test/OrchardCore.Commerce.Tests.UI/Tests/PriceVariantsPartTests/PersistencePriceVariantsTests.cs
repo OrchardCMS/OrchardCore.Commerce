@@ -74,7 +74,7 @@ public class PersistencePriceVariantsTests : UITestBase
             await context.ClickReliablyOnAsync(By.CssSelector("input[value='TextProductAttributeField']"));
             await context.ClickReliablyOnAsync(By.CssSelector("button[value='SaveAndConfigure']"));
             // Can't use "ClickAndFillInWithRetriesAsync" because the newlines don't match on Windows.
-            context.Driver.TryFillElement(
+            context.Driver.ShouldNotBeNull().TryFillElement(
                 context.Get(By.Id("PriceVariantsProduct_Color_TextProductAttributeFieldSettingsDriver_PredefinedValues")),
                 string.Join(Keys.Enter, "Red", "Green", "Blue"));
             await context.ClickReliablyOnAsync(
@@ -84,7 +84,7 @@ public class PersistencePriceVariantsTests : UITestBase
             await context.ClickReliablyOnSubmitAsync();
 
             await context.GoToContentItemListAsync(Constants.ContentTypes.PriceVariantsProduct);
-            var viewAbsoluteUri = new Uri(context.ExecuteScript("return document.querySelector('.view').href;").ToString());
+            var viewAbsoluteUri = new Uri(context.ExecuteScript("return document.querySelector('.view').href;").ShouldNotBeNull().ToString()!);
             await context.ClickReliablyOnAsync(By.ClassName("edit"));
             byPriceEditors1.ForEach(by => context.Missing(by));
             byPriceEditors2.ForEach(by => context.Exists(by));

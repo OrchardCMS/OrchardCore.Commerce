@@ -10,10 +10,11 @@
     var attributeDescriptions = await AttributeService.GetProductAttributeFieldsAsync(Model.Product as ContentItem);
     var booleanAttributeFields = attributeDescriptions.Where(attr => attr.Field is BooleanProductAttributeField);
     var settings = booleanAttributeFields
-        .FirstOrDefault(attr => attr.Name == attributeValue.FieldName).Settings as BooleanProductAttributeFieldSettings;
+        .FirstOrDefault(attr => attr.Name == attributeValue?.FieldName)?
+        .Settings as BooleanProductAttributeFieldSettings;
 
     TagBuilder tag = Tag(Model, "li");
     tag.AddCssClass("list-inline-item");
-    tag.InnerHtml.Append((settings.Label ?? attributeValue.FieldName) + ": " + (T[attributeValue.Value ? "Yes" : "No"].Value));
+    tag.InnerHtml.Append((settings?.Label ?? attributeValue?.FieldName) + ": " + (T[attributeValue?.Value == true ? "Yes" : "No"].Value));
     @tag
 }

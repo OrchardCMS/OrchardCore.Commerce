@@ -3,6 +3,9 @@
 @model ProductPartViewModel
 
 @{
+    Model.Attributes ??= [];
+    Model.ProductPart ??= new();
+
     var id = $"product-{Model.Sku}";
     var attributes = Model
         .Attributes
