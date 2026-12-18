@@ -32,7 +32,7 @@ public class ProductBehaviorTests : UITestBase
 
                 context.Get(By.ClassName("shopping-cart-widget")).Click();
 
-                context.Driver.Exists(By.XPath("//a[contains(., 'Test Product')]").Visible());
+                context.Exists(By.XPath("//a[contains(., 'Test Product')]").Visible());
             });
 
     [Fact]
@@ -45,7 +45,7 @@ public class ProductBehaviorTests : UITestBase
 
             await context.ClickReliablyOnSubmitAsync();
 
-            context.Driver.Exists(By.XPath("//li[contains(., 'Size: Small')]").Visible());
+            context.Exists(By.XPath("//li[contains(., 'Size: Small')]").Visible());
         });
 
     [Fact]
