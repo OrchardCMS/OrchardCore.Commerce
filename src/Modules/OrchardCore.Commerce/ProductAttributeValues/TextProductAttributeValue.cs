@@ -11,7 +11,7 @@ public class TextProductAttributeValue
 {
     public object? UntypedPredefinedValue => PredefinedValue;
 
-    public string PredefinedValue => Value?.FirstOrDefault();
+    public string? PredefinedValue => Value?.FirstOrDefault();
 
     public TextProductAttributeValue(string attributeName, IEnumerable<string> values)
         : base(attributeName, values)
@@ -28,7 +28,7 @@ public class TextProductAttributeValue
             ? string.Empty
             : FieldName + ": " + string.Join(", ", Value);
 
-    public override bool Equals(object obj) => base.Equals(obj);
+    public override bool Equals(object? obj) => base.Equals(obj);
 
     public override bool Equals(IProductAttributeValue<IEnumerable<string>>? other) =>
         other?.Value == null || !other.Value.Any()
@@ -40,5 +40,5 @@ public class TextProductAttributeValue
     public override int GetHashCode() =>
         Value is null ? 1.GetHashCode() : Value.Aggregate(1.GetHashCode(), (code, val) => (code, val).GetHashCode());
 
-    public override string ToString() => AttributeName + ": " + string.Join(", ", Value);
+    public override string ToString() => AttributeName + ": " + string.Join(", ", Value?.NotNull() ?? []);
 }

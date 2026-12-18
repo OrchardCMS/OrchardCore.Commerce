@@ -20,5 +20,5 @@ public interface IPredefinedValuesProductAttributeValue<out T> : IPredefinedValu
     /// <summary>
     /// Gets a predefined value a product attribute field can take.
     /// </summary>
-    public T PredefinedValue { get; }
+    public string? PredefinedValue { get; }
 }
