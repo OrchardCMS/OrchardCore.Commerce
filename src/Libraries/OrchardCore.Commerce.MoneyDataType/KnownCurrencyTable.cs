@@ -18,10 +18,10 @@ internal static class KnownCurrencyTable
         if (CurrencyTable == null) InitCurrencyCodeTable();
     }
 
-    internal static ICurrency FromIsoCode(string isoCode)
+    internal static ICurrency? FromIsoCode(string isoCode)
     {
         EnsureCurrencyTable();
-        return CurrencyTable![isoCode];
+        return CurrencyTable!.TryGetValue(isoCode, out var currency) ? currency : null;
     }
 
     private static void InitCurrencyCodeTable()
@@ -63,7 +63,7 @@ internal static class KnownCurrencyTable
                 .Select(culture => new Currency(culture))
                 .Cast<ICurrency>()
                 .Distinct(new CurrencyEqualityComparer())
-                .ToDictionary(currency => currency.CurrencyIsoCode, currency => currency);
+                .ToDictionary(currency => currency.CurrencyIsoCode, currency => currency, StringComparer.OrdinalIgnoreCase);
 
             AddCurrency(new Currency("BitCoin", "BitCoin", "₿", "BTC", 8));
             AddCurrency(Currency.Euro); // International currency not derived from a culture.

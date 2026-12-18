@@ -184,8 +184,13 @@ public readonly partial struct Currency
             case "EUR": return Euro;
             default:
                 KnownCurrencyTable.EnsureCurrencyTable();
-                var result = providers?.GetFirstCurrency(currency => currency.CurrencyIsoCode == isoCode);
-                return result ?? UnspecifiedCurrency;
+                var a = providers?.GetFirstCurrency(currency =>
+                    isoCode.Equals(currency.CurrencyIsoCode, StringComparison.OrdinalIgnoreCase));
+                var b = KnownCurrencyTable.FromIsoCode(isoCode);
+                return providers?.GetFirstCurrency(currency =>
+                        isoCode.Equals(currency.CurrencyIsoCode, StringComparison.OrdinalIgnoreCase)) ??
+                    KnownCurrencyTable.FromIsoCode(isoCode) ??
+                    UnspecifiedCurrency;
         }
     }
 

@@ -4,6 +4,7 @@ using OrchardCore.Commerce.Abstractions.Abstractions;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
+using OrchardCore.Commerce.Settings;
 using OrchardCore.Commerce.ViewModels;
 using OrchardCore.ContentManagement.Display.ContentDisplay;
 using OrchardCore.ContentManagement.Display.Models;
@@ -128,10 +129,10 @@ public class OrderPartDisplayDriver : ContentPartDisplayDriver<OrderPart>
                 fullSku,
                 currenciesMatch
                     ? lineItem.UnitPrice
-                    : new Amount(0, _moneyService.DefaultCurrency ?? _currencyProvider.GetCurrency("USD")),
+                    : new Amount(0, _moneyService.DefaultCurrency ?? _currencyProvider.GetCurrency(CurrencySettings.DefaultValue)),
                 currenciesMatch
                     ? lineItem.LinePrice
-                    : new Amount(0, _moneyService.DefaultCurrency ?? _currencyProvider.GetCurrency("USD")),
+                    : new Amount(0, _moneyService.DefaultCurrency ?? _currencyProvider.GetCurrency(CurrencySettings.DefaultValue)),
                 productPart.ContentItem.ContentItemVersionId,
                 attributesList,
                 lineItem.SelectedAttributes
