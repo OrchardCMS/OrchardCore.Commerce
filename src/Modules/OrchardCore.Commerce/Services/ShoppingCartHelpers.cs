@@ -242,8 +242,8 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
     {
         static string TrimSku(ShoppingCartItem item) => item.ProductSku.Split('-')[0];
 
-        var contentItems = (await _productService.GetProductsAsync(shoppingCart.Items.Select(TrimSku)))
-            .ToDictionary(item => item.Sku, item => item.ContentItem);
+        var products = (await _productService.GetProductsAsync(shoppingCart.Items.Select(TrimSku)))
+            .ToDictionaryBySku();
 
         return await shoppingCart.Items.AwaitEachAsync(async item =>
         {
@@ -262,7 +262,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
                 fullSku,
                 price,
                 item.Quantity * price,
-                contentItems[TrimSku(item)].ContentItemVersionId,
+                products[TrimSku(item)].ContentItem.ContentItemVersionId,
                 item.Attributes,
                 selectedAttributes);
         });

@@ -28,8 +28,8 @@ public record PromotionAndTaxProviderContext(
     public static PromotionAndTaxProviderContext FromShoppingCartLineViewModels(
         IEnumerable<ShoppingCartLineViewModel> lines,
         IEnumerable<Amount> totalsByCurrency,
-        Address shippingAddress,
-        Address billingAddress,
+        Address? shippingAddress,
+        Address? billingAddress,
         DateTime? purchaseDateTime = null) =>
         new(
             lines.Select(line => new PromotionAndTaxProviderContextLineItem(

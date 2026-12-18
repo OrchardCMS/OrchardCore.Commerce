@@ -40,7 +40,7 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {
-        var selectedBooleanAttributes = new Dictionary<string, string>();
+        var selectedBooleanAttributes = new Dictionary<string, string?>();
         if (selectedAttributes.TryGetValue(Boolean, out var selectedBooleanAttributesRaw))
         {
             selectedBooleanAttributes = selectedBooleanAttributesRaw.ToDictionary(
@@ -48,7 +48,7 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
         }
         else
         {
-            selectedAttributes.Add(Boolean, new Dictionary<string, string>());
+            selectedAttributes.Add(Boolean, new Dictionary<string, string?>());
         }
 
         var booleanAttributesList = (await _productAttributeService.GetProductAttributeFieldsAsync(productPart.ContentItem))

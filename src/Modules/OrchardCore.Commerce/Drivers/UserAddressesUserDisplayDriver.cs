@@ -25,6 +25,6 @@ public class UserAddressesUserDisplayDriver : DisplayDriver<User>
             ".forEach(element => element.required = false);" +
             "</script>"));
 
-        return Task.FromResult<IDisplayResult>(null);
+        return Task.FromResult<IDisplayResult?>(null);
     }
 }

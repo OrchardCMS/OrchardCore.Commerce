@@ -45,7 +45,7 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {
-        var selectedNumericAttributes = new Dictionary<string, string>();
+        var selectedNumericAttributes = new Dictionary<string, string?>();
         if (selectedAttributes.TryGetValue(Numeric, out var selectedNumericAttributesRaw))
         {
             selectedNumericAttributes = selectedNumericAttributesRaw.ToDictionary(
@@ -53,7 +53,7 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
         }
         else
         {
-            selectedAttributes.Add(Numeric, new Dictionary<string, string>());
+            selectedAttributes.Add(Numeric, new Dictionary<string, string?>());
         }
 
         var numericAttributesList = (await _productAttributeService.GetProductAttributeFieldsAsync(productPart.ContentItem))

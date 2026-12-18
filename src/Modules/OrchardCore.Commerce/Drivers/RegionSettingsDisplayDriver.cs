@@ -62,7 +62,7 @@ public class RegionSettingsDisplayDriver : SiteDisplayDriver<RegionSettings>
             .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, RegionSettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, RegionSettings section, UpdateEditorContext context)
     {
         if (await context.CreateModelMaybeAsync<RegionSettingsViewModel>(Prefix, AuthorizeAsync) is { } viewModel)
         {
