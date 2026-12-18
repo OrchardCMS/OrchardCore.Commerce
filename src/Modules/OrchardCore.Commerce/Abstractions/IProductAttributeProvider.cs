@@ -16,7 +16,7 @@ public interface IProductAttributeProvider
     /// <summary>
     /// Parses the provided strings.
     /// </summary>
-    IProductAttributeValue Parse(
+    IProductAttributeValue? Parse(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
         string[] value);
@@ -41,7 +41,7 @@ public interface IProductAttributeProvider
     IProductAttributeValue CreateFromValue(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        object value) =>
+        object? value) =>
 #pragma warning disable CS0618 // Type or member is obsolete. Backwards compatibility.
         CreateFromJsonElement(
             partDefinition,

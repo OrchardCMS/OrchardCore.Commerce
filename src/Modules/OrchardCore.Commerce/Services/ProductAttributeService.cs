@@ -96,7 +96,7 @@ public class ProductAttributeService : IProductAttributeService
         .OrderBy(description => description.PartName, StringComparer.Ordinal)
         .ThenBy(description => description.Name, StringComparer.Ordinal);
 
-    public async Task<string> GetProductKeyAsync(
+    public async Task<string?> GetProductKeyAsync(
         ContentItem product,
         ICollection<IProductAttributeValue> attributes,
         IShoppingCartSerializer serializer)

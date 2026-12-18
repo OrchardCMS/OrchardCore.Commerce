@@ -78,7 +78,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
             .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(
+    public override async Task<IDisplayResult?> UpdateAsync(
         ISite model,
         StripeApiSettings section,
         UpdateEditorContext context

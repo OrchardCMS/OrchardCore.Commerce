@@ -159,7 +159,7 @@ public class StripeCustomerService : IStripeCustomerService
         State = address.Province,
     };
 
-    private static ShippingOptions CreateShippingOptions(Address? shippingAddress) =>
+    private static ShippingOptions? CreateShippingOptions(Address? shippingAddress) =>
         shippingAddress?.Name != null
             ? new ShippingOptions
             {

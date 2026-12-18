@@ -36,7 +36,7 @@ public class InventoryShoppingCartEvents : ShoppingCartEventsBase
         }
     }
 
-    public override async Task<LocalizedHtmlString> VerifyingItemAsync(ShoppingCartItem item)
+    public override async Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem item)
     {
         // If the product doesn't have InventoryPart then this event is not applicable.
         if (await _productService.GetProductAsync(item.ProductSku) is not { } productPart ||

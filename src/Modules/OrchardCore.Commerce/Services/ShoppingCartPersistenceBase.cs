@@ -37,7 +37,7 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
 
         foreach (var shoppingCartEvent in _shoppingCartEvents.OrderBy(provider => provider.Order))
         {
-            cart = await shoppingCartEvent.LoadedAsync(cart) ?? cart;
+            cart = await shoppingCartEvent.LoadedAsync(cart);
         }
 
         _scopeCache[key] = StrictJsonHelpers.ToJsonObject(cart);

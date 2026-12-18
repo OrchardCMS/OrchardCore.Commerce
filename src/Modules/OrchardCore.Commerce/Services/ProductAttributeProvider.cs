@@ -64,7 +64,7 @@ public class ProductAttributeProvider : IProductAttributeProvider
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList) => Task.CompletedTask;
 
-    public IProductAttributeValue Parse(
+    public IProductAttributeValue? Parse(
         ContentTypePartDefinition? partDefinition,
         ContentPartFieldDefinition? attributeFieldDefinition,
         string[]? value)

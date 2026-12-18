@@ -43,7 +43,7 @@ public interface IProductAttributeService
     /// <summary>
     /// Returns the SKU suffix used to distinguish between product variants.
     /// </summary>
-    Task<string> GetProductKeyAsync(ContentItem product, ICollection<IProductAttributeValue> attributes, IShoppingCartSerializer serializer);
+    Task<string?> GetProductKeyAsync(ContentItem product, ICollection<IProductAttributeValue> attributes, IShoppingCartSerializer serializer);
 
     /// <summary>
     /// Updates <see cref="InventoryPart.Inventory"/> and <see cref="InventoryPart.InventoryKeys"/> based on the product

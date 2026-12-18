@@ -63,8 +63,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     [Obsolete("Use IPredefinedValuesProductAttributeService.GetProductKey() in OrchardCore.Commerce instead.")]
     public string GetVariantKeyFromAttributes(ISet<string> predefinedAttributeValues)
     {
-        var predefinedAttributes = Attributes
-            .OfType<IPredefinedValuesProductAttributeValue>()
+        var predefinedAttributes = Attributes.OfType<IPredefinedValuesProductAttributeValue>()
             .Where(attribute => attribute.AttributeName != null && predefinedAttributeValues.Contains(attribute.AttributeName))
             .OrderBy(value => value.AttributeName, StringComparer.Ordinal);
 
@@ -123,10 +122,12 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// A string representation of the shopping cart item.
     /// </summary>
     public override string ToString() =>
-        $"{Quantity} x {ProductSku}" + (Attributes.Count != 0 ? $" ({string.Join(", ", Attributes)})" : string.Empty);
+        $"{Quantity} x {ProductSku}" + (Attributes.Count > 0 ? $" ({string.Join(", ", Attributes)})" : string.Empty);
 
     public bool IsSameProductAs(ShoppingCartItem? other) =>
-        other != null && ProductSku == other.ProductSku && Attributes.SetEquals(other.Attributes);
+        other != null &&
+        ProductSku == other.ProductSku &&
+        Attributes.SetEquals(other.Attributes);
 
     public bool HasRawAttributes() => Attributes.HasRawAttributes();
 

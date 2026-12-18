@@ -28,7 +28,7 @@ public interface IShoppingCartSerializer
     /// <summary>
     /// Builds a single <see cref="ShoppingCartItem"/> from the provided update model.
     /// </summary>
-    Task<ShoppingCartItem> ParseCartLineAsync(ShoppingCartLineUpdateModel line);
+    Task<ShoppingCartItem?> ParseCartLineAsync(ShoppingCartLineUpdateModel line);
 
     /// <summary>
     /// Returns a set of attribute values using the available <see cref="IProductAttributeProvider"/>s.

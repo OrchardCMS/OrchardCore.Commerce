@@ -94,7 +94,9 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
                     ? await _shoppingCartSerializer.PostProcessAttributesAsync(item.Attributes, product)
                     : item.Attributes;
 
-                return new ShoppingCartLineViewModel(attributes: attributes.ToDictionary(attr => attr.AttributeName))
+                return new ShoppingCartLineViewModel(attributes: attributes
+                    .Where(attr => attr.AttributeName != null)
+                    .ToDictionary(attr => attr.AttributeName!))
                 {
                     Quantity = item.Quantity,
                     Product = product,
@@ -205,7 +207,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
             shipping,
             billing));
 
-    private async Task<ShoppingCartLineViewModel> EstimateProductAsync(ProductEstimationContext context)
+    private async Task<ShoppingCartLineViewModel?> EstimateProductAsync(ProductEstimationContext context)
     {
         foreach (var updater in _productEstimationContextUpdaters)
         {
@@ -217,7 +219,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
 
         var (cart, _) = await AddItemAndGetCartAsync(context.ShoppingCartId, context.ShoppingCartItem);
 
-        return (await CreateShoppingCartViewModelAsync(cart, context.ShippingAddress, context.BillingAddress))
+        return (await CreateShoppingCartViewModelAsync(cart, context.ShippingAddress, context.BillingAddress))?
             .Lines
             .FirstOrDefault(line => line.ProductSku == context.ShoppingCartItem.ProductSku);
     }

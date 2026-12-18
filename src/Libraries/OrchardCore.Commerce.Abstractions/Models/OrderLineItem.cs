@@ -15,8 +15,8 @@ public class OrderLineItem
     public Amount LinePrice { get; set; }
     public string? ContentItemVersion { get; set; }
     public ISet<IProductAttributeValue>? Attributes { get; init; }
-    public IDictionary<string, IDictionary<string, string>> SelectedAttributes { get; init; } =
-        new Dictionary<string, IDictionary<string, string>>();
+    public IDictionary<string, IDictionary<string, string?>> SelectedAttributes { get; init; } =
+        new Dictionary<string, IDictionary<string, string?>>();
 
     [JsonConstructor]
     private OrderLineItem()
@@ -33,7 +33,7 @@ public class OrderLineItem
         Amount linePrice,
         string? contentItemVersion,
         IEnumerable<IProductAttributeValue>? attributes = null,
-        IDictionary<string, IDictionary<string, string>>? selectedAttributes = null)
+        IDictionary<string, IDictionary<string, string?>>? selectedAttributes = null)
 #pragma warning restore S107 // Methods should not have too many parameters
     {
         ArgumentNullException.ThrowIfNull(productSku);

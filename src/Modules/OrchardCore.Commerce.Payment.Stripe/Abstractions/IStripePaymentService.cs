@@ -20,7 +20,7 @@ public interface IStripePaymentService
     /// <summary>
     /// Returns the public key of the Stripe account.
     /// </summary>
-    Task<string> GetPublicKeyAsync();
+    Task<string?> GetPublicKeyAsync();
 
     /// <summary>
     /// Handles the payment and authentication, sends back the necessary data to the client./>.
@@ -51,7 +51,7 @@ public interface IStripePaymentService
     /// <summary>
     /// Return the saved <see cref="OrderPayment"/> for the given <paramref name="paymentIntentId"/>.
     /// </summary>
-    Task<OrderPayment> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId);
+    Task<OrderPayment?> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId);
 
     /// <summary>
     /// Save the order payment for the given <paramref name="orderContentItemId"/> and <paramref name="paymentIntentId"/>.

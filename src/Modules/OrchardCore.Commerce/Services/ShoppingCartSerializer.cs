@@ -37,21 +37,21 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
 
     public async Task<ShoppingCart> ParseCartAsync(ShoppingCartUpdateModel cart)
     {
-        var products = await GetProductsAsync(cart.Lines.Select(line => line.ProductSku));
+        var products = await GetProductsAsync(cart.Lines.Select(line => line.ProductSku).NotNull());
         var types = await ExtractTypeDefinitionsAsync(products.Values);
 
         return new ShoppingCart(cart.Lines
-            .Where(updateModel => updateModel.Quantity > 0)
+            .Where(updateModel => updateModel is { Quantity: > 0, ProductSku: not null })
             .Select(updateModel => new ShoppingCartItem(
                 updateModel.Quantity,
                 updateModel.ProductSku,
-                ParseAttributes(updateModel, types[products[updateModel.ProductSku].ContentItem.ContentType]))));
+                ParseAttributes(updateModel, types[products[updateModel.ProductSku!].ContentItem.ContentType]))));
     }
 
     public async Task<ShoppingCart> DeserializeAsync(string serializedCart) =>
         (await DeserializeAndVerifyAsync(serializedCart)).ShoppingCart;
 
-    public async Task<DeserializeResult> DeserializeAndVerifyAsync(string serializedCart)
+    public async Task<DeserializeResult> DeserializeAndVerifyAsync(string? serializedCart)
     {
         if (string.IsNullOrEmpty(serializedCart))
         {
@@ -89,7 +89,6 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
         var cartLineCount = cart.Items.Count;
         var newCartItems = await Task.WhenAll(cart.Items
             .Where(line =>
-                line.Attributes != null &&
                 !string.IsNullOrEmpty(line.ProductSku) &&
                 products.ContainsKey(line.ProductSku))
             .Select(async line => new ShoppingCartItem(
@@ -114,10 +113,10 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
                         type.GetFieldDefinition(attribute.Key) is ({ } partDefinition, { } fieldDefinition)
                             ? _attributeProviders
                                 .Select(provider => provider.Parse(partDefinition, fieldDefinition, attribute.Value))
-                                .FirstOrDefault(attributeValue => attributeValue != null)
+                                .FirstOrDefault()
                             : null));
 
-    public async Task<ShoppingCartItem> ParseCartLineAsync(ShoppingCartLineUpdateModel? line)
+    public async Task<ShoppingCartItem?> ParseCartLineAsync(ShoppingCartLineUpdateModel? line)
     {
         if (await _productService.GetProductAsync(line?.ProductSku) is not { } product) return null;
 
@@ -135,6 +134,7 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
             .CastWhere<BaseProductAttributeValue<object>>()
             .SelectWhere(attribute =>
                 attribute.IsRaw() &&
+                attribute.AttributeName != null &&
                 type.GetFieldDefinition(attribute.AttributeName) is ({ } partDefinition, { } fieldDefinition)
                     ? _attributeProviders
                         .SelectWhere(provider => provider.CreateFromValue(partDefinition, fieldDefinition, attribute.Value))
