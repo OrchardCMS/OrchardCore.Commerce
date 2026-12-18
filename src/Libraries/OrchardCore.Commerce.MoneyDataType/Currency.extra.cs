@@ -137,54 +137,57 @@ public readonly partial struct Currency
     public static ICurrency YemeniRial => GetCurrency("YER");
     public static ICurrency SouthAfricanRand => GetCurrency("ZAR");
 
-    [Obsolete($"Use {nameof(FromIsoCurrencyCode)} instead.")]
-    public static ICurrency GetByIsoCode(string? isoCode) => FromIsoCurrencyCode(isoCode);
+    public static ICurrency? GetByIsoCode(string isoCode) => _defaultProvider.GetCurrency(isoCode);
 
     public static bool IsKnownCurrency(string isoCode) => _defaultProvider.IsKnownCurrency(isoCode);
 
-    [Obsolete($"Use {nameof(FromIsoCurrencyCode)} instead.")]
-    public static ICurrency FromIsoCode(string? code, IEnumerable<ICurrencyProvider>? providers = null) =>
-        FromIsoCurrencyCode(code, providers);
+    public static ICurrency? FromIsoCode(string code, IEnumerable<ICurrencyProvider>? providers = null) =>
+        _defaultProvider.GetCurrency(code) ??
+        providers?.GetFirstCurrency(currency => currency.CurrencyIsoCode == code);
 
     public static ICurrency? FromNativeName(string name, IEnumerable<ICurrencyProvider>? providers = null)
     {
-        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Must provide a name.", nameof(name));
+        }
 
         return providers?.GetFirstCurrency(currency => currency.NativeName == name);
     }
 
     public static ICurrency? FromEnglishName(string name, IEnumerable<ICurrencyProvider>? providers = null)
     {
-        ArgumentNullException.ThrowIfNull(name);
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            throw new ArgumentException("Must provide a name.", nameof(name));
+        }
 
         return providers?.GetFirstCurrency(currency => currency.EnglishName == name);
     }
 
-    public static ICurrency FromRegion(RegionInfo region, IEnumerable<ICurrencyProvider>? providers = null)
+    public static ICurrency? FromRegion(RegionInfo region, IEnumerable<ICurrencyProvider>? providers = null)
     {
         ArgumentNullException.ThrowIfNull(region);
 
-        return FromIsoCurrencyCode(region.ISOCurrencySymbol, providers);
+        return _defaultProvider.GetCurrency(region.ISOCurrencySymbol) ??
+               FromIsoCode(region.ISOCurrencySymbol, providers);
     }
 
     public static ICurrency FromCulture(CultureInfo? culture, IEnumerable<ICurrencyProvider>? providers = null) =>
         FromIsoCurrencyCode(culture?.TryGetRegionInfo()?.ISOCurrencySymbol, providers);
 
-    public static ICurrency FromIsoCurrencyCode(string? isoCode, IEnumerable<ICurrencyProvider>? providers = null, ICurrency? fallback = null)
+    public static ICurrency FromIsoCurrencyCode(string? isoCode, IEnumerable<ICurrencyProvider>? providers = null)
     {
-        fallback ??= UnspecifiedCurrency;
         switch (isoCode)
         {
-            case null: return fallback;
+            case null: return UnspecifiedCurrency;
             case "EUR": return Euro;
             default:
                 KnownCurrencyTable.EnsureCurrencyTable();
                 var result = providers?.GetFirstCurrency(currency => currency.CurrencyIsoCode == isoCode);
-                return result ?? _defaultProvider.GetCurrency(isoCode) ?? fallback;
+                return result ?? UnspecifiedCurrency;
         }
     }
 
-    private static ICurrency GetCurrency(string code) =>
-        _defaultProvider.GetCurrency(code) ??
-        throw new InvalidOperationException($"Unknown or unsupported currency \"{code}\".");
+    private static ICurrency GetCurrency(string code) => _defaultProvider.GetCurrency(code)!;
 }

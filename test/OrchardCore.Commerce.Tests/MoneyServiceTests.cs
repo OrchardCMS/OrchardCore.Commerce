@@ -45,8 +45,8 @@ public class MoneyServiceTests
     [Fact]
     public void CanGetCurrenciesFromMultipleProviders()
     {
-        Assert.Equal("EUR", new TestMoneyService().GetCurrency("EUR").CurrencyIsoCode);
-        Assert.Equal("AMD", new TestMoneyService().GetCurrency("AMD").CurrencyIsoCode);
+        Assert.Equal("EUR", new TestMoneyService().GetCurrency("EUR")?.CurrencyIsoCode);
+        Assert.Equal("AMD", new TestMoneyService().GetCurrency("AMD")?.CurrencyIsoCode);
     }
 
     [Fact]

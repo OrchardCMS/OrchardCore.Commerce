@@ -2,5 +2,5 @@
 
 public class StripeCustomer
 {
-    public string CustomerId { get; set; }
+    public string? CustomerId { get; set; }
 }

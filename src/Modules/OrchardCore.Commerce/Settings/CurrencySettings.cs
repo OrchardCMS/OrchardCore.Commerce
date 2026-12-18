@@ -8,7 +8,7 @@ public class CurrencySettings
     /// <summary>
     /// Gets or sets the default currency ISO code.
     /// </summary>
-    public string DefaultCurrency { get; set; }
+    public string? DefaultCurrency { get; set; }
 
-    public string CurrentDisplayCurrency { get; set; }
+    public string? CurrentDisplayCurrency { get; set; }
 }

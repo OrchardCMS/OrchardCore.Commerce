@@ -10,7 +10,7 @@ namespace OrchardCore.Commerce.Abstractions.Models;
 /// </summary>
 public class ShoppingCart
 {
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// Gets the list of quantities of product variants in the cart.

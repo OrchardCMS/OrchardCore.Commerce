@@ -9,12 +9,12 @@ namespace OrchardCore.Commerce.Abstractions.Models;
 public class OrderLineItem
 {
     public int Quantity { get; set; }
-    public string ProductSku { get; set; }
-    public string FullSku { get; set; }
+    public string? ProductSku { get; set; }
+    public string? FullSku { get; set; }
     public Amount UnitPrice { get; set; }
     public Amount LinePrice { get; set; }
-    public string ContentItemVersion { get; set; }
-    public ISet<IProductAttributeValue> Attributes { get; init; }
+    public string? ContentItemVersion { get; set; }
+    public ISet<IProductAttributeValue>? Attributes { get; init; }
     public IDictionary<string, IDictionary<string, string>> SelectedAttributes { get; init; } =
         new Dictionary<string, IDictionary<string, string>>();
 

@@ -30,21 +30,24 @@ public class ChargeRequest : IExactlyRequestAttributes, IExactlyAmount
     public string ReferenceId { get; set; }
     public string CustomerDescription { get; set; }
     public string ReturnUrl { get; set; }
-    public string CustomerId { get; set; }
-    public string Email { get; set; }
+    public string? CustomerId { get; set; }
+    public string? Email { get; set; }
     public int Lifetime { get; set; } = 3600;
     public object Meta { get; set; } = string.Empty;
 
+    // This constructor is only for JSON serialization.
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
     [JsonConstructor]
     private ChargeRequest()
     {
     }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
 
     public ChargeRequest(
         string orderId,
         IEnumerable<OrderLineItem> lineItems,
         Amount total,
-        User user,
+        User? user,
         string projectId,
         Uri returnUrl)
     {
@@ -55,10 +58,9 @@ public class ChargeRequest : IExactlyRequestAttributes, IExactlyAmount
         ReferenceId = orderId;
         CustomerDescription = string.Join(", ", descriptionParts);
         ReturnUrl = returnUrl.AbsoluteUri;
-        CustomerId = user.UserId;
-        Email = user.Email;
-
-        this.SetAmount(total);
+        CustomerId = user?.UserId;
+        Email = user?.Email;
+        (Amount, Currency) = this.GetAmountAndCurrency(total);
     }
 
     public static implicit operator ExactlyRequest<ChargeRequest>(ChargeRequest attributes) =>
@@ -74,7 +76,7 @@ public class ChargeRequest : IExactlyRequestAttributes, IExactlyAmount
         var returnUrl = context.ActionTask<PaymentController>(controller => controller.Callback(
             ExactlyPaymentProvider.ProviderName,
             orderPart.ContentItem.ContentItemId,
-            null));
+            shoppingCartId: null));
         var absoluteReturnUrl = new Uri(new Uri(context.Request.GetDisplayUrl()), returnUrl);
 
         return new ChargeRequest(
@@ -82,7 +84,7 @@ public class ChargeRequest : IExactlyRequestAttributes, IExactlyAmount
             orderPart.LineItems,
             total ?? await provider.GetRequiredService<IPaymentService>().GetTotalAsync(shoppingCartId: null),
             await provider.GetRequiredService<IUserService>().GetFullUserAsync(context.User),
-            provider.GetRequiredService<IOptionsSnapshot<ExactlySettings>>().Value.ProjectId,
+            provider.GetRequiredService<IOptionsSnapshot<ExactlySettings>>().Value.ProjectId ?? string.Empty,
             absoluteReturnUrl);
     }
 }

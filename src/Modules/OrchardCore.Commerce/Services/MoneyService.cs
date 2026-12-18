@@ -14,7 +14,7 @@ namespace OrchardCore.Commerce.Services;
 public class MoneyService : IMoneyService
 {
     private readonly IEnumerable<ICurrencyProvider> _currencyProviders;
-    private readonly CurrencySettings _options;
+    private readonly CurrencySettings? _options;
     private readonly IEnumerable<ICurrencySelector> _currencySelectors;
 
     public IEnumerable<ICurrency> Currencies =>
@@ -36,21 +36,21 @@ public class MoneyService : IMoneyService
     public ICurrency CurrentDisplayCurrency => _currencySelectors.First().CurrentDisplayCurrency ?? DefaultCurrency;
 
     public MoneyService(
-        IEnumerable<ICurrencyProvider> currencyProviders,
-        IOptions<CurrencySettings> options,
-        IEnumerable<ICurrencySelector> currencySelectors)
+        IEnumerable<ICurrencyProvider>? currencyProviders,
+        IOptions<CurrencySettings>? options,
+        IEnumerable<ICurrencySelector>? currencySelectors)
     {
         _currencyProviders = currencyProviders ?? [];
-        _options = options?.Value;
+        _options = options?.Value ?? new();
         _currencySelectors = currencySelectors ?? [];
     }
 
-    public Amount Create(decimal value, string currencyIsoCode = null) =>
+    public Amount Create(decimal value, string? currencyIsoCode = null) =>
         new(value, currencyIsoCode == null ? DefaultCurrency : GetCurrency(currencyIsoCode));
 
     public Amount EnsureCurrency(Amount amount) =>
         new(amount.Value, GetCurrency(amount.Currency.CurrencyIsoCode));
 
-    public ICurrency GetCurrency(string currencyIsoCode) =>
+    public ICurrency? GetCurrency(string? currencyIsoCode) =>
         Currency.FromIsoCode(currencyIsoCode, _currencyProviders);
 }

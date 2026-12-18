@@ -18,7 +18,7 @@ public class InventoryPart : ContentPart
 
     public IList<string> InventoryKeys { get; } = [];
 
-    public string ProductSku { get; set; }
+    public string? ProductSku { get; set; }
 
     public void SetInventory(IList<string> keys, IList<int> inventory)
     {

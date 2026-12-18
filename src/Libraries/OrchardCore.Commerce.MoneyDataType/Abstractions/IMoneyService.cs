@@ -31,7 +31,7 @@ public interface IMoneyService
     /// <exception cref="ArgumentOutOfRangeException">
     /// Throws if the currency code is not found from any active provider.
     /// </exception>
-    ICurrency GetCurrency(string? currencyIsoCode);
+    ICurrency? GetCurrency(string? currencyIsoCode);
 
     /// <summary>
     /// Creates an amount object from a value and a currency symbol.
