@@ -33,5 +33,5 @@ public interface IProductService
     /// <summary>
     /// Returns the exact variant of a product, as well as its identifying key, associated with the provided SKU.
     /// </summary>
-    Task<(PriceVariantsPart Part, string VariantKey)> GetExactVariantAsync(string sku);
+    Task<(PriceVariantsPart? Part, string VariantKey)> GetExactVariantAsync(string sku);
 }

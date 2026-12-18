@@ -61,9 +61,9 @@ public class ShoppingCartService : IShoppingCartService
         return errored;
     }
 
-    public async Task<string?> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string? shoppingCartId = null)
+    public async Task<string?> AddItemAsync(ShoppingCartLineUpdateModel? line, string? token, string? shoppingCartId = null)
     {
-        if (await _shoppingCartSerializer.ParseCartLineAsync(line) is not { } shoppingCartItem)
+        if (line is null || await _shoppingCartSerializer.ParseCartLineAsync(line) is not { } shoppingCartItem)
         {
             return H["Not Found"].Value;
         }
@@ -80,7 +80,7 @@ public class ShoppingCartService : IShoppingCartService
         }
     }
 
-    public async Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string token, string? shoppingCartId)
+    public async Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string? token, string? shoppingCartId)
     {
         var parsedLine = await _shoppingCartHelpers.AddToCartAsync(
             shoppingCartId,
@@ -95,7 +95,7 @@ public class ShoppingCartService : IShoppingCartService
     public Task<ShoppingCartViewModel?> GetAsync(string? shoppingCartId = null) =>
         _shoppingCartHelpers.CreateShoppingCartViewModelAsync(shoppingCartId);
 
-    public async Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string token, string? shoppingCartId = null)
+    public async Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string? token, string? shoppingCartId = null)
     {
         var errored = string.Empty;
         var updatedLines = new List<ShoppingCartLineUpdateModel>();

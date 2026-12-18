@@ -20,6 +20,22 @@ public class InventoryPart : ContentPart
 
     public string? ProductSku { get; set; }
 
+    public (string? Key, int Count) GetKeyAndCount(params string?[] inventoryIdentifiers)
+    {
+        foreach (var key in inventoryIdentifiers.NotNull())
+        {
+            if (Inventory.TryGetValue(key, out var count))
+            {
+                return (key, count);
+            }
+        }
+
+        return (null, 0);
+    }
+
+    public int GetCount(string? inventoryIdentifier) =>
+        GetKeyAndCount().Count;
+
     public void SetInventory(IList<string> keys, IList<int> inventory)
     {
         Inventory.Clear();

@@ -79,7 +79,7 @@ public class OrderLineItemService : IOrderLineItemService
         var storedDiscounts = orderPart?.AdditionalData.GetDiscountsByProduct();
         var promotionAndTaxContext = new PromotionAndTaxProviderContext(
             viewModelLineItems.Select(item => new PromotionAndTaxProviderContextLineItem(
-                products[item.ProductSku],
+                products[item.ProductSku!],
                 item.UnitPrice,
                 item.Quantity,
                 GetDiscounts(storedDiscounts, item))),
@@ -136,7 +136,7 @@ public class OrderLineItemService : IOrderLineItemService
         var allProducts = await _session.Query<ContentItem, ProductPartIndex>().ListAsync(_orchardHelper.HttpContext.RequestAborted);
         foreach (var product in allProducts)
         {
-            var productSku = product.GetOrCreate<ProductPart>().Sku;
+            if (product.GetOrCreate<ProductPart>().Sku is not { } productSku) continue;
 
             var booleanAttributes = (await _productAttributeService.GetProductAttributeFieldsAsync(product))
                 .Where(attribute => attribute.Field is BooleanProductAttributeField)
@@ -157,16 +157,18 @@ public class OrderLineItemService : IOrderLineItemService
                 availableNumericAttributes.Add(productSku, numericAttributes.Select(attribute => attribute.Name).ToList());
                 numericAttributeSettings.Add(
                     productSku,
-                    numericAttributes.ToDictionary(
-                        attribute => attribute.Name,
-                        attribute => attribute.Settings as NumericProductAttributeFieldSettings));
+                    numericAttributes
+                        .Where(attribute => attribute.Settings is NumericProductAttributeFieldSettings)
+                        .ToDictionary(
+                            attribute => attribute.Name,
+                            attribute => (NumericProductAttributeFieldSettings)attribute.Settings));
             }
 
             var textAttributes = await _productAttributeService.GetProductAttributesRestrictedToPredefinedValuesAsync(product);
             foreach (var attribute in textAttributes)
             {
                 var settings = (TextProductAttributeFieldSettings)attribute.Settings;
-                var predefinedStrings = settings.PredefinedValues.Select(value => value.ToString()).ToList();
+                var predefinedStrings = settings.PredefinedValues.Select(value => value.ToString()).NotNull().ToList();
 
                 var attributesValuesByAttributeNames = new Dictionary<string, List<string>>
                 {
@@ -189,10 +191,12 @@ public class OrderLineItemService : IOrderLineItemService
         IDictionary<string, IEnumerable<DiscountInformation>>? storedDiscounts,
         OrderLineItemViewModel item)
     {
+        if (item.ProductSku is null) return [];
+
         var discounts = storedDiscounts?.GetMaybe(item.ProductSku)?.AsList();
-        return discounts?.Any() != true
-            ? item.ProductPart.GetAllDiscountInformation()
-            : discounts;
+        return discounts?.Count > 0
+            ? discounts
+            : item.ProductPart?.GetAllDiscountInformation() ?? [];
     }
 
     private async Task<OrderLineItemViewModel> GetOrderLineItemViewModelAsync(

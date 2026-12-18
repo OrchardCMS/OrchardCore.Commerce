@@ -6,5 +6,5 @@ namespace OrchardCore.Commerce.Models;
 public record ProductEstimationContext(
     string? ShoppingCartId,
     ShoppingCartItem ShoppingCartItem,
-    Address ShippingAddress,
-    Address BillingAddress);
+    Address? ShippingAddress,
+    Address? BillingAddress);

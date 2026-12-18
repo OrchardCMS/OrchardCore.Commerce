@@ -122,13 +122,15 @@ public class PriceTests
         private readonly Dictionary<string, ProductPart> _products;
 
         public DummyProductService(params ProductPart[] products) =>
-            _products = products.ToDictionary(productPart => productPart.Sku);
+            _products = products
+                .Where(productPart => productPart.Sku != null)
+                .ToDictionary(productPart => productPart.Sku!);
 
         public Task<IEnumerable<ProductPart>> GetProductsAsync(IEnumerable<string> skus) =>
             Task.FromResult(skus.Select(sku => _products[sku]));
 
         // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
-        public Task<(PriceVariantsPart Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
+        public Task<(PriceVariantsPart? Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
 
         // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
         public Task<IEnumerable<ProductPart>> GetProductsByContentItemVersionsAsync(IEnumerable<string> contentItemVersions) =>

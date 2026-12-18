@@ -55,7 +55,7 @@ public class OrderPartDisplayDriver : ContentPartDisplayDriver<OrderPart>
         var viewModel = await context.CreateModelAsync<OrderPartViewModel>(Prefix);
 
         var viewModelLineItems = viewModel.LineItems
-            .Where(lineItem => lineItem != null)
+            .NotNull()
             .Take(viewModel.LineItems.Count) // Ensures safe indexing in the Select below.
             .Select((lineItem, _) =>
             {

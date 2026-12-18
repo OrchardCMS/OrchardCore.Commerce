@@ -30,8 +30,9 @@ public static class ExactlyAmountExtensions
     public static void SetAmount(this IExactlyAmount target, Amount source) =>
         (target.Amount, target.Currency) = GetAmountAndCurrency(target, source);
 
-    public static Amount GetAmount(this IExactlyAmount source, IMoneyService moneyService) =>
-        new(
-            decimal.Parse(source.Amount, CultureInfo.InvariantCulture),
-            moneyService.GetCurrency(source.Currency));
+    public static Amount GetAmount(this IExactlyAmount source, IMoneyService moneyService)
+    {
+        var amount = decimal.TryParse(source.Amount, CultureInfo.InvariantCulture, out var result) ? result : 0;
+        return new(amount, moneyService.GetCurrency(source.Currency));
+    }
 }

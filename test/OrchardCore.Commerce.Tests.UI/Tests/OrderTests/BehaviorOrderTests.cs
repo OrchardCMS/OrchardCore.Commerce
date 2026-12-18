@@ -130,11 +130,13 @@ public class BehaviorOrderTests : UITestBase
                 context
                     .Get(By.XPath("//a[contains(., 'Test Price Variant Product')]"))
                     .GetAttribute("href")
+                    .ShouldNotBeNull()
                     .ShouldContain($"/Admin/Contents/ContentItems/{TestPriceVariantProduct}/Edit");
 
                 context
                     .Get(By.XPath("//a[contains(., 'Test Product')]"))
                     .GetAttribute("href")
+                    .ShouldNotBeNull()
                     .ShouldContain($"/Admin/Contents/ContentItems/{TestProduct}/Edit");
 
                 // Product should be deletable from list after it has been submitted.
@@ -219,7 +221,10 @@ public class BehaviorOrderTests : UITestBase
                 // Complete Payment button should be present if there are line items that require payment.
                 await context.GoToRelativeUrlAsync($"/Contents/ContentItems/{TestOrder}");
                 var completePaymentButton = context.Get(By.XPath(CompletePaymentButtonXPath));
-                completePaymentButton.GetAttribute("href").ShouldContain($"checkout/paymentrequest/{TestOrder}");
+                completePaymentButton
+                    .GetAttribute("href")
+                    .ShouldNotBeNull()
+                    .ShouldContain($"checkout/paymentrequest/{TestOrder}");
 
                 // Complete Payment button should not show up if Order is not Pending.
                 await context.GoToContentItemEditorByIdAsync(TestOrder);

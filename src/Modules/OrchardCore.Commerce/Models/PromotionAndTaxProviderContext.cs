@@ -15,8 +15,8 @@ namespace OrchardCore.Commerce.Models;
 public record PromotionAndTaxProviderContext(
     IEnumerable<PromotionAndTaxProviderContextLineItem> Items,
     IEnumerable<Amount> TotalsByCurrency,
-    Address ShippingAddress,
-    Address BillingAddress,
+    Address? ShippingAddress,
+    Address? BillingAddress,
     DateTime? PurchaseDateTime = null,
     string? VatNumber = null,
     bool Stored = false,
@@ -33,10 +33,10 @@ public record PromotionAndTaxProviderContext(
         DateTime? purchaseDateTime = null) =>
         new(
             lines.Select(line => new PromotionAndTaxProviderContextLineItem(
-                line.Product,
+                line.Product!,
                 line.UnitPrice,
                 line.Quantity,
-                line.Product.GetAllDiscountInformation())),
+                line.Product!.GetAllDiscountInformation())),
             totalsByCurrency,
             shippingAddress,
             billingAddress,

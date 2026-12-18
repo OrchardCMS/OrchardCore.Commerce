@@ -30,8 +30,7 @@ public interface IProductAttributeProvider
     /// Procures a dictionary of <paramref name="selectedAttributes"/> using the given <paramref name="productPart"/>
     /// and <paramref name="attributesList"/>.
     /// </summary>
-    Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+    Task HandleSelectedAttributesAsync(IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList);
 

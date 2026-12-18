@@ -24,7 +24,7 @@ public interface IShoppingCartService
     /// <param name="token">Shopping cart token.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>The result.</returns>
-    Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string token, string? shoppingCartId = null);
+    Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string? token, string? shoppingCartId = null);
 
     /// <summary>
     /// Add shopping cart line.
@@ -33,7 +33,7 @@ public interface IShoppingCartService
     /// <param name="token">Shopping cart token.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>The result.</returns>
-    Task<string?> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string? shoppingCartId = null);
+    Task<string?> AddItemAsync(ShoppingCartLineUpdateModel? line, string? token, string? shoppingCartId = null);
 
     /// <summary>
     /// Add shopping cart item.

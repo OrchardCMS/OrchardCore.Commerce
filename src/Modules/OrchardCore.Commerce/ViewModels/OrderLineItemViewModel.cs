@@ -29,8 +29,8 @@ public class OrderLineItemViewModel : ILineItem
     public Amount UnitPrice { get; set; }
     public Amount LinePrice { get; set; }
     public ISet<IProductAttributeValue>? Attributes { get; set; }
-    public IDictionary<string, IDictionary<string, string>> SelectedAttributes { get; set; } =
-        new Dictionary<string, IDictionary<string, string>>();
+    public IDictionary<string, IDictionary<string, string?>> SelectedAttributes { get; set; } =
+        new Dictionary<string, IDictionary<string, string?>>();
     public IDictionary<string, IDictionary<string, List<string>>> AvailableTextAttributes { get; set; } =
         new Dictionary<string, IDictionary<string, List<string>>>();
     public IDictionary<string, List<string>> AvailableBooleanAttributes { get; set; } = new Dictionary<string, List<string>>();

@@ -137,11 +137,11 @@ public readonly partial struct Currency
     public static ICurrency YemeniRial => GetCurrency("YER");
     public static ICurrency SouthAfricanRand => GetCurrency("ZAR");
 
-    public static ICurrency? GetByIsoCode(string isoCode) => _defaultProvider.GetCurrency(isoCode);
+    public static ICurrency? GetByIsoCode(string? isoCode) => _defaultProvider.GetCurrency(isoCode);
 
-    public static bool IsKnownCurrency(string isoCode) => _defaultProvider.IsKnownCurrency(isoCode);
+    public static bool IsKnownCurrency(string? isoCode) => _defaultProvider.IsKnownCurrency(isoCode);
 
-    public static ICurrency? FromIsoCode(string code, IEnumerable<ICurrencyProvider>? providers = null) =>
+    public static ICurrency? FromIsoCode(string? code, IEnumerable<ICurrencyProvider>? providers = null) =>
         _defaultProvider.GetCurrency(code) ??
         providers?.GetFirstCurrency(currency => currency.CurrencyIsoCode == code);
 

@@ -36,7 +36,7 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
                 value?.Contains("true", StringComparer.InvariantCultureIgnoreCase) == true);
 
     public async Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {

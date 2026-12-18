@@ -67,7 +67,7 @@ public class ProductAttributeService : IProductAttributeService
             .FirstOrDefault();
     }
 
-    public void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string skuBefore)
+    public void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string? skuBefore)
     {
         if (part.ContentItem.TryGet<InventoryPart>(out var inventoryPart))
         {
@@ -79,7 +79,7 @@ public class ProductAttributeService : IProductAttributeService
             part.CanBeBought.SetItems(filteredInventory);
 
             // If SKU was updated, CanBeBought keys also need to be updated.
-            if (part.Sku != skuBefore)
+            if (part.Sku != skuBefore && skuBefore != null)
             {
                 UpdateAvailabilityKeys(part, filteredInventory.Count, skuBefore);
             }
@@ -135,7 +135,7 @@ public class ProductAttributeService : IProductAttributeService
 
         product.Alter<InventoryPart>(part => part.SetInventory(
             variantKeys,
-            [.. variantKeys.Select(part.Inventory.GetMaybe)]));
+            [.. variantKeys.Select(part.GetCount)]));
     }
 
     private static void UpdateAvailabilityKeys(ProductPart part, int inventoryCount, string skuBefore)

@@ -22,7 +22,7 @@
         } else if (settings.Maximum.HasValue) {
             <li class="hint">@T["Maximum value: {0}", settings.Maximum.Value]</li>
         }
-        <li class="hint">@T["Placeholder: {0}", settings.Placeholder]</li>
-        <li class="hint">@T["Hint: {0}", settings.Hint]</li>
+        <li class="hint">@T["Placeholder: {0}", settings.Placeholder ?? string.Empty]</li>
+        <li class="hint">@T["Hint: {0}", settings.Hint ?? string.Empty]</li>
     </ul>
 </fieldset>

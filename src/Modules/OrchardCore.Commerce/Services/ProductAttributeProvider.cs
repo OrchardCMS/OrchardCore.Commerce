@@ -60,7 +60,7 @@ public class ProductAttributeProvider : IProductAttributeProvider
         new Dictionary<string, IDictionary<string, string?>>();
 
     public Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList) => Task.CompletedTask;
 

@@ -72,7 +72,7 @@ public class DiscountPartDisplayDriver : ContentPartDisplayDriver<DiscountPart>
 
         public override async Task<IDisplayResult?> DisplayAsync(ProductPart part, BuildPartDisplayContext context)
         {
-            if (context.DisplayType == CommonContentDisplayTypes.SummaryAdmin) return null;
+            if (context.DisplayType == CommonContentDisplayTypes.SummaryAdmin || part.Sku == null) return null;
 
             try
             {

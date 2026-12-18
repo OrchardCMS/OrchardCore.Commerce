@@ -41,7 +41,7 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
     }
 
     public async Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {

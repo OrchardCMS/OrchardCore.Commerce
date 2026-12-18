@@ -19,7 +19,7 @@ public class FakeProductService : IProductService
         }));
 
     // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
-    public Task<(PriceVariantsPart Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
+    public Task<(PriceVariantsPart? Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
 
     // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
     public Task<IEnumerable<ProductPart>> GetProductsByContentItemVersionsAsync(IEnumerable<string> contentItemVersions) =>
