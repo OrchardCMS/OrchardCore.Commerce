@@ -232,12 +232,6 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
         }
 
         var updated = (await _priceService.AddPricesAsync([item])).Single();
-        if (!updated.PricesSafe.Any())
-        {
-            var list = new List<ShoppingCartItem> {item};
-            updated = (await _priceService.AddPricesAsync(list)).Single();
-        }
-
         return updated.PricesSafe.Any()
             ? null
             : H["Can't add product {0} because it doesn't have a price, or its currency doesn't match the current display currency.", sku];
