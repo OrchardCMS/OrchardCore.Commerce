@@ -25,17 +25,17 @@ public interface IStripePaymentService
     /// <summary>
     /// Handles the payment and authentication, sends back the necessary data to the client./>.
     /// </summary>
-    Task<string> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart);
+    Task<string?> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart);
 
     /// <summary>
     /// Creates an order content item in the database, based on the stored <see cref="PaymentIntent"/> and on the
     /// current <see cref="ShoppingCart"/> content.
     /// </summary>
     Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
-        IUpdateModelAccessor updateModelAccessor,
+        IUpdateModelAccessor? updateModelAccessor,
         string? shoppingCartId,
-        string paymentIntentId = null,
-        OrderPart orderPart = null);
+        string? paymentIntentId = null,
+        OrderPart? orderPart = null);
 
     /// <summary>
     /// Updates the corresponding order status to <see cref="OrderStatuses.Ordered"/> for the given
@@ -74,7 +74,7 @@ public interface IStripePaymentService
     /// <param name="returnUrl">The url for the middleware of Stripe.</param>
     Task<PaymentIntentConfirmOptions> GetStripeConfirmParametersAsync(
         string returnUrl,
-        ContentItem order = null);
+        ContentItem? order = null);
 
     /// <summary>
     /// Confirm the result of Stripe payment.

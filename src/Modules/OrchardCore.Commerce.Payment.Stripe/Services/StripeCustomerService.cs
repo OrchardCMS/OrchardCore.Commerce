@@ -42,7 +42,7 @@ public class StripeCustomerService : IStripeCustomerService
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
             cancellationToken: _hca.HttpContext.RequestAborted);
 
-    public async Task<Customer> GetFirstCustomerByEmailAsync(string customerEmail)
+    public async Task<Customer?> GetFirstCustomerByEmailAsync(string customerEmail)
     {
         var list = await _customerService.ListAsync(
             new CustomerListOptions
@@ -51,7 +51,7 @@ public class StripeCustomerService : IStripeCustomerService
                 Limit = 1,
             },
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: _hca.HttpContext?.RequestAborted ?? default);
         return list.Data.FirstOrDefault();
     }
 

@@ -17,7 +17,7 @@ public interface IStripeCustomerService
     /// <summary>
     /// Get the first customer with the given email in Stripe.
     /// </summary>
-    Task<Customer> GetFirstCustomerByEmailAsync(string customerEmail);
+    Task<Customer?> GetFirstCustomerByEmailAsync(string customerEmail);
 
     /// <summary>
     /// Returns <see cref="Customer"/> with the given Id in Stripe.

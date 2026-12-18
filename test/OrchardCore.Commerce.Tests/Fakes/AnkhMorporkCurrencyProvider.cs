@@ -21,7 +21,7 @@ public class AnkhMorporkCurrencyProvider : ICurrencyProvider
 
     public IEnumerable<ICurrency> Currencies => _currencies;
 
-    public ICurrency GetCurrency(string isoCode) =>
+    public ICurrency? GetCurrency(string isoCode) =>
         _currencies.Find(currency => currency.CurrencyIsoCode == isoCode);
 
     public bool IsKnownCurrency(string isoCode) =>

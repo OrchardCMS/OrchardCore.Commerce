@@ -70,7 +70,7 @@ public class StripePaymentService : IStripePaymentService
         return stripeApiSettings.PublishableKey;
     }
 
-    public async Task<string> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart)
+    public async Task<string?> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart)
     {
         var stripeApiSettings = (await _siteService.GetSiteSettingsAsync()).GetOrCreate<StripeApiSettings>();
 
@@ -152,10 +152,10 @@ public class StripePaymentService : IStripePaymentService
         });
 
     public async Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
-        IUpdateModelAccessor updateModelAccessor,
+        IUpdateModelAccessor? updateModelAccessor,
         string? shoppingCartId,
-        string paymentIntentId = null,
-        OrderPart orderPart = null)
+        string? paymentIntentId = null,
+        OrderPart? orderPart = null)
     {
         var innerPaymentIntentId = paymentIntentId ?? (await _paymentIntentPersistence.RetrieveAsync(shoppingCartId))?.PaymentIntentId;
         var paymentIntent = await _stripePaymentIntentService.GetPaymentIntentAsync(innerPaymentIntentId);

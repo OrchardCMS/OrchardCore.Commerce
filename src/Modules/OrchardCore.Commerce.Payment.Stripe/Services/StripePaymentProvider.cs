@@ -39,7 +39,7 @@ public class StripePaymentProvider : IPaymentProvider
         _stripePaymentIntentService = stripePaymentIntentService;
     }
 
-    public async Task<object> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string? shoppingCartId = null)
+    public async Task<object?> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string? shoppingCartId = null)
     {
         PaymentIntent paymentIntent;
 

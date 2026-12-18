@@ -12,7 +12,7 @@ public class MoneyServiceTests
     public void DefaultCurrencyWithoutSettingsOrProvidersIsDollar() =>
         Assert.Equal(
             "USD",
-            new MoneyService(currencyProviders: null, options: null, currencySelectors: [])
+            new MoneyService(currencyProviders: null!, options: null!, currencySelectors: [])
                 .DefaultCurrency
                 .CurrencyIsoCode);
 
@@ -21,7 +21,7 @@ public class MoneyServiceTests
         Assert.Equal(
             "USD",
             new MoneyService(
-                    currencyProviders: null,
+                    currencyProviders: null!,
                     new TestOptions<CurrencySettings>(new CurrencySettings()),
                     currencySelectors: [])
                 .DefaultCurrency
@@ -36,7 +36,7 @@ public class MoneyServiceTests
         Assert.Equal(
             "USD",
             new MoneyService(
-                    currencyProviders: null,
+                    currencyProviders: null!,
                     new TestOptions<CurrencySettings>(new CurrencySettings { DefaultCurrency = "WTF" }),
                     currencySelectors: [])
                 .DefaultCurrency
