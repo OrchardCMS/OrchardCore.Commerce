@@ -23,7 +23,7 @@ namespace OrchardCore.Commerce.Drivers;
 
 public class AddressFieldDisplayDriver : ContentFieldDisplayDriver<AddressField>
 {
-    private static readonly Dictionary<string, Func<Address, string>> RequiredFields = new()
+    private static readonly Dictionary<string, Func<Address, string?>> RequiredFields = new()
     {
         [nameof(Address.Name)] = address => address.Name,
         [nameof(Address.StreetAddress1)] = address => address.StreetAddress1,
@@ -91,7 +91,7 @@ public class AddressFieldDisplayDriver : ContentFieldDisplayDriver<AddressField>
         return await EditAsync(field, context);
     }
 
-    private async Task<AddressFieldViewModel> TryUpdateModelAsync(UpdateFieldEditorContext context)
+    private async Task<AddressFieldViewModel?> TryUpdateModelAsync(UpdateFieldEditorContext context)
     {
         var viewModel = await context.CreateModelAsync<AddressFieldViewModel>(Prefix);
         if (viewModel.Address is not { } address) return null;

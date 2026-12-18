@@ -11,7 +11,7 @@ public static class JsonElementExtensions
     /// <remarks>
     /// <para>This will no longer be necessary when the BCL supports it natively.</para>
     /// </remarks>
-    public static T ToObject<T>(this JsonElement jsonElement)
+    public static T? ToObject<T>(this JsonElement jsonElement)
     {
         var elementText = jsonElement.GetRawText();
         return JsonSerializer.Deserialize<T>(elementText);

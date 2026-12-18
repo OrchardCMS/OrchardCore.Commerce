@@ -152,7 +152,7 @@ public class ProductAttributeService : IProductAttributeService
         part.CanBeBought.SetItems(newAvailabilities);
     }
 
-    private static ProductAttributeField GetContentField(
+    private static ProductAttributeField? GetContentField(
         ContentItem product,
         IDictionary<string, Type> productAttributeTypes,
         ContentTypePartDefinition typePartDefinition,
@@ -162,11 +162,11 @@ public class ProductAttributeService : IProductAttributeService
                 .Get(productAttributeTypes[partFieldDefinition.FieldDefinition.Name], partFieldDefinition.Name)
             as ProductAttributeField;
 
-    private ProductAttributeFieldSettings GetFieldSettings(
+    private ProductAttributeFieldSettings? GetFieldSettings(
         ContentPartFieldDefinition partFieldDefinition,
-        ProductAttributeField field) =>
-        field
-            ?.GetType()
+        ProductAttributeField? field) =>
+        field?
+            .GetType()
             .GetMethod(
                 nameof(ProductAttributeField<>.GetSettings),
                 BindingFlags.Instance | BindingFlags.Public)

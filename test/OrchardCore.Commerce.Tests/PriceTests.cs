@@ -32,9 +32,9 @@ public class PriceTests
 
         foreach (var item in cart.Items)
         {
-            Assert.Single(item.Prices);
+            Assert.Single(item.PricesSafe);
             Assert.Equal(
-                item.Prices.Single().Price.Value,
+                item.PricesSafe.Single().Price.Value,
                 (await productService.GetProductAsync(item.ProductSku)).ContentItem.GetOrCreate<PricePart>().PriceField.Amount.Value,
                 precision: 2);
         }
@@ -50,13 +50,13 @@ public class PriceTests
                 new DummyPriceProvider(1, 1.0m, isApplicable: false),
                 new DummyPriceProvider(3, 3.0m, isApplicable: true),
             ],
-            priceSelectionStrategy: null);
+            priceSelectionStrategy: null!);
 
         var cart = new ShoppingCart(new ShoppingCartItem(1, "foo"));
         cart = cart.With(await priceService.AddPricesAsync(cart.Items));
 
         Assert.Collection(
-            cart.Items.Single().Prices,
+            cart.Items.Single().PricesSafe,
             price => Assert.Equal(2.0m, price.Price.Value),
             price => Assert.Equal(3.0m, price.Price.Value));
     }
@@ -73,7 +73,7 @@ public class PriceTests
                 new DummyPriceProvider(1, 1, IsApplicableFor("A")),
                 new DummyPriceProvider(2, 3, IsApplicableFor("B")),
             ],
-            priceSelectionStrategy: null);
+            priceSelectionStrategy: null!);
 
         var cart = new ShoppingCart(
             new ShoppingCartItem(1, "A1"),
@@ -83,7 +83,7 @@ public class PriceTests
         cart
             .With(await priceService.AddPricesAsync(cart.Items))
             .Items
-            .Select(item => item.Prices.Single().Price.Value)
+            .Select(item => item.PricesSafe.Single().Price.Value)
             .ToArray()
             .ShouldBe([1, 3, 1]);
     }

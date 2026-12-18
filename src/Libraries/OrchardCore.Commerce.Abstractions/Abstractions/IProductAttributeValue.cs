@@ -25,12 +25,12 @@ public interface IProductAttributeValue
     /// <summary>
     /// Gets the first part of the <see cref="AttributeName"/>.
     /// </summary>
-    public string Label => AttributeName?.Split('.').FirstOrDefault();
+    string Label => AttributeName?.Split('.').FirstOrDefault() ?? string.Empty;
 
     /// <summary>
     /// Gets the second part of the <see cref="AttributeName"/>.
     /// </summary>
-    public string PartName => AttributeName?.Split('.').Skip(1).FirstOrDefault();
+    string? PartName => AttributeName?.Split('.').Skip(1).FirstOrDefault();
 
     /// <summary>
     /// Returns the user-facing string for this attribute value.

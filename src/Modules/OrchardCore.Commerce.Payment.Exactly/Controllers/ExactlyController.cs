@@ -51,7 +51,7 @@ public class ExactlyController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> CreateTransaction(string shoppingCartId) =>
+    public async Task<IActionResult> CreateTransaction(string? shoppingCartId) =>
         await this.SafeJsonAsync(async () =>
         {
             var order = await _paymentService.CreatePendingOrderFromShoppingCartAsync(
@@ -115,7 +115,7 @@ public class ExactlyController : Controller
             new { area = "OrchardCore.Settings", groupId = ExactlySettingsDisplayDriver.EditorGroupId });
     }
 
-    private async Task<ChargeAction.ChargeActionAttributes> GetActionRedirectRequestedAsync(string transactionId)
+    private async Task<ChargeAction.ChargeActionAttributes?> GetActionRedirectRequestedAsync(string transactionId)
     {
         var result = await _exactlyService.GetTransactionDetailsAsync(
             transactionId,

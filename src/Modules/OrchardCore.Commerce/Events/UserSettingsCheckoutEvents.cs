@@ -11,7 +11,7 @@ public class UserSettingsCheckoutEvents : ICheckoutEvents
     public UserSettingsCheckoutEvents(IHttpContextAccessor hca) =>
         _hca = hca;
 
-    public async Task OrderCreatingAsync(OrderPart orderPart, string shoppingCartId)
+    public async Task OrderCreatingAsync(OrderPart orderPart, string? shoppingCartId)
     {
         if (await _hca.HttpContext.GetUserAddressAsync() is { } userAddresses)
         {

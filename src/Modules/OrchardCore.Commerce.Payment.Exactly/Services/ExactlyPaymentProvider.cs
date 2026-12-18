@@ -56,7 +56,7 @@ public class ExactlyPaymentProvider : IPaymentProvider
         H = services.HtmlLocalizer.Value;
     }
 
-    public async Task<object> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string shoppingCartId = null)
+    public async Task<object?> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string? shoppingCartId = null)
     {
         var settings = await _siteService.GetSettingsAsync<ExactlySettings>();
         return string.IsNullOrEmpty(settings.ApiKey) || string.IsNullOrEmpty(settings.ProjectId) ? null : new object();
@@ -64,10 +64,10 @@ public class ExactlyPaymentProvider : IPaymentProvider
 
     public async Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
-        string shoppingCartId)
+        string? shoppingCartId)
     {
         var context = _hca.HttpContext!;
-        var transactionId = context.Request.Query["transactionId"];
+        var transactionId = context.Request.Query["transactionId"].ToString();
         var response = await _exactlyService.GetTransactionDetailsAsync(transactionId, cancellationToken: context.RequestAborted);
         var data = response.Attributes;
 
@@ -115,7 +115,7 @@ public class ExactlyPaymentProvider : IPaymentProvider
 
     private async Task<PaymentOperationStatusViewModel> SuccessAsync(
         ContentItem order,
-        string shoppingCartId,
+        string? shoppingCartId,
         ChargeResponse response,
         IHtmlLocalizer<ExactlyPaymentProvider> htmlLocalizer)
     {

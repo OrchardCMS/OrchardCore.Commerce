@@ -14,12 +14,12 @@ public interface IExactlyAmount
     /// separator must always be present for currencies with minor units. The maximum length is 37 characters: 18 digits
     /// before the decimal separator, the decimal separator and 18 digits after.
     /// </summary>
-    public string Amount { get; set; }
+    public string? Amount { get; set; }
 
     /// <summary>
     /// Gets or sets the currency code, can be ISO 4217 alpha code or unofficial, e.g. XBT for Bitcoin.
     /// </summary>
-    public string Currency { get; set; }
+    public string? Currency { get; set; }
 }
 
 public static class ExactlyAmountExtensions

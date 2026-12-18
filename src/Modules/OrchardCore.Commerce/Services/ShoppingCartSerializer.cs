@@ -65,13 +65,13 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
         // Update prices for all items in the shopping cart.
         foreach (var itemElement in cartItems)
         {
-            var item = itemElement.ToObject<ShoppingCartItem>();
+            if (itemElement.ToObject<ShoppingCartItem>() is not { } item) continue;
             cart.AddItem(item);
 
-            if (item?.Prices.Any() != true) continue;
+            if (!item.PricesSafe.Any()) continue;
 
             var oldPrices = hasChanged ? null : item.GetPricesSimple();
-            cart.SetPrices(item, item.Prices.Select(price => new PrioritizedPrice(
+            cart.SetPrices(item, item.PricesSafe.Select(price => new PrioritizedPrice(
                 price.Priority,
                 _moneyService.EnsureCurrency(price.Price))));
 

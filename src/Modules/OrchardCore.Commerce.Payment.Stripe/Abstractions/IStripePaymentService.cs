@@ -33,7 +33,7 @@ public interface IStripePaymentService
     /// </summary>
     Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
         IUpdateModelAccessor updateModelAccessor,
-        string shoppingCartId,
+        string? shoppingCartId,
         string paymentIntentId = null,
         OrderPart orderPart = null);
 
@@ -41,7 +41,7 @@ public interface IStripePaymentService
     /// Updates the corresponding order status to <see cref="OrderStatuses.Ordered"/> for the given
     /// <paramref name="paymentIntent"/>.
     /// </summary>
-    Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string shoppingCartId);
+    Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string? shoppingCartId);
 
     /// <summary>
     /// Updates the corresponding order status to failed payment for the given paymentIntentId.
@@ -65,7 +65,7 @@ public interface IStripePaymentService
     Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
         PaymentIntent paymentIntent,
-        string shoppingCartId
+        string? shoppingCartId
         );
 
     /// <summary>
@@ -85,6 +85,6 @@ public interface IStripePaymentService
     /// <returns>The status of payment operation.</returns>
     Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
         string paymentIntentId,
-        string shoppingCartId,
+        string? shoppingCartId,
         bool needToJudgeIntentStorage = true);
 }

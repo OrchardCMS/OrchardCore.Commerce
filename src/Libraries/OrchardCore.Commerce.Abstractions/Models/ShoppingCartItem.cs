@@ -36,6 +36,11 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// </summary>
     public IReadOnlyList<PrioritizedPrice?>? Prices { get; }
 
+    /// <summary>
+    /// Gets the non-null values of <see cref="Prices"/>, or an empty list.
+    /// </summary>
+    public IEnumerable<PrioritizedPrice> PricesSafe => Prices?.NotNull() ?? [];
+
     public ShoppingCartItem(
         int quantity,
         string? productSku,
@@ -100,7 +105,7 @@ public sealed class ShoppingCartItem : IEquatable<ShoppingCartItem>
     /// <param name="price">The price to add.</param>
     /// <returns>The new shopping cart item.</returns>
     public ShoppingCartItem WithPrice(PrioritizedPrice price) =>
-        new(Quantity, ProductSku, Attributes, (Prices ?? []).Concat([price]));
+        new(Quantity, ProductSku, Attributes, PricesSafe.Concat([price]));
 
     /// <summary>
     /// Creates a new shopping cart item that is a clone of this, but with a different quantity.

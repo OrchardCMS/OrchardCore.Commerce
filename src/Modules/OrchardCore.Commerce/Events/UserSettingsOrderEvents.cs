@@ -20,7 +20,7 @@ public class UserSettingsOrderEvents : IOrderEvents
         _userService = userService;
     }
 
-    public async Task FinalizeAsync(ContentItem order, string shoppingCartId, string paymentProviderName)
+    public async Task FinalizeAsync(ContentItem order, string? shoppingCartId, string paymentProviderName)
     {
         // Saving addresses.
         var orderPart = order.GetOrCreate<OrderPart>();

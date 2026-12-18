@@ -41,7 +41,7 @@ public class OrderController : PaymentBaseController
     }
 
     [AllowAnonymous]
-    public async Task<IActionResult> CreateOrderWithSuccessfulPayment(long dateTimeTicks, string shoppingCartId)
+    public async Task<IActionResult> CreateOrderWithSuccessfulPayment(long dateTimeTicks, string? shoppingCartId)
     {
         var testTime = new DateTime(dateTimeTicks, DateTimeKind.Utc);
 

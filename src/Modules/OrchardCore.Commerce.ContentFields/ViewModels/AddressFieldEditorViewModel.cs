@@ -10,15 +10,15 @@ public class AddressFieldEditorViewModel : ShapeViewModel
 {
     public const string ShapeType = "AddressFieldEditor";
 
-    public IAddressField AddressField { get; set; }
+    public IAddressField? AddressField { get; set; }
 
     public bool HidePersonFields { get; set; }
     public bool HidePostalFields { get; set; }
 
-    public string CityName { get; set; }
+    public string? CityName { get; set; }
 
     [BindNever]
-    public IEnumerable<SelectListItem> Regions { get; set; }
+    public IEnumerable<SelectListItem> Regions { get; set; } = [];
 
     [BindNever]
     // We don't want to mess with filling up this every time also, it's just a view-model so it's safe.

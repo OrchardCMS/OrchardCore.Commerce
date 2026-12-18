@@ -95,7 +95,7 @@ public class StripePaymentService : IStripePaymentService
         return initPaymentIntent.ClientSecret;
     }
 
-    public async Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string shoppingCartId) =>
+    public async Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string? shoppingCartId) =>
         await _paymentService.UpdateOrderToOrderedAsync(
             await GetOrderByPaymentIntentIdAsync(paymentIntent.Id),
             shoppingCartId,
@@ -104,7 +104,7 @@ public class StripePaymentService : IStripePaymentService
     public Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
         PaymentIntent paymentIntent,
-        string shoppingCartId
+        string? shoppingCartId
         )
     {
         try
@@ -153,7 +153,7 @@ public class StripePaymentService : IStripePaymentService
 
     public async Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
         IUpdateModelAccessor updateModelAccessor,
-        string shoppingCartId,
+        string? shoppingCartId,
         string paymentIntentId = null,
         OrderPart orderPart = null)
     {
@@ -211,7 +211,7 @@ public class StripePaymentService : IStripePaymentService
 
     public async Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
         string paymentIntentId,
-        string shoppingCartId,
+        string? shoppingCartId,
         bool needToJudgeIntentStorage = true)
     {
         // If it is null it means the session was not loaded yet and a redirect is needed.
