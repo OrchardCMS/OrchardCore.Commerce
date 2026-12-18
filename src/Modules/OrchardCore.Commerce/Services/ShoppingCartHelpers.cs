@@ -197,8 +197,8 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
     public Task<ShoppingCartLineViewModel> EstimateProductAsync(
         string? shoppingCartId,
         string sku,
-        Address shipping = null,
-        Address billing = null) =>
+        Address? shipping = null,
+        Address? billing = null) =>
         EstimateProductAsync(new ProductEstimationContext(
             shoppingCartId,
             new ShoppingCartItem(quantity: 1, productSku: sku),

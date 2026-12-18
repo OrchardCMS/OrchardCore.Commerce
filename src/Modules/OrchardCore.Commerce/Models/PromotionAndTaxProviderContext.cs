@@ -18,7 +18,7 @@ public record PromotionAndTaxProviderContext(
     Address ShippingAddress,
     Address BillingAddress,
     DateTime? PurchaseDateTime = null,
-    string VatNumber = null,
+    string? VatNumber = null,
     bool Stored = false,
     bool IsCorporation = false)
 {

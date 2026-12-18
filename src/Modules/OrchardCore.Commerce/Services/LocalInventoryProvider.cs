@@ -34,7 +34,7 @@ public class LocalInventoryProvider : IProductInventoryProvider
     public async Task<IDictionary<string, int>> QueryAllInventoriesAsync(string sku) =>
         (await _productService.GetProductAsync(sku))?.GetMaybe<InventoryPart>()?.Inventory;
 
-    public async Task<int> QueryInventoryAsync(string sku, string fullSku = null)
+    public async Task<int> QueryInventoryAsync(string sku, string? fullSku = null)
     {
         var inventoryPart = (await _productService.GetProductAsync(sku))?.GetMaybe<InventoryPart>();
 
@@ -61,7 +61,7 @@ public class LocalInventoryProvider : IProductInventoryProvider
         return model;
     }
 
-    private async Task UpdateInventoryAsync(ProductPart? productPart, int difference, string fullSku = null)
+    private async Task UpdateInventoryAsync(ProductPart? productPart, int difference, string? fullSku = null)
     {
         await _lock.WaitAsync();
 

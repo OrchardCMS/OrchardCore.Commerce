@@ -72,7 +72,7 @@ public class StripePaymentProvider : IPaymentProvider
         };
     }
 
-    public Task ValidateAsync(IUpdateModelAccessor updateModelAccessor, string? shoppingCartId, string paymentId = null) =>
+    public Task ValidateAsync(IUpdateModelAccessor updateModelAccessor, string? shoppingCartId, string? paymentId = null) =>
         _stripePaymentService.CreateOrUpdateOrderFromShoppingCartAsync(updateModelAccessor, shoppingCartId, paymentId);
 
     // A new payment intent should be created on the next checkout.

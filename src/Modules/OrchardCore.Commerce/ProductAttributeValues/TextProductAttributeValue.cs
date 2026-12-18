@@ -23,7 +23,7 @@ public class TextProductAttributeValue
     {
     }
 
-    public override string Display(CultureInfo culture = null) =>
+    public override string Display(CultureInfo? culture = null) =>
         Value?.FirstOrDefault() is null
             ? string.Empty
             : FieldName + ": " + string.Join(", ", Value);
