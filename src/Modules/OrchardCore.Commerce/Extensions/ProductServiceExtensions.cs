@@ -13,10 +13,16 @@ public static class ProductServiceExtensions
     public static async Task<IDictionary<string, ProductPart>> GetProductDictionaryAsync(
         this IProductService service,
         IEnumerable<string> skus) =>
-        (await service.GetProductsAsync(skus.WhereNot(string.IsNullOrWhiteSpace))).ToDictionary(product => product.Sku);
+        (await service.GetProductsAsync(skus.WhereNot(string.IsNullOrWhiteSpace))).ToDictionaryBySku();
 
     public static async Task<IDictionary<string, ProductPart>> GetProductDictionaryByContentItemVersionsAsync(
         this IProductService service,
         IEnumerable<string> contentItemVersions) =>
-        (await service.GetProductsByContentItemVersionsAsync(contentItemVersions.Distinct())).ToDictionary(product => product.Sku);
+        (await service.GetProductsByContentItemVersionsAsync(contentItemVersions.Distinct())).ToDictionaryBySku();
+
+    public static IDictionary<string, ProductPart> ToDictionaryBySku(this IEnumerable<ProductPart> products) =>
+        products
+            .Where(product => product.Sku != null)
+            .Distinct()
+            .ToDictionaryIgnoreCase(product => product.Sku!);
 }

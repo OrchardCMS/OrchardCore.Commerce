@@ -119,12 +119,10 @@ public class PriceTests
 
     private sealed class DummyProductService : IProductService
     {
-        private readonly Dictionary<string, ProductPart> _products;
+        private readonly IDictionary<string, ProductPart> _products;
 
         public DummyProductService(params ProductPart[] products) =>
-            _products = products
-                .Where(productPart => productPart.Sku != null)
-                .ToDictionary(productPart => productPart.Sku!);
+            _products = products.ToDictionaryBySku();
 
         public Task<IEnumerable<ProductPart>> GetProductsAsync(IEnumerable<string> skus) =>
             Task.FromResult(skus.Select(sku => _products[sku]));

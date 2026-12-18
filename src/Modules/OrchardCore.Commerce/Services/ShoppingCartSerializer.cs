@@ -143,8 +143,8 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
             .ToHashSet();
     }
 
-    private async Task<Dictionary<string, ProductPart>> GetProductsAsync(IEnumerable<string> skus) =>
-        (await _productService.GetProductsAsync(skus)).ToDictionary(productPart => productPart.Sku);
+    private async Task<IDictionary<string, ProductPart>> GetProductsAsync(IEnumerable<string> skus) =>
+        (await _productService.GetProductsAsync(skus)).ToDictionaryBySku();
 
     private async Task<Dictionary<string, ContentTypeDefinition>> ExtractTypeDefinitionsAsync(IEnumerable<ProductPart> products)
     {
