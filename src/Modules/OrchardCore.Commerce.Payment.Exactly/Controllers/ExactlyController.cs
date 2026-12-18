@@ -62,7 +62,7 @@ public class ExactlyController : Controller
         });
 
     public async Task<IActionResult> GetRedirectUrl(string transactionId) =>
-        await this.SafeJsonAsync<object>(async () => await GetActionRedirectRequestedAsync(transactionId));
+        await this.SafeJsonAsync<object?>(async () => await GetActionRedirectRequestedAsync(transactionId));
 
     public async Task<IActionResult> VerifyApi()
     {
@@ -85,10 +85,11 @@ public class ExactlyController : Controller
             await _contentManager.CreateAsync(order);
 
             var result = await _exactlyService.CreateTransactionAsync(order.GetOrCreate<OrderPart>(), testAmount);
-            var action = await GetActionRedirectRequestedAsync(result.Id);
+            var action = result.Id is null ? null : await GetActionRedirectRequestedAsync(result.Id);
+            var url = action?.Url?.ToString() ?? string.Empty;
 
             await _notifier.SuccessAsync(
-                H["The Exactly API access works correctly. You can test the redirection by clicking <a href=\"{0}\">here</a>", action.Url]);
+                H["The Exactly API access works correctly. You can test the redirection by clicking <a href=\"{0}\">here</a>", url]);
         }
         catch (ApiException exception)
         {
@@ -122,9 +123,9 @@ public class ExactlyController : Controller
             ChargeResponse.ChargeResponseStatus.ActionRequired,
             HttpContext.RequestAborted);
         return result
-            .Attributes
-            .Actions
+            .Attributes?
+            .Actions?
             .Select(action => action.Attributes)
-            .FirstOrDefault(action => action.Action == "redirect-required" && action.IsGet);
+            .FirstOrDefault(action => action is { Action: "redirect-required", IsGet: true });
     }
 }

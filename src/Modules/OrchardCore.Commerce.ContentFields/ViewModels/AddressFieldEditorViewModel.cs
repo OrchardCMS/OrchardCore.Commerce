@@ -15,7 +15,7 @@ public class AddressFieldEditorViewModel : ShapeViewModel
     public bool HidePersonFields { get; set; }
     public bool HidePostalFields { get; set; }
 
-    public string? CityName { get; set; }
+    public string CityName { get; set; } = string.Empty;
 
     [BindNever]
     public IEnumerable<SelectListItem> Regions { get; set; } = [];

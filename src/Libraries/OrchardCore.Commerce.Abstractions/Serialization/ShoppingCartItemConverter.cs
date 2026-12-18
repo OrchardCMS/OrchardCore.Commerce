@@ -3,6 +3,7 @@ using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.Abstractions.ProductAttributeValues;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -60,7 +61,7 @@ public sealed class ShoppingCartItemConverter : JsonConverter<ShoppingCartItem>
             JsonSerializer.Serialize(writer, value.Prices, options);
         }
 
-        if (value.Attributes != null)
+        if (value.Attributes.Any())
         {
             writer.WriteStartObject(AttributesName);
             foreach (var attribute in value.Attributes)

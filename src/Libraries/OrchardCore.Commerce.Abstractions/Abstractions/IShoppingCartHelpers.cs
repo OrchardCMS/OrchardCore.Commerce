@@ -79,7 +79,7 @@ public interface IShoppingCartHelpers
 
 public static class ShoppingCartHelpersExtensions
 {
-    public static Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
+    public static Task<ShoppingCartViewModel?> CreateShoppingCartViewModelAsync(
         this IShoppingCartHelpers service,
         string? shoppingCartId,
         IContent order)
