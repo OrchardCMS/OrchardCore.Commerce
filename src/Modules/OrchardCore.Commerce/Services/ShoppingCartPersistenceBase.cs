@@ -1,4 +1,5 @@
 using OrchardCore.Commerce.Abstractions;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.Abstractions.Models;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +32,7 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
             return parsed;
         }
 
-        var cart = await RetrieveInnerAsync(key) ?? new ShoppingCart();
+        var cart = await RetrieveInnerAsync(key);
         cart.Id = shoppingCartId;
 
         foreach (var shoppingCartEvent in _shoppingCartEvents.OrderBy(provider => provider.Order))
@@ -39,7 +40,7 @@ public abstract class ShoppingCartPersistenceBase : IShoppingCartPersistence
             cart = await shoppingCartEvent.LoadedAsync(cart) ?? cart;
         }
 
-        _scopeCache[key] = JObject.FromObject(cart);
+        _scopeCache[key] = StrictJsonHelpers.ToJsonObject(cart);
         return cart;
     }
 

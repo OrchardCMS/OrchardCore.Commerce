@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using OrchardCore.Commerce.Abstractions.Abstractions;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.ContentManagement;
 using OrchardCore.Users;
 using OrchardCore.Users.Models;
@@ -34,7 +35,7 @@ public class UserService : IUserService
     {
         if (user.Properties[contentType] is not JsonObject contentItem)
         {
-            user.Properties[contentType] = JObject.FromObject(await _contentManager.NewAsync(contentType));
+            user.Properties[contentType] = StrictJsonHelpers.ToJsonObject(await _contentManager.NewAsync(contentType));
             contentItem = user.Properties[contentType]!.AsObject();
         }
 

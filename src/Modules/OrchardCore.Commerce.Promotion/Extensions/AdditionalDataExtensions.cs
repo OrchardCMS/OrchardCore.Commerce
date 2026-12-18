@@ -1,3 +1,4 @@
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.Promotion.Models;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
@@ -28,6 +29,6 @@ public static class AdditionalDataExtensions
     public static void SetDiscountsByProduct(
         this IDictionary<string, JsonNode> additionalData,
         IDictionary<string, IEnumerable<DiscountInformation>>? discounts) =>
-        additionalData[Discounts] = JObject.FromObject(
-            discounts ?? new Dictionary<string, IEnumerable<DiscountInformation>>())!;
+        additionalData[Discounts] = StrictJsonHelpers.ToJsonObject(
+            discounts ?? new Dictionary<string, IEnumerable<DiscountInformation>>());
 }

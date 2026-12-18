@@ -45,7 +45,7 @@ public interface IShoppingCartSerializer
     /// Returns a deserialized object from the JSON string <paramref name="serializedCart"/> and checks if it has
     /// changed.
     /// </summary>
-    Task<DeserializeResult> DeserializeAndVerifyAsync(string serializedCart);
+    Task<DeserializeResult> DeserializeAndVerifyAsync(string? serializedCart);
 
     /// <summary>
     /// Process the products attributes for a cart line item, substitute temporary storage attributes such as <see
