@@ -143,11 +143,14 @@ public class ProductAttributeService : IProductAttributeService
         var newAvailabilities = new Dictionary<string, bool>();
         foreach (var entry in part.CanBeBought)
         {
-            var updatedKey = inventoryCount > 1
+            var updatedKey = inventoryCount > 1 && part.Sku != null
                 ? InventoryPart.GetUpdatedInventoryKey(entry.Key, skuBefore, part.Sku)
                 : part.Sku;
 
-            newAvailabilities.Add(updatedKey, entry.Value);
+            if (updatedKey != null)
+            {
+                newAvailabilities.Add(updatedKey, entry.Value);
+            }
         }
 
         part.CanBeBought.SetItems(newAvailabilities);

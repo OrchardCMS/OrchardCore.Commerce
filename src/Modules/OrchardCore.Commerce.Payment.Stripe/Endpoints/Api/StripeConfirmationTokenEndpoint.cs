@@ -29,6 +29,11 @@ public static class StripeConfirmationTokenEndpoint
             return httpContext.ChallengeOrForbidApi();
         }
 
+        if (string.IsNullOrEmpty(confirmationTokenId))
+        {
+            return TypedResults.NotFound();
+        }
+
         var confirmationToken = await stripeConfirmationTokenService.GetConfirmationTokenAsync(confirmationTokenId);
         return TypedResults.Ok(confirmationToken);
     }

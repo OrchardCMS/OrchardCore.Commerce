@@ -212,7 +212,7 @@ public class StripePaymentService : IStripePaymentService
     }
 
     public async Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
-        string paymentIntentId,
+        string? paymentIntentId,
         string? shoppingCartId,
         bool needToJudgeIntentStorage = true)
     {
@@ -228,7 +228,8 @@ public class StripePaymentService : IStripePaymentService
 
         // If we can't find a valid payment intent based on ID or if we can't find the associated order, then something
         // went wrong and continuing from here would only cause a crash anyway.
-        if (await _stripePaymentIntentService.GetPaymentIntentAsync(paymentIntentId) is not { PaymentMethod: not null } fetchedPaymentIntent ||
+        if (paymentIntentId == null ||
+            await _stripePaymentIntentService.GetPaymentIntentAsync(paymentIntentId) is not { PaymentMethod: not null } fetchedPaymentIntent ||
             (await GetOrderPaymentByPaymentIntentIdAsync(paymentIntentId))?.OrderId is not { } orderId ||
             await _contentManager.GetAsync(orderId) is not { } order)
         {
@@ -236,7 +237,7 @@ public class StripePaymentService : IStripePaymentService
             {
                 Status = PaymentOperationStatus.NotFound,
                 ShowMessage = H[
-                    "Couldn't find the payment intent \"{0}\" or the order associated with it.", paymentIntentId],
+                    "Couldn't find the payment intent \"{0}\" or the order associated with it.", paymentIntentId ?? string.Empty],
             };
         }
 

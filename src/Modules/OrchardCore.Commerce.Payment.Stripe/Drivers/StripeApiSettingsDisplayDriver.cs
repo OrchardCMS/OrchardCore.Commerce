@@ -117,9 +117,7 @@ public class StripeApiSettingsDisplayDriver : SiteDisplayDriver<StripeApiSetting
                 var protector = _dataProtectionProvider.CreateProtector(
                     nameof(StripeApiSettingsConfiguration)
                 );
-                section.WebhookSigningSecret = protector.Protect(
-                    viewModel.WebhookSigningSecret?.Trim()
-                );
+                section.WebhookSigningSecret = protector.Protect(viewModel.WebhookSigningSecret!.Trim());
             }
 
             // Release the tenant to apply settings.

@@ -84,7 +84,7 @@ public interface IStripePaymentService
     /// <param name="needToJudgeIntentStorage">To judge if this method should use the storage of <see cref="PaymentIntentPersistence"/>.</param>
     /// <returns>The status of payment operation.</returns>
     Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
-        string paymentIntentId,
+        string? paymentIntentId,
         string? shoppingCartId,
         bool needToJudgeIntentStorage = true);
 }

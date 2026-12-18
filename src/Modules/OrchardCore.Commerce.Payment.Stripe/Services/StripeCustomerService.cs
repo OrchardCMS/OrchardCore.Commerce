@@ -87,10 +87,10 @@ public class StripeCustomerService : IStripeCustomerService
     }
 
     public async Task<Customer> CreateCustomerAsync(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone)
+        string? phone)
     {
         var customerCreateOptions = PopulateCustomerCreateOptions(billingAddress, shippingAddress, email, phone);
 
@@ -114,12 +114,13 @@ public class StripeCustomerService : IStripeCustomerService
 
     public async Task<Customer> UpdateCustomerAsync(
         string customerId,
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone)
+        string? phone)
     {
-        var customerUpdateOptions = PopulateCustomerUpdateOptions(billingAddress, shippingAddress, email, phone);
+        var customerUpdateOptions = PopulateCustomerUpdateOptions(
+            billingAddress, shippingAddress, email, phone ?? string.Empty);
 
         var customer = await _customerService.UpdateAsync(
             customerId,
@@ -145,27 +146,27 @@ public class StripeCustomerService : IStripeCustomerService
         };
 
     public CustomerCreateOptions PopulateCustomerCreateOptions(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone) =>
+        string? phone) =>
         new()
         {
-            Name = billingAddress.Name,
+            Name = billingAddress?.Name,
             Email = email,
             Phone = phone,
             Address = CreateAddressOptions(billingAddress),
             Shipping = CreateShippingOptions(shippingAddress),
         };
 
-    private static AddressOptions CreateAddressOptions(Address address) => new()
+    private static AddressOptions CreateAddressOptions(Address? address) => new()
     {
-        City = address.City,
-        Country = address.Region,
-        Line1 = address.StreetAddress1,
-        Line2 = address.StreetAddress2,
-        PostalCode = address.PostalCode,
-        State = address.Province,
+        City = address?.City,
+        Country = address?.Region,
+        Line1 = address?.StreetAddress1,
+        Line2 = address?.StreetAddress2,
+        PostalCode = address?.PostalCode,
+        State = address?.Province,
     };
 
     private static ShippingOptions? CreateShippingOptions(Address? shippingAddress) =>
