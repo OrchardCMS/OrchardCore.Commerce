@@ -11,12 +11,12 @@ public class PricePartSettingsViewModel
     public CurrencySelectionMode CurrencySelectionMode { get; set; }
     public string? SpecificCurrencyIsoCode { get; set; }
 
-    public IEnumerable<SelectListItem> CurrencySelectionModes { get; set; }
+    public IEnumerable<SelectListItem> CurrencySelectionModes { get; set; } = [];
 
-    public IEnumerable<SelectListItem> Currencies { get; set; }
+    public IEnumerable<SelectListItem> Currencies { get; set; } = [];
 
     public CurrencySelectionMode SingleSelectionModeEditor { get; set; } = CurrencySelectionMode.SpecificCurrency;
 
     [BindNever]
-    public PricePartSettings PricePartSettings { get; set; }
+    public PricePartSettings? PricePartSettings { get; set; }
 }

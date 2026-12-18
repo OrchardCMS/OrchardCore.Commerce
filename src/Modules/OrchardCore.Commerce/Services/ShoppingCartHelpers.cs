@@ -196,7 +196,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
         return (cart, parsedLine);
     }
 
-    public Task<ShoppingCartLineViewModel> EstimateProductAsync(
+    public Task<ShoppingCartLineViewModel?> EstimateProductAsync(
         string? shoppingCartId,
         string sku,
         Address? shipping = null,

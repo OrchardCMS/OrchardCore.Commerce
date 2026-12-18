@@ -65,7 +65,7 @@ public interface IShoppingCartHelpers
     /// Adds the product with the given <paramref name="sku"/> to the shopping cart without saving, validates the cart
     /// and calculates the display information for the added item.
     /// </summary>
-    Task<ShoppingCartLineViewModel> EstimateProductAsync(
+    Task<ShoppingCartLineViewModel?> EstimateProductAsync(
         string? shoppingCartId,
         string sku,
         Address? shipping = null,
