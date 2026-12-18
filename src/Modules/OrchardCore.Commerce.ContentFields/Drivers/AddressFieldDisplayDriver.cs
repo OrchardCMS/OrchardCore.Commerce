@@ -82,9 +82,9 @@ public class AddressFieldDisplayDriver : ContentFieldDisplayDriver<AddressField>
 
     public override async Task<IDisplayResult> UpdateAsync(AddressField field, UpdateFieldEditorContext context)
     {
-        if (await TryUpdateModelAsync(context) is { } viewModel)
+        if (await TryUpdateModelAsync(context) is { Address: { } address } viewModel)
         {
-            field.Address = viewModel.Address;
+            field.Address = address;
             await _addressFieldEvents.AwaitEachAsync(handler => handler.UpdatingAsync(viewModel, field, context.Updater, context));
         }
 

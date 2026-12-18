@@ -64,11 +64,11 @@ public sealed class ShoppingCartItemConverter : JsonConverter<ShoppingCartItem>
         if (value.Attributes.Any())
         {
             writer.WriteStartObject(AttributesName);
-            foreach (var attribute in value.Attributes)
+            foreach (var attribute in value.Attributes.Where(attribute => attribute is { AttributeName: { }, UntypedValue: { } }))
             {
-                writer.WritePropertyName(attribute.AttributeName);
+                writer.WritePropertyName(attribute.AttributeName!);
                 // Reusing the raw attribute serialization logic
-                JsonSerializer.Serialize(writer, new RawProductAttributeValue(attribute.UntypedValue), options);
+                JsonSerializer.Serialize(writer, new RawProductAttributeValue(attribute.UntypedValue!), options);
             }
 
             writer.WriteEndObject();

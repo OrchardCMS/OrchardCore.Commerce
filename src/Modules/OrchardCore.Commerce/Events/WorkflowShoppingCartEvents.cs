@@ -125,9 +125,11 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         return new SerializableLocalizedHtmlString(localized.Name, localized.Value);
     }
 
-    internal sealed record SerializableLocalizedHtmlString(string Name, string Value)
+    internal sealed record SerializableLocalizedHtmlString(string? Name, string? Value)
     {
-        public static implicit operator LocalizedHtmlString(SerializableLocalizedHtmlString item) =>
-            item is null ? null : new LocalizedHtmlString(item.Name ?? item.Value, item.Value ?? item.Name);
+        public static implicit operator LocalizedHtmlString?(SerializableLocalizedHtmlString? item) =>
+            item is null or { Name: null, Value: null }
+                ? null
+                : new LocalizedHtmlString((item.Name ?? item.Value)!, (item.Value ?? item.Name)!);
     }
 }

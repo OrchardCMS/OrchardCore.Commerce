@@ -77,7 +77,7 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
 
         // Parse and update rates.
         viewModel.Rates.SetItems(JsonSerializer
-            .Deserialize<IEnumerable<TaxRateSetting>>(viewModel.RatesJson, JOptions.CamelCase)?
+            .Deserialize<IEnumerable<TaxRateSetting>>(viewModel.RatesJson ?? "[]", JOptions.CamelCase)?
             .Where(rate => !rate.IsEmpty) ?? []);
 
         // Show error if any string entries are invalid RegEx.
@@ -98,7 +98,7 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
         return await EditAsync(model, viewModel, context);
     }
 
-    private void Validate(BuildShapeContext context, int index, string value, string name)
+    private void Validate(BuildShapeContext context, int index, string? value, string name)
     {
         if (string.IsNullOrWhiteSpace(value) || IsValidRegex(value)) return;
 

@@ -15,8 +15,8 @@ public static class AdditionalDataExtensions
 
     public static void SetDiscounts(
         this IDictionary<string, JsonNode> additionalData,
-        IEnumerable<DiscountInformation> discounts) =>
-        additionalData[Discounts] = JArray.FromObject(discounts ?? []);
+        IEnumerable<DiscountInformation>? discounts) =>
+        additionalData[Discounts] = JArray.FromObject(discounts ?? [])!;
 
     public static IDictionary<string, IEnumerable<DiscountInformation>> GetDiscountsByProduct(
         this IDictionary<string, JsonNode> additionalData) =>
@@ -27,7 +27,7 @@ public static class AdditionalDataExtensions
 
     public static void SetDiscountsByProduct(
         this IDictionary<string, JsonNode> additionalData,
-        IDictionary<string, IEnumerable<DiscountInformation>> discounts) =>
+        IDictionary<string, IEnumerable<DiscountInformation>>? discounts) =>
         additionalData[Discounts] = JObject.FromObject(
-            discounts ?? new Dictionary<string, IEnumerable<DiscountInformation>>());
+            discounts ?? new Dictionary<string, IEnumerable<DiscountInformation>>())!;
 }

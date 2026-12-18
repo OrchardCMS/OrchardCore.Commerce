@@ -56,7 +56,7 @@ public class OrderLineItemService : IOrderLineItemService
 
     public async Task<(IList<OrderLineItemViewModel> ViewModels, Amount Total)> CreateOrderLineItemViewModelsAndTotalAsync(
         IList<OrderLineItem> lineItems,
-        OrderPart orderPart)
+        OrderPart? orderPart)
     {
         if (lineItems.Count == 0 || lineItems.All(item => item.ContentItemVersion == null))
         {
@@ -64,7 +64,7 @@ public class OrderLineItemService : IOrderLineItemService
         }
 
         var products = await _productService.GetProductDictionaryByContentItemVersionsAsync(
-            lineItems.Select(line => line.ContentItemVersion));
+            lineItems.SelectWhere(line => line.ContentItemVersion));
 
         var viewModelLineItems = new List<OrderLineItemViewModel>();
         foreach (var lineItem in lineItems)

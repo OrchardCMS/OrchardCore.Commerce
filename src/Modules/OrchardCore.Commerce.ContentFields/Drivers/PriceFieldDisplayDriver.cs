@@ -102,6 +102,6 @@ public class PriceFieldDisplayDriver : ContentFieldDisplayDriver<PriceField>
         return await EditAsync(field, context);
     }
 
-    private static bool IsCurrencyInvalid(string isoCode) =>
+    private static bool IsCurrencyInvalid(string? isoCode) =>
         string.IsNullOrEmpty(isoCode) || isoCode == Currency.UnspecifiedCurrency.CurrencyIsoCode;
 }
