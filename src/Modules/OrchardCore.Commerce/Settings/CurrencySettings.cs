@@ -1,5 +1,3 @@
-using System.Diagnostics.CodeAnalysis;
-
 namespace OrchardCore.Commerce.Settings;
 
 /// <summary>
@@ -12,17 +10,7 @@ public class CurrencySettings
     /// <summary>
     /// Gets or sets the default currency ISO code.
     /// </summary>
-    [NotNull]
-    public string? DefaultCurrency
-    {
-        get => string.IsNullOrWhiteSpace(field) ? DefaultValue : field;
-        set;
-    }
+    public string? DefaultCurrency { get; set; }
 
-    [NotNull]
-    public string? CurrentDisplayCurrency
-    {
-        get => string.IsNullOrWhiteSpace(field) ? DefaultValue : field;
-        set;
-    }
+    public string? CurrentDisplayCurrency { get; set; }
 }

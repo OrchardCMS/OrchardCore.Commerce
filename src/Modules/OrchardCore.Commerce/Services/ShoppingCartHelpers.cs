@@ -231,9 +231,14 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
             return H["Product with SKU {0} not found.", sku];
         }
 
-        item = (await _priceService.AddPricesAsync([item])).Single();
+        var updated = (await _priceService.AddPricesAsync([item])).Single();
+        if (!updated.PricesSafe.Any())
+        {
+            var list = new List<ShoppingCartItem> {item};
+            updated = (await _priceService.AddPricesAsync(list)).Single();
+        }
 
-        return item.PricesSafe.Any()
+        return updated.PricesSafe.Any()
             ? null
             : H["Can't add product {0} because it doesn't have a price, or its currency doesn't match the current display currency.", sku];
     }

@@ -13,5 +13,5 @@ public class CurrencySettingsViewModel
     public IEnumerable<SelectListItem>? Currencies { get; set; }
 
     [BindNever]
-    public Currency Currency { get; set; }
+    public Currency? Currency { get; set; }
 }
