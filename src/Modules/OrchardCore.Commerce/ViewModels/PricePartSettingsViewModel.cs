@@ -9,7 +9,7 @@ namespace OrchardCore.Commerce.ViewModels;
 public class PricePartSettingsViewModel
 {
     public CurrencySelectionMode CurrencySelectionMode { get; set; }
-    public string SpecificCurrencyIsoCode { get; set; }
+    public string? SpecificCurrencyIsoCode { get; set; }
 
     public IEnumerable<SelectListItem> CurrencySelectionModes { get; set; }
 

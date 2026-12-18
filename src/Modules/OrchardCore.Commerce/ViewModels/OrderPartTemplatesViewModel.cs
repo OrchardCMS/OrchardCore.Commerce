@@ -5,5 +5,5 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class OrderPartTemplatesViewModel
 {
-    public IEnumerable<(Uri Url, string DisplayText, bool IsNew)> TemplateLinks { get; set; }
+    public IEnumerable<(Uri Url, string DisplayText, bool IsNew)>? TemplateLinks { get; set; }
 }

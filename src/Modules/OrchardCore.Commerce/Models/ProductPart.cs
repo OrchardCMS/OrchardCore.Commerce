@@ -26,5 +26,5 @@ public class ProductPart : ContentPart, ISkuHolderContent
     /// <summary>
     /// Gets or sets the image associated with this product, which will be displayed on the product's page.
     /// </summary>
-    public MediaField ProductImage { get; set; }
+    public MediaField? ProductImage { get; set; }
 }

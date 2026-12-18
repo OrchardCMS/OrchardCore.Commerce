@@ -32,11 +32,16 @@ public class PriceTests
 
         foreach (var item in cart.Items)
         {
+            var price = Assert.NotNull(
+                (await productService.GetProductAsync(item.ProductSku))?
+                .ContentItem
+                .GetOrCreate<PricePart>()
+                .PriceField
+                .Amount
+                .Value);
+
             Assert.Single(item.PricesSafe);
-            Assert.Equal(
-                item.PricesSafe.Single().Price.Value,
-                (await productService.GetProductAsync(item.ProductSku)).ContentItem.GetOrCreate<PricePart>().PriceField.Amount.Value,
-                precision: 2);
+            Assert.Equal(item.PricesSafe.Single().Price.Value, price, precision: 2);
         }
     }
 
