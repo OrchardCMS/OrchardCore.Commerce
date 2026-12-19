@@ -1,29 +1,39 @@
+@using Microsoft.AspNetCore.Mvc.Localization
+@using Microsoft.Extensions.Options
+@using OrchardCore.Commerce.Abstractions
+@using OrchardCore.Commerce.Abstractions.Helpers
 @using OrchardCore.Commerce.Abstractions.ViewModels
 @using OrchardCore.Commerce.Models
 @using OrchardCore.Commerce.Promotion.Extensions
 @using OrchardCore.Commerce.Tax.Extensions
 @using OrchardCore.Settings
 @inject ISiteService SiteService
+@inject IOptions<HeadersDisplayNamesOptions> Options
+@inject IHtmlLocalizer<HeadersDisplayNamesOptions> HtmlLocalizer
 
 @{
     var line = (ShoppingCartLineViewModel)Model.Line;
+    var hasDiscounts = line.AdditionalData.GetDiscounts().Any();
     var (oldNetPrice, oldGrossPrice) = line.AdditionalData.GetOldPrices();
-    var priceDisplaySettings = await SiteService.GetSettingsAsync<PriceDisplaySettings>();
-
-    // Determine which price format to use based on corresponding site setting.
-    var oldPrice = priceDisplaySettings.UseNetPriceDisplay ? oldNetPrice : oldGrossPrice;
-
-    // If old gross price is null, old net price is to be used regardless of price display settings.
-    if (oldGrossPrice == null)
-    {
-        oldPrice = oldNetPrice;
-    }
-
-    // Old price should not be shown if there are no discounts.
-    if (!line.AdditionalData.GetDiscounts().Any())
-    {
-        oldPrice = null;
-    }
+    var (showNet, showGross) = (await SiteService.GetSettingsAsync<PriceDisplaySettings>() ?? new()).EffectiveDisplayFlags;
 }
 
-<div class="shopping-cart-table-old-price"><del>@oldPrice</del></div>
+<div class="shopping-cart-table-old-price">
+    @if (hasDiscounts)
+    {
+        if (oldGrossPrice == null)
+        {
+            <del>@oldNetPrice</del>
+        }
+        else if (showNet && showGross)
+        {
+            <div>@LocalizationHelpers.GetLocalizedNetPriceName(HtmlLocalizer, Options.Value): <del>@oldNetPrice</del></div>
+            <div>@LocalizationHelpers.GetLocalizedGrossPriceName(HtmlLocalizer, Options.Value): <del>@oldGrossPrice</del></div>
+        }
+        else
+        {
+            var oldPrice = showNet ? oldNetPrice : oldGrossPrice;
+            <del>@oldPrice</del>
+        }
+    }
+</div>

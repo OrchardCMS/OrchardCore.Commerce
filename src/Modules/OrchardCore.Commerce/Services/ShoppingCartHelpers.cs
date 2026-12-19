@@ -205,6 +205,28 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
             shipping,
             billing));
 
+    /// <summary>
+    /// Estimates display pricing for a single product using an isolated <see cref="ShoppingCart"/> so unrelated items
+    /// in the user's cart (such as mixed tax configurations or order quantity limits) cannot affect product display.
+    /// </summary>
+    public async Task<ShoppingCartLineViewModel> EstimateStandaloneProductAsync(
+        string sku,
+        Address shipping = null,
+        Address billing = null)
+    {
+        var cart = new ShoppingCart();
+        var parsedLine = cart.AddItem(new ShoppingCartItem(quantity: 1, productSku: sku));
+
+        if (await GetErrorAsync(parsedLine.ProductSku, parsedLine) is { } error)
+        {
+            throw new FrontendException(error);
+        }
+
+        return (await CreateShoppingCartViewModelAsync(cart, shipping, billing))?
+            .Lines
+            .FirstOrDefault(line => line.ProductSku == parsedLine.ProductSku);
+    }
+
     private async Task<ShoppingCartLineViewModel> EstimateProductAsync(ProductEstimationContext context)
     {
         foreach (var updater in _productEstimationContextUpdaters)

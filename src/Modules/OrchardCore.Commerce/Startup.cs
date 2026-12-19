@@ -143,7 +143,10 @@ public class Startup : StartupBase
         services.AddScoped<IMoneyService, MoneyService>();
 
         // Shopping cart
-        services.AddScoped<IShoppingCartHelpers, ShoppingCartHelpers>();
+        services.AddScoped<IProductDisplayEstimationService, ProductDisplayEstimationService>();
+        services.AddScoped<ShoppingCartHelpers>();
+        services.AddScoped<IShoppingCartHelpers>(serviceProvider =>
+            serviceProvider.GetRequiredService<ShoppingCartHelpers>());
         services.AddScoped<IShoppingCartSerializer, ShoppingCartSerializer>();
         services.AddContentPart<ShoppingCartWidgetPart>()
             .UseDisplayDriver<ShoppingCartWidgetPartDisplayDriver>()

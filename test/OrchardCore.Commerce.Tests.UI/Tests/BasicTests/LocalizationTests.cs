@@ -1,5 +1,6 @@
 using Lombiq.Tests.UI.Extensions;
 using OpenQA.Selenium;
+using OrchardCore.Commerce.Tax.Constants;
 using Shouldly;
 using Xunit;
 
@@ -17,19 +18,21 @@ public class LocalizationTests : UITestBase
         RunAsync(
             async context =>
             {
-                const string cssTranslatedTextElement =
-                    ".content-product:has(a[href*='/testdiscountedproduct']) .field-name-discount-part-new-price strong";
+                await context.SignInDirectlyAsync();
+                await context.EnableFeatureDirectlyAsync(FeatureIds.CustomTaxRates);
 
                 // Switch to another language (Hungarian) in the admin.
-                await context.SignInDirectlyAndGoToAdminRelativeUrlAsync("/Settings/localization");
+                await context.GoToAdminRelativeUrlAsync("/Settings/localization");
                 await context.ClickReliablyOnAsync(By.XPath("//tr[td[1]/span[contains(., 'en-US')]]//a[@title='Remove culture']"));
                 await context.ClickReliablyOnAsync(By.ClassName("save"));
 
-                // Verify that localized text is visible on the home page.
-                await context.GoToHomePageAsync();
+                // Verify that localized text is visible in the admin navigation menu.
+                await context.GoToDashboardAsync();
+                await context.ClickReliablyOnAsync(By.Id("settings"));
+                await context.ClickReliablyOnAsync(By.Id("settings-commerce"));
                 context
-                    .Get(By.CssSelector(cssTranslatedTextElement))
+                    .Get(By.CssSelector("#settings-commerce a[href$='/Settings/TaxRateSettings']"))
                     .GetTextTrimmed()
-                    .ShouldBe("Kedvezményes ár adóval:");
+                    .ShouldBe("Saját adórések");
             });
 }
