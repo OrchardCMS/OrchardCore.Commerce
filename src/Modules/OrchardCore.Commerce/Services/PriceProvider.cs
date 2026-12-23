@@ -69,12 +69,12 @@ public class PriceProvider : IPriceProvider
             var defaultCurrency = _moneyService.DefaultCurrency.CurrencyIsoCode;
             newPrices = priceParts.Select(pricePart => new PrioritizedPrice(
                 pricePart.Price.Currency.CurrencyIsoCode switch
-            {
-                { } displayValue when displayValue == displayCurrency => 0,
-                { } defaultValue when defaultValue == defaultCurrency => 10,
-                CurrencySettings.DefaultValue => 20,
-                _ => 30,
-            },
+                {
+                    { } displayValue when displayValue == displayCurrency => 0,
+                    { } defaultValue when defaultValue == defaultCurrency => 10,
+                    CurrencySettings.DefaultValue => 20,
+                    _ => 30,
+                },
                 pricePart.Price));
         }
         else
