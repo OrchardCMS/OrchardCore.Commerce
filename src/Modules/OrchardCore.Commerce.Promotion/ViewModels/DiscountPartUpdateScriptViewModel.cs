@@ -17,7 +17,7 @@ public class DiscountPartUpdateScriptViewModel
 
     public class DiscountPartUpdateScriptViewModelItem
     {
-        public string QuerySelector { get; set; }
+        public string? QuerySelector { get; set; }
         public Amount OldValue { get; set; }
         public Amount NewValue { get; set; }
     }

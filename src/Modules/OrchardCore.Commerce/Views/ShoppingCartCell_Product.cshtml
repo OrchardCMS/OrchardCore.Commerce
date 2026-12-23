@@ -4,14 +4,14 @@
 @{
     var line = (ShoppingCartLineViewModel)Model.Line;
     var attributes = (IList<(IProductAttributeValue Value, string Type, int Index)>)Model.ProductAttributes;
-    var url = await Orchard.GetItemDisplayUrlAsync(line.Product.ContentItem.ContentItemId);
+    var url = await Orchard.GetItemDisplayUrlAsync(line.Product!.ContentItem.ContentItemId);
 }
 
 <div class="cart-product-name">
     <a href="@url" class="link-primary">@line.ProductName</a>
 </div>
 
-@if (line.Attributes?.Any() == true)
+@if (line.Attributes.Any())
 {
     <ul class="cart-product-attributes list-inline">
         @foreach (var (attribute, type, _) in attributes)

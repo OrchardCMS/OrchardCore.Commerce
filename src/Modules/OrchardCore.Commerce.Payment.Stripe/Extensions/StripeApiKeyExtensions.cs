@@ -6,7 +6,7 @@ using System;
 namespace OrchardCore.Commerce.Payment.Stripe.Extensions;
 public static class StripeApiKeyExtensions
 {
-    public static string DecryptStripeApiKey(
+    public static string? DecryptStripeApiKey(
         this string encryptedKey, IDataProtectionProvider dataProtectionProvider, ILogger logger
 )
     {

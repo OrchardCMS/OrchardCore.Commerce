@@ -39,7 +39,7 @@ public class StripePaymentProvider : IPaymentProvider
         _stripePaymentIntentService = stripePaymentIntentService;
     }
 
-    public async Task<object> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string shoppingCartId = null)
+    public async Task<object?> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string? shoppingCartId = null)
     {
         PaymentIntent paymentIntent;
 
@@ -72,16 +72,16 @@ public class StripePaymentProvider : IPaymentProvider
         };
     }
 
-    public Task ValidateAsync(IUpdateModelAccessor updateModelAccessor, string shoppingCartId, string paymentId = null) =>
+    public Task ValidateAsync(IUpdateModelAccessor updateModelAccessor, string? shoppingCartId, string? paymentId = null) =>
         _stripePaymentService.CreateOrUpdateOrderFromShoppingCartAsync(updateModelAccessor, shoppingCartId, paymentId);
 
     // A new payment intent should be created on the next checkout.
-    public Task FinalModificationOfOrderAsync(ContentItem order, string shoppingCartId) =>
+    public Task FinalModificationOfOrderAsync(ContentItem order, string? shoppingCartId) =>
         _paymentIntentPersistence.RemoveAsync(shoppingCartId);
 
     public Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
-        string shoppingCartId) =>
+        string? shoppingCartId) =>
         throw new NotSupportedException(
             "This code should never be reached, because Stripe payment uses ~/stripe/middleware, not ~/checkout/callback/Stripe.");
 }

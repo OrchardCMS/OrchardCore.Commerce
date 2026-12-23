@@ -1,3 +1,4 @@
+using OrchardCore.Commerce.Abstractions.Helpers;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
 
@@ -14,8 +15,8 @@ public static class AdditionalDataExtensions
 
     public static void SetPriceIds(
         this IDictionary<string, JsonNode> additionalData,
-        IEnumerable<string> priceIds) =>
-        additionalData[PriceIds] = JArray.FromObject(priceIds ?? []);
+        IEnumerable<string>? priceIds) =>
+        additionalData[PriceIds] = JArray.FromObject(priceIds ?? [])!;
 
     public static IDictionary<string, IEnumerable<string>> GetPriceIdsByProduct(
         this IDictionary<string, JsonNode> additionalData) =>
@@ -26,7 +27,7 @@ public static class AdditionalDataExtensions
 
     public static void SetPriceIdsByProduct(
         this IDictionary<string, JsonNode> additionalData,
-        IDictionary<string, IEnumerable<string>> priceIds) =>
-        additionalData[PriceIds] = JObject.FromObject(
+        IDictionary<string, IEnumerable<string>>? priceIds) =>
+        additionalData[PriceIds] = StrictJsonHelpers.ToJsonObject(
             priceIds ?? new Dictionary<string, IEnumerable<string>>());
 }

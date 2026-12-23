@@ -3,6 +3,7 @@ using Fluid.Values;
 using OrchardCore.Commerce.Abstractions;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.Abstractions.ViewModels;
+using OrchardCore.Commerce.Models;
 using OrchardCore.Commerce.ViewModels;
 using OrchardCore.Liquid;
 using System.Collections.Generic;
@@ -42,11 +43,11 @@ public class ProductFilter : ILiquidFilter
             : new ObjectValue((await _productService.GetProductAsync(sku))?.ContentItem);
     }
 
-    private static string GetSkuFromJsonObject(JsonObject jObject)
+    private static string? GetSkuFromJsonObject(JsonObject jObject)
     {
-        var dictionary = jObject.ToObject<Dictionary<string, JsonNode>>().ToDictionaryIgnoreCase();
-        if (dictionary.TryGetValue("ProductSku", out var productSku)) return productSku.Value<string>();
-        if (dictionary.TryGetValue("Sku", out var sku)) return sku.Value<string>();
-        return null;
+        var dictionary = jObject.ToObject<Dictionary<string, JsonNode>>()?.ToDictionaryIgnoreCase();
+        var node = dictionary?.GetMaybe(nameof(OrderLineItem.ProductSku)) ??
+            dictionary?.GetMaybe(nameof(ProductPart.Sku));
+        return node?.Value<string>();
     }
 }

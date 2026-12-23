@@ -20,28 +20,28 @@ public interface IStripePaymentService
     /// <summary>
     /// Returns the public key of the Stripe account.
     /// </summary>
-    Task<string> GetPublicKeyAsync();
+    Task<string?> GetPublicKeyAsync();
 
     /// <summary>
     /// Handles the payment and authentication, sends back the necessary data to the client./>.
     /// </summary>
-    Task<string> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart);
+    Task<string?> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart);
 
     /// <summary>
     /// Creates an order content item in the database, based on the stored <see cref="PaymentIntent"/> and on the
     /// current <see cref="ShoppingCart"/> content.
     /// </summary>
     Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
-        IUpdateModelAccessor updateModelAccessor,
-        string shoppingCartId,
-        string paymentIntentId = null,
-        OrderPart orderPart = null);
+        IUpdateModelAccessor? updateModelAccessor,
+        string? shoppingCartId,
+        string? paymentIntentId = null,
+        OrderPart? orderPart = null);
 
     /// <summary>
     /// Updates the corresponding order status to <see cref="OrderStatuses.Ordered"/> for the given
     /// <paramref name="paymentIntent"/>.
     /// </summary>
-    Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string shoppingCartId);
+    Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string? shoppingCartId);
 
     /// <summary>
     /// Updates the corresponding order status to failed payment for the given paymentIntentId.
@@ -51,7 +51,7 @@ public interface IStripePaymentService
     /// <summary>
     /// Return the saved <see cref="OrderPayment"/> for the given <paramref name="paymentIntentId"/>.
     /// </summary>
-    Task<OrderPayment> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId);
+    Task<OrderPayment?> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId);
 
     /// <summary>
     /// Save the order payment for the given <paramref name="orderContentItemId"/> and <paramref name="paymentIntentId"/>.
@@ -65,7 +65,7 @@ public interface IStripePaymentService
     Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
         PaymentIntent paymentIntent,
-        string shoppingCartId
+        string? shoppingCartId
         );
 
     /// <summary>
@@ -74,7 +74,7 @@ public interface IStripePaymentService
     /// <param name="returnUrl">The url for the middleware of Stripe.</param>
     Task<PaymentIntentConfirmOptions> GetStripeConfirmParametersAsync(
         string returnUrl,
-        ContentItem order = null);
+        ContentItem? order = null);
 
     /// <summary>
     /// Confirm the result of Stripe payment.
@@ -84,7 +84,7 @@ public interface IStripePaymentService
     /// <param name="needToJudgeIntentStorage">To judge if this method should use the storage of <see cref="PaymentIntentPersistence"/>.</param>
     /// <returns>The status of payment operation.</returns>
     Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
-        string paymentIntentId,
-        string shoppingCartId,
+        string? paymentIntentId,
+        string? shoppingCartId,
         bool needToJudgeIntentStorage = true);
 }

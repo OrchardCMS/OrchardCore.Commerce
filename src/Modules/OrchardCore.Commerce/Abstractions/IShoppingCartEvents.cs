@@ -28,7 +28,7 @@ public interface IShoppingCartEvents
     /// <summary>
     /// Invoked before an item is added to the shopping cart to check whether it can be added based on inventory status.
     /// </summary>
-    Task<LocalizedHtmlString> VerifyingItemAsync(ShoppingCartItem item);
+    Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem? item);
 
     /// <summary>
     /// Invoked after the shopping cart content is loaded from the <see cref="IShoppingCartPersistence"/>.

@@ -194,7 +194,7 @@ public class TaxBehaviorTests : UITestBase
                 await SetCellAsync(1, nameof(TaxRateSetting.DestinationPostalCode), "^1[0-9][0-9][0-9]");
                 await context.ClickReliablyOnAsync(By.ClassName("save"));
                 context.ShouldBeSuccess("Site settings updated successfully.");
-                await context.Driver.Navigate().RefreshAsync();
+                await context.Driver.ShouldNotBeNull().Navigate().RefreshAsync();
                 context.Exists(byAllInputs);
                 context
                     .GetAll(byAllInputs)

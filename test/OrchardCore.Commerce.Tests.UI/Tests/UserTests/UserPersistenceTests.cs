@@ -76,8 +76,7 @@ public class UserPersistenceTests : UITestBase
                 const string getInputsScript = @"return JSON.stringify(
                     Array.from(document.querySelectorAll(`form[action='/user/addresses'] input, form[action='/user/addresses'] select`))
                         .map((element) => element.value))";
-                var inputs = JsonSerializer.Deserialize<string[]>(
-                        context.ExecuteScript(getInputsScript).ToString()!);
+                var inputs = JsonSerializer.Deserialize<string[]>(context.ExecuteScript(getInputsScript)?.ToString()!);
                 inputs.ShouldNotBeNull();
                 inputs
                     .Take(18)
@@ -128,7 +127,7 @@ public class UserPersistenceTests : UITestBase
                     Array.from(document.querySelectorAll(`form[action='/user/details'] input, form[action='/user/details'] select`))
                         .map((element) => element.value))";
                 var inputs = JsonSerializer.Deserialize<string[]>(
-                        context.ExecuteScript(getInputsScript).ToString()!);
+                        context.ExecuteScript(getInputsScript)?.ToString()!);
                 inputs.ShouldNotBeNull();
                 inputs
                     .Take(3)

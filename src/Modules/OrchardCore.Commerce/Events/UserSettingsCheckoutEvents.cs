@@ -11,16 +11,18 @@ public class UserSettingsCheckoutEvents : ICheckoutEvents
     public UserSettingsCheckoutEvents(IHttpContextAccessor hca) =>
         _hca = hca;
 
-    public async Task OrderCreatingAsync(OrderPart orderPart, string shoppingCartId)
+    public async Task OrderCreatingAsync(OrderPart orderPart, string? shoppingCartId)
     {
-        if (await _hca.HttpContext.GetUserAddressAsync() is { } userAddresses)
+        if (_hca.HttpContext is not { } context) return;
+
+        if (await context.GetUserAddressAsync() is { } userAddresses)
         {
             orderPart.BillingAddress.Address = userAddresses.GetSafeBillingAddress();
             orderPart.ShippingAddress.Address = userAddresses.GetSafeShippingAddress();
             orderPart.BillingAndShippingAddressesMatch.Value = userAddresses.BillingAndShippingAddressesMatch.Value;
         }
 
-        if (await _hca.HttpContext.GetUserDetailsAsync() is { } userDetails)
+        if (await context.GetUserDetailsAsync() is { } userDetails)
         {
             orderPart.Phone.Text = userDetails.PhoneNumber.Text;
             orderPart.VatNumber.Text = userDetails.VatNumber.Text;

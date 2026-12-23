@@ -15,10 +15,10 @@ namespace OrchardCore.Commerce.Models;
 public record PromotionAndTaxProviderContext(
     IEnumerable<PromotionAndTaxProviderContextLineItem> Items,
     IEnumerable<Amount> TotalsByCurrency,
-    Address ShippingAddress,
-    Address BillingAddress,
+    Address? ShippingAddress,
+    Address? BillingAddress,
     DateTime? PurchaseDateTime = null,
-    string VatNumber = null,
+    string? VatNumber = null,
     bool Stored = false,
     bool IsCorporation = false)
 {
@@ -28,15 +28,15 @@ public record PromotionAndTaxProviderContext(
     public static PromotionAndTaxProviderContext FromShoppingCartLineViewModels(
         IEnumerable<ShoppingCartLineViewModel> lines,
         IEnumerable<Amount> totalsByCurrency,
-        Address shippingAddress,
-        Address billingAddress,
+        Address? shippingAddress,
+        Address? billingAddress,
         DateTime? purchaseDateTime = null) =>
         new(
             lines.Select(line => new PromotionAndTaxProviderContextLineItem(
-                line.Product,
+                line.Product!,
                 line.UnitPrice,
                 line.Quantity,
-                line.Product.GetAllDiscountInformation())),
+                line.Product!.GetAllDiscountInformation())),
             totalsByCurrency,
             shippingAddress,
             billingAddress,

@@ -224,7 +224,7 @@ public class PaymentService : IPaymentService
         var lineItems = await _shoppingCartHelpers.CreateOrderLineItemsAsync(cart);
         var cartViewModel = await _shoppingCartHelpers.CreateShoppingCartViewModelAsync(shoppingCartId, order);
 
-        if (mustBeFree && cartViewModel.Totals.Any(total => total.Value > 0))
+        if (mustBeFree && cartViewModel?.Totals.Any(total => total.Value > 0) == true)
         {
             await _notifier.ErrorAsync(H["Invalid attempt to check out non-free order as free."]);
             return null;
@@ -308,7 +308,7 @@ public class PaymentService : IPaymentService
                 Status = PaymentOperationStatus.NotFound,
             };
 
-        var status = order.GetMaybe<OrderPart>()?.Status?.Text ?? OrderStatusCodes.Pending;
+        var status = order.GetMaybe<OrderPart>()?.Status.Text ?? OrderStatusCodes.Pending;
 
         if (status is not OrderStatusCodes.Pending and not OrderStatusCodes.PaymentFailed)
         {

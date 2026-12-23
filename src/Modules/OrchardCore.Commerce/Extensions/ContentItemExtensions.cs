@@ -22,8 +22,9 @@ public static class ContentItemExtensions
     public static IDictionary<string, Type> GetFieldTypes<TAncestor>(this ContentItem contentItem) =>
         contentItem
             .GetFields<TAncestor>()
-            .Select(field => field.GetType())
+            .Select(field => field?.GetType())
             .Distinct()
+            .NotNull()
             .ToDictionary(type => type.Name);
 
     private static IEnumerable<TResult> UnconstrainedOfType<TElement, TResult>(this ContentElement contentElement)

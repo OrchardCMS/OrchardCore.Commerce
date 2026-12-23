@@ -6,7 +6,7 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class TaxRateViewModel
 {
-    public PromotionAndTaxProviderContext Context { get; set; }
+    public PromotionAndTaxProviderContext? Context { get; set; }
 
     public Amount? GrossPrice => Context?.Items.SingleOrDefault()?.UnitPrice is { IsValid: true } price ? price : null;
 }

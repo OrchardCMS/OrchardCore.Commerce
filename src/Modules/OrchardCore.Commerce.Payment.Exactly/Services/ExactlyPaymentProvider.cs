@@ -56,7 +56,7 @@ public class ExactlyPaymentProvider : IPaymentProvider
         H = services.HtmlLocalizer.Value;
     }
 
-    public async Task<object> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string shoppingCartId = null)
+    public async Task<object?> CreatePaymentProviderDataAsync(IPaymentViewModel model, bool isPaymentRequest = false, string? shoppingCartId = null)
     {
         var settings = await _siteService.GetSettingsAsync<ExactlySettings>();
         return string.IsNullOrEmpty(settings.ApiKey) || string.IsNullOrEmpty(settings.ProjectId) ? null : new object();
@@ -64,30 +64,30 @@ public class ExactlyPaymentProvider : IPaymentProvider
 
     public async Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
-        string shoppingCartId)
+        string? shoppingCartId)
     {
         var context = _hca.HttpContext!;
-        var transactionId = context.Request.Query["transactionId"];
+        var transactionId = context.Request.Query["transactionId"].ToString();
         var response = await _exactlyService.GetTransactionDetailsAsync(transactionId, cancellationToken: context.RequestAborted);
-        var data = response.Attributes;
+        var data = response.Attributes ?? new();
 
-        switch (data.Processing.ResultCode, data.Status)
+        switch (data.Processing?.ResultCode, data.Status)
         {
             case (_, ChargeResponse.ChargeResponseStatus.Processing):
                 return new PaymentOperationStatusViewModel
                 {
                     Status = PaymentOperationStatus.WaitingForRedirect,
-                    Url = await BuildAbsoluteUrlAsync(nameof(PaymentController.Wait), typeof(PaymentController).ControllerName()),
+                    Url = await BuildAbsoluteUrlAsync(nameof(PaymentController.Wait), typeof(PaymentController).ControllerName()) ?? string.Empty,
                 };
             case (_, ChargeResponse.ChargeResponseStatus.Processed):
             case ("success", _):
                 return await SuccessAsync(order, shoppingCartId, response, H);
             case (_, ChargeResponse.ChargeResponseStatus.ActionRequired)
-                when data.Actions?.FirstOrDefault(action => action.Attributes.IsGet) is { } action:
+                when data.Actions?.FirstOrDefault(action => action.Attributes?.IsGet == true) is { } action:
                 return new PaymentOperationStatusViewModel
                 {
                     Status = PaymentOperationStatus.WaitingForRedirect,
-                    Url = action.Attributes.Url.AbsoluteUri,
+                    Url = action.Attributes!.Url!.AbsoluteUri,
                 };
             case ({ } resultCode, _) when !string.IsNullOrEmpty(resultCode):
                 var resultCodes = ChargeResponse.GetResultCodes(_chargeResponseStringLocalizer);
@@ -97,7 +97,7 @@ public class ExactlyPaymentProvider : IPaymentProvider
             case (_, ChargeResponse.ChargeResponseStatus.ActionRequired):
                 return await FailAsync(order, H["Your transaction has failed."]);
             default:
-                throw new ArgumentOutOfRangeException(response.Attributes.Status.ToString());
+                throw new ArgumentOutOfRangeException(response.Attributes?.Status.ToString());
         }
     }
 
@@ -115,14 +115,17 @@ public class ExactlyPaymentProvider : IPaymentProvider
 
     private async Task<PaymentOperationStatusViewModel> SuccessAsync(
         ContentItem order,
-        string shoppingCartId,
+        string? shoppingCartId,
         ChargeResponse response,
         IHtmlLocalizer<ExactlyPaymentProvider> htmlLocalizer)
     {
         try
         {
+            var payment = response.ToPayment(_moneyService) ??
+                throw new InvalidOperationException("Couldn't process payment.");
+
             return await _paymentService.UpdateAndRedirectToFinishedOrderAsync(
-                    order, shoppingCartId, ProviderName, _ => [response.ToPayment(_moneyService)]);
+                order, shoppingCartId, ProviderName, _ => [payment]);
         }
         catch (Exception ex)
         {
@@ -136,11 +139,11 @@ public class ExactlyPaymentProvider : IPaymentProvider
         }
     }
 
-    private async Task<string> BuildAbsoluteUrlAsync(
+    private async Task<string?> BuildAbsoluteUrlAsync(
         string actionName,
         string controllerName,
         string areaName = FeatureIds.Payment,
-        string returnUrl = null)
+        string? returnUrl = null)
     {
         if (_hca.HttpContext?.Request is not { } request) return null;
 

@@ -29,7 +29,7 @@ public static class PredefinedValuesProductAttributeServiceExtensions
         (await service.GetProductAttributesRestrictedToPredefinedValuesAsync(product))
         .Where(description => description.Settings is IPredefinedValuesProductAttributeFieldSettings)
         .Select(description =>
-            ((IPredefinedValuesProductAttributeFieldSettings)description.Settings).PredefinedValues.ToList())
+            ((IPredefinedValuesProductAttributeFieldSettings?)description.Settings)?.PredefinedValues.ToList() ?? [])
         .ToList();
 
     public static async Task<IEnumerable<string>> GetProductAttributesCombinationsAsync(

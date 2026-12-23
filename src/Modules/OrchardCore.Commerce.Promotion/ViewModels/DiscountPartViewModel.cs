@@ -8,11 +8,11 @@ namespace OrchardCore.Commerce.Promotion.ViewModels;
 public class DiscountPartViewModel
 {
     [BindNever]
-    public DiscountInformation Discount { get; set; }
+    public DiscountInformation? Discount { get; set; }
 
     [BindNever]
     public PriceField NewPrice { get; set; } = new();
 
     [BindNever]
-    public ContentItem ContentItem { get; set; }
+    public ContentItem? ContentItem { get; set; }
 }

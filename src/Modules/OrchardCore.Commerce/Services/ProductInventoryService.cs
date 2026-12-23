@@ -38,18 +38,23 @@ public class ProductInventoryService : IProductInventoryService
     {
         foreach (var line in lines)
         {
-            var productPart = line.Product.ContentItem.GetOrCreate<ProductPart>();
-            if (productPart.ContentItem?.TryGet<InventoryPart>(out var inventoryPart) != true)
+            var productPart = line.Product?.ContentItem.GetOrCreate<ProductPart>();
+            if (productPart?.ContentItem?.TryGet<InventoryPart>(out var inventoryPart) != true)
             {
                 continue;
             }
 
-            var item = new ShoppingCartItem(line.Quantity, line.ProductSku, line.Attributes?.Values);
+            var item = new ShoppingCartItem(line.Quantity, line.ProductSku, line.Attributes.Values);
             var fullSku = await _productService.GetOrderFullSkuAsync(item, productPart);
-            var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? productPart.Sku : fullSku;
+            if (string.IsNullOrEmpty(fullSku) && string.IsNullOrEmpty(productPart.Sku))
+            {
+                continue;
+            }
+
+            var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? productPart.Sku! : fullSku;
             var relevantInventory = inventoryPart.Inventory.TryGetValue(inventoryIdentifier, out var inventory)
                 ? inventory
-                : inventoryPart.Inventory.GetMaybe(productPart.Sku);
+                : inventoryPart.GetCount(productPart.Sku);
 
             var cannotCheckout = relevantInventory < 1 &&
                 !inventoryPart.AllowsBackOrder.Value &&

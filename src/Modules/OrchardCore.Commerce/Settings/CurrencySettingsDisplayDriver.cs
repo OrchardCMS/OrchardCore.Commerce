@@ -39,7 +39,7 @@ public class CurrencySettingsDisplayDriver : SiteDisplayDriver<CurrencySettings>
 
     protected override string SettingsGroupId => GroupId;
 
-    public override async Task<IDisplayResult> EditAsync(ISite model, CurrencySettings section, BuildEditorContext context)
+    public override async Task<IDisplayResult?> EditAsync(ISite model, CurrencySettings section, BuildEditorContext context)
     {
         if (!await AuthorizeAsync())
         {
@@ -62,7 +62,7 @@ public class CurrencySettingsDisplayDriver : SiteDisplayDriver<CurrencySettings>
         .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, CurrencySettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, CurrencySettings section, UpdateEditorContext context)
     {
         if (await context.CreateModelMaybeAsync<CurrencySettingsViewModel>(Prefix, AuthorizeAsync) is { } viewModel)
         {

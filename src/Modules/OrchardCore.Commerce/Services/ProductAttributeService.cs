@@ -26,8 +26,10 @@ public class ProductAttributeService : IProductAttributeService
     public ProductAttributeService(IContentDefinitionManager contentDefinitionManager) =>
         _contentDefinitionManager = contentDefinitionManager;
 
-    public async Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem product)
+    public async Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem? product)
     {
+        if (product == null) return [];
+
         var productAttributeTypes = product.GetFieldTypes<ProductAttributeField>();
         var contentTypeDefinition = await _contentDefinitionManager.GetTypeDefinitionAsync(product.ContentType);
 
@@ -35,17 +37,23 @@ public class ProductAttributeService : IProductAttributeService
             .Parts
             .SelectMany(typePartDefinition => typePartDefinition.PartDefinition.Fields
                 .Where(partFieldDefinition => productAttributeTypes.ContainsKey(partFieldDefinition.FieldDefinition.Name))
-                .Select(partFieldDefinition =>
+                .SelectWhere(partFieldDefinition =>
                 {
                     var field = GetContentField(product, productAttributeTypes, typePartDefinition, partFieldDefinition);
                     var settings = GetFieldSettings(partFieldDefinition, field);
-                    return new ProductAttributeDescription(
-                        name: partFieldDefinition.Name,
-                        partName: typePartDefinition.Name,
-                        field: field,
-                        settings: settings);
-                }))
-            .Where(description => description.Field != null);
+
+                    return
+                        string.IsNullOrEmpty(partFieldDefinition.Name) ||
+                        string.IsNullOrEmpty(typePartDefinition.Name) ||
+                        field == null ||
+                        settings == null
+                            ? null
+                            : new ProductAttributeDescription(
+                                name: partFieldDefinition.Name,
+                                partName: typePartDefinition.Name,
+                                field: field,
+                                settings: settings);
+                }));
     }
 
     public (ContentTypePartDefinition PartDefinition, ContentPartFieldDefinition FieldDefinition)
@@ -66,7 +74,7 @@ public class ProductAttributeService : IProductAttributeService
             .FirstOrDefault();
     }
 
-    public void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string skuBefore)
+    public void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string? skuBefore)
     {
         if (part.ContentItem.TryGet<InventoryPart>(out var inventoryPart))
         {
@@ -78,7 +86,7 @@ public class ProductAttributeService : IProductAttributeService
             part.CanBeBought.SetItems(filteredInventory);
 
             // If SKU was updated, CanBeBought keys also need to be updated.
-            if (part.Sku != skuBefore)
+            if (part.Sku != skuBefore && skuBefore != null)
             {
                 UpdateAvailabilityKeys(part, filteredInventory.Count, skuBefore);
             }
@@ -96,7 +104,7 @@ public class ProductAttributeService : IProductAttributeService
         .OrderBy(description => description.PartName, StringComparer.Ordinal)
         .ThenBy(description => description.Name, StringComparer.Ordinal);
 
-    public async Task<string> GetProductKeyAsync(
+    public async Task<string?> GetProductKeyAsync(
         ContentItem product,
         ICollection<IProductAttributeValue> attributes,
         IShoppingCartSerializer serializer)
@@ -115,7 +123,7 @@ public class ProductAttributeService : IProductAttributeService
 
         var predefinedAttributes = attributes
             .OfType<IPredefinedValuesProductAttributeValue>()
-            .Where(attribute => predefinedAttributeValues.Contains(attribute.AttributeName))
+            .Where(attribute => attribute.AttributeName != null && predefinedAttributeValues.Contains(attribute.AttributeName))
             .OrderBy(value => value.AttributeName, StringComparer.Ordinal);
 
         return string
@@ -134,7 +142,7 @@ public class ProductAttributeService : IProductAttributeService
 
         product.Alter<InventoryPart>(part => part.SetInventory(
             variantKeys,
-            [.. variantKeys.Select(part.Inventory.GetMaybe)]));
+            [.. variantKeys.Select(part.GetCount)]));
     }
 
     private static void UpdateAvailabilityKeys(ProductPart part, int inventoryCount, string skuBefore)
@@ -142,17 +150,20 @@ public class ProductAttributeService : IProductAttributeService
         var newAvailabilities = new Dictionary<string, bool>();
         foreach (var entry in part.CanBeBought)
         {
-            var updatedKey = inventoryCount > 1
+            var updatedKey = inventoryCount > 1 && part.Sku != null
                 ? InventoryPart.GetUpdatedInventoryKey(entry.Key, skuBefore, part.Sku)
                 : part.Sku;
 
-            newAvailabilities.Add(updatedKey, entry.Value);
+            if (updatedKey != null)
+            {
+                newAvailabilities.Add(updatedKey, entry.Value);
+            }
         }
 
         part.CanBeBought.SetItems(newAvailabilities);
     }
 
-    private static ProductAttributeField GetContentField(
+    private static ProductAttributeField? GetContentField(
         ContentItem product,
         IDictionary<string, Type> productAttributeTypes,
         ContentTypePartDefinition typePartDefinition,
@@ -162,11 +173,11 @@ public class ProductAttributeService : IProductAttributeService
                 .Get(productAttributeTypes[partFieldDefinition.FieldDefinition.Name], partFieldDefinition.Name)
             as ProductAttributeField;
 
-    private ProductAttributeFieldSettings GetFieldSettings(
+    private ProductAttributeFieldSettings? GetFieldSettings(
         ContentPartFieldDefinition partFieldDefinition,
-        ProductAttributeField field) =>
-        field
-            ?.GetType()
+        ProductAttributeField? field) =>
+        field?
+            .GetType()
             .GetMethod(
                 nameof(ProductAttributeField<>.GetSettings),
                 BindingFlags.Instance | BindingFlags.Public)

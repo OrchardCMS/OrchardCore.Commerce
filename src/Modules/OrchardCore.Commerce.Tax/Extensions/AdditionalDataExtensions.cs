@@ -1,3 +1,4 @@
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.MoneyDataType;
 using System.Collections.Generic;
 using System.Text.Json.Nodes;
@@ -17,7 +18,7 @@ public static class AdditionalDataExtensions
         GetAmount(additionalData, GrossPrice) ?? Amount.Unspecified;
 
     public static void SetGrossPrice(this IDictionary<string, JsonNode> additionalData, Amount amount) =>
-        additionalData[GrossPrice] = JObject.FromObject(amount);
+        additionalData[GrossPrice] = StrictJsonHelpers.ToJsonObject(amount);
 
     public static bool HasGrossPrice(this IDictionary<string, JsonNode> additionalData) =>
         additionalData.ContainsKey(GrossPrice);
@@ -26,15 +27,15 @@ public static class AdditionalDataExtensions
         GetAmount(additionalData, NetPrice) ?? Amount.Unspecified;
 
     public static void SetNetPrice(this IDictionary<string, JsonNode> additionalData, Amount amount) =>
-        additionalData[NetPrice] = JObject.FromObject(amount);
+        additionalData[NetPrice] = StrictJsonHelpers.ToJsonObject(amount);
 
     public static (Amount Net, Amount? Gross) GetOldPrices(this IDictionary<string, JsonNode> additionalData) =>
         (GetAmount(additionalData, OldNetPrice) ?? Amount.Unspecified, GetAmount(additionalData, OldGrossPrice));
 
     public static void SetOldPrices(this IDictionary<string, JsonNode> additionalData, Amount netAmount, Amount? grossAmount = null)
     {
-        additionalData[OldNetPrice] = JObject.FromObject(netAmount);
-        if (grossAmount is { } gross) additionalData[OldGrossPrice] = JObject.FromObject(gross);
+        additionalData[OldNetPrice] = StrictJsonHelpers.ToJsonObject(netAmount);
+        if (grossAmount is { } gross) additionalData[OldGrossPrice] = StrictJsonHelpers.ToJsonObject(gross);
     }
 
     private static Amount? GetAmount(IDictionary<string, JsonNode> additionalData, string key) =>

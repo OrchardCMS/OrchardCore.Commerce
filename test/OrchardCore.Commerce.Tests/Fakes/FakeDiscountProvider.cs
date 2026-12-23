@@ -34,8 +34,8 @@ public class FakeDiscountProvider : IPromotionProvider
         return Task.FromResult(new PromotionAndTaxProviderContext(
             newContextLineItems,
             updatedTotals,
-            ShippingAddress: null,
-            BillingAddress: null));
+            ShippingAddress: null!,
+            BillingAddress: null!));
     }
 
     // IPromotionProvider's method needs to be created, but implementation is unnecessary as the tests do not use it.

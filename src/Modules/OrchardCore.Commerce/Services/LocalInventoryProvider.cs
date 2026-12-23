@@ -5,7 +5,6 @@ using OrchardCore.Commerce.Models;
 using OrchardCore.ContentManagement;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using YesSql;
@@ -31,25 +30,25 @@ public class LocalInventoryProvider : IProductInventoryProvider
 
     public Task<bool> IsApplicableAsync(IList<ShoppingCartItem> model) => Task.FromResult(true);
 
-    public async Task<IDictionary<string, int>> QueryAllInventoriesAsync(string sku) =>
+    public async Task<IDictionary<string, int>?> QueryAllInventoriesAsync(string sku) =>
         (await _productService.GetProductAsync(sku))?.GetMaybe<InventoryPart>()?.Inventory;
 
-    public async Task<int> QueryInventoryAsync(string sku, string fullSku = null)
+    public async Task<int> QueryInventoryAsync(string sku, string? fullSku = null)
     {
         var inventoryPart = (await _productService.GetProductAsync(sku))?.GetMaybe<InventoryPart>();
 
         // If fullSku is specified, look for Price Variant Product's inventory.
         var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? sku : fullSku;
-        var relevantInventory = inventoryPart?.Inventory.FirstOrDefault(entry => entry.Key == inventoryIdentifier);
+        var relevantInventory = inventoryPart?.GetCount(inventoryIdentifier);
 
-        return relevantInventory is { } inventory ? inventory.Value : 0;
+        return relevantInventory ?? 0;
     }
 
     public async Task<IList<ShoppingCartItem>> UpdateAsync(IList<ShoppingCartItem> model)
     {
         foreach (var item in model)
         {
-            var productPart = await _productService.GetProductAsync(item.ProductSku);
+            if (await _productService.GetProductAsync(item.ProductSku) is not { } productPart) continue;
             var fullSku = (await _productService.GetOrderFullSkuAsync(item, productPart)).TrimEnd('-');
 
             await UpdateInventoryAsync(
@@ -61,7 +60,7 @@ public class LocalInventoryProvider : IProductInventoryProvider
         return model;
     }
 
-    private async Task UpdateInventoryAsync(ProductPart productPart, int difference, string fullSku = null)
+    private async Task UpdateInventoryAsync(ProductPart? productPart, int difference, string? fullSku = null)
     {
         await _lock.WaitAsync();
 
@@ -73,15 +72,15 @@ public class LocalInventoryProvider : IProductInventoryProvider
                 return;
             }
 
-            var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? productPart.Sku : fullSku;
+            var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? productPart.Sku! : fullSku;
             var inventoryRootIdentifier = inventoryIdentifier.Contains('-')
                 ? inventoryIdentifier.Split('-')[0]
                 : inventoryIdentifier;
 
-            var relevantInventory = inventoryPart.Inventory.FirstOrDefault(entry =>
-                entry.Key == inventoryIdentifier || entry.Key == inventoryRootIdentifier);
+            var relevantInventory = inventoryPart.GetKeyAndCount(inventoryIdentifier, inventoryRootIdentifier);
+            if (relevantInventory.Key == null) return;
 
-            var newValue = relevantInventory.Value + difference;
+            var newValue = relevantInventory.Count + difference;
             if (newValue < 0 && !inventoryPart.AllowsBackOrder.Value)
             {
                 throw new InvalidOperationException("Unless back ordering is allowed, Inventory value cannot be negative.");

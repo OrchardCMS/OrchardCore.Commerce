@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using OrchardCore.Commerce.Abstractions.Abstractions;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.Models;
 using OrchardCore.ContentManagement;
@@ -20,7 +21,7 @@ public class UserSettingsOrderEvents : IOrderEvents
         _userService = userService;
     }
 
-    public async Task FinalizeAsync(ContentItem order, string shoppingCartId, string paymentProviderName)
+    public async Task FinalizeAsync(ContentItem order, string? shoppingCartId, string? paymentProviderName)
     {
         // Saving addresses.
         var orderPart = order.GetOrCreate<OrderPart>();
@@ -36,7 +37,7 @@ public class UserSettingsOrderEvents : IOrderEvents
                     : new UserAddressesPart();
 
                 part.BillingAndShippingAddressesMatch.Value = isSame;
-                contentItem[nameof(UserAddressesPart)] = JObject.FromObject(part);
+                contentItem[nameof(UserAddressesPart)] = StrictJsonHelpers.ToJsonObject(part);
                 return contentItem;
             });
         }

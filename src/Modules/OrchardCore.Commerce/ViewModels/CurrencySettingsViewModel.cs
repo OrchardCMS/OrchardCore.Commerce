@@ -7,11 +7,11 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class CurrencySettingsViewModel
 {
-    public string DefaultCurrency { get; set; }
-    public string CurrentDisplayCurrency { get; set; }
+    public string? DefaultCurrency { get; set; }
+    public string? CurrentDisplayCurrency { get; set; }
 
-    public IEnumerable<SelectListItem> Currencies { get; set; }
+    public IEnumerable<SelectListItem>? Currencies { get; set; }
 
     [BindNever]
-    public Currency Currency { get; set; }
+    public Currency? Currency { get; set; }
 }

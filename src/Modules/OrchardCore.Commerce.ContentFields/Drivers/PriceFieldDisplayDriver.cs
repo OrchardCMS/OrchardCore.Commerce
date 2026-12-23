@@ -27,7 +27,7 @@ public class PriceFieldDisplayDriver : ContentFieldDisplayDriver<PriceField>
         T = localizer;
     }
 
-    public override IDisplayResult Display(PriceField field, BuildFieldDisplayContext fieldDisplayContext) =>
+    public override IDisplayResult? Display(PriceField field, BuildFieldDisplayContext fieldDisplayContext) =>
         field.Amount.IsValid
             ? Initialize<PriceFieldDisplayViewModel>(GetDisplayShapeType(fieldDisplayContext), model =>
                 {
@@ -102,6 +102,6 @@ public class PriceFieldDisplayDriver : ContentFieldDisplayDriver<PriceField>
         return await EditAsync(field, context);
     }
 
-    private static bool IsCurrencyInvalid(string isoCode) =>
+    private static bool IsCurrencyInvalid(string? isoCode) =>
         string.IsNullOrEmpty(isoCode) || isoCode == Currency.UnspecifiedCurrency.CurrencyIsoCode;
 }

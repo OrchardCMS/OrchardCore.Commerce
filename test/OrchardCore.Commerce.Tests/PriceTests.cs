@@ -32,11 +32,16 @@ public class PriceTests
 
         foreach (var item in cart.Items)
         {
-            Assert.Single(item.Prices);
-            Assert.Equal(
-                item.Prices.Single().Price.Value,
-                (await productService.GetProductAsync(item.ProductSku)).ContentItem.GetOrCreate<PricePart>().PriceField.Amount.Value,
-                precision: 2);
+            var price = Assert.NotNull(
+                (await productService.GetProductAsync(item.ProductSku))?
+                .ContentItem
+                .GetOrCreate<PricePart>()
+                .PriceField
+                .Amount
+                .Value);
+
+            Assert.Single(item.PricesSafe);
+            Assert.Equal(item.PricesSafe.Single().Price.Value, price, precision: 2);
         }
     }
 
@@ -50,13 +55,13 @@ public class PriceTests
                 new DummyPriceProvider(1, 1.0m, isApplicable: false),
                 new DummyPriceProvider(3, 3.0m, isApplicable: true),
             ],
-            priceSelectionStrategy: null);
+            priceSelectionStrategy: null!);
 
         var cart = new ShoppingCart(new ShoppingCartItem(1, "foo"));
         cart = cart.With(await priceService.AddPricesAsync(cart.Items));
 
         Assert.Collection(
-            cart.Items.Single().Prices,
+            cart.Items.Single().PricesSafe,
             price => Assert.Equal(2.0m, price.Price.Value),
             price => Assert.Equal(3.0m, price.Price.Value));
     }
@@ -73,7 +78,7 @@ public class PriceTests
                 new DummyPriceProvider(1, 1, IsApplicableFor("A")),
                 new DummyPriceProvider(2, 3, IsApplicableFor("B")),
             ],
-            priceSelectionStrategy: null);
+            priceSelectionStrategy: null!);
 
         var cart = new ShoppingCart(
             new ShoppingCartItem(1, "A1"),
@@ -83,7 +88,7 @@ public class PriceTests
         cart
             .With(await priceService.AddPricesAsync(cart.Items))
             .Items
-            .Select(item => item.Prices.Single().Price.Value)
+            .Select(item => item.PricesSafe.Single().Price.Value)
             .ToArray()
             .ShouldBe([1, 3, 1]);
     }
@@ -114,16 +119,16 @@ public class PriceTests
 
     private sealed class DummyProductService : IProductService
     {
-        private readonly Dictionary<string, ProductPart> _products;
+        private readonly IDictionary<string, ProductPart> _products;
 
         public DummyProductService(params ProductPart[] products) =>
-            _products = products.ToDictionary(productPart => productPart.Sku);
+            _products = products.ToDictionaryBySku();
 
         public Task<IEnumerable<ProductPart>> GetProductsAsync(IEnumerable<string> skus) =>
             Task.FromResult(skus.Select(sku => _products[sku]));
 
         // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
-        public Task<(PriceVariantsPart Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
+        public Task<(PriceVariantsPart? Part, string VariantKey)> GetExactVariantAsync(string sku) => throw new NotSupportedException();
 
         // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
         public Task<IEnumerable<ProductPart>> GetProductsByContentItemVersionsAsync(IEnumerable<string> contentItemVersions) =>
@@ -133,7 +138,7 @@ public class PriceTests
         public string GetVariantKey(string sku) => throw new NotSupportedException();
 
         // IProductService's method needs to be created, but implementation is unnecessary as the tests do not use it.
-        public Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart productPart) => throw new NotSupportedException();
+        public Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart? productPart) => throw new NotSupportedException();
     }
 
     private sealed class DummyPriceProvider : IPriceProvider

@@ -5,5 +5,5 @@ namespace OrchardCore.Commerce.Services;
 
 public class NullCurrencySelector : ICurrencySelector
 {
-    public ICurrency CurrentDisplayCurrency => null;
+    public ICurrency? CurrentDisplayCurrency => null;
 }

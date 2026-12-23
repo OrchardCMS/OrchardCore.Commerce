@@ -3,6 +3,7 @@ using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.Abstractions.ProductAttributeValues;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
@@ -19,9 +20,9 @@ public sealed class ShoppingCartItemConverter : JsonConverter<ShoppingCartItem>
     public override ShoppingCartItem Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         var quantity = 1;
-        string sku = null;
-        ISet<IProductAttributeValue> attributes = null;
-        IList<PrioritizedPrice> prices = null;
+        string? sku = null;
+        ISet<IProductAttributeValue>? attributes = null;
+        IList<PrioritizedPrice>? prices = null;
 
         foreach (var (propertyName, value) in JsonNode.Parse(ref reader)!.AsObject())
         {
@@ -60,14 +61,14 @@ public sealed class ShoppingCartItemConverter : JsonConverter<ShoppingCartItem>
             JsonSerializer.Serialize(writer, value.Prices, options);
         }
 
-        if (value.Attributes != null)
+        if (value.Attributes.Any())
         {
             writer.WriteStartObject(AttributesName);
-            foreach (var attribute in value.Attributes)
+            foreach (var attribute in value.Attributes.Where(attribute => attribute is { AttributeName: { }, UntypedValue: { } }))
             {
-                writer.WritePropertyName(attribute.AttributeName);
+                writer.WritePropertyName(attribute.AttributeName!);
                 // Reusing the raw attribute serialization logic
-                JsonSerializer.Serialize(writer, new RawProductAttributeValue(attribute.UntypedValue), options);
+                JsonSerializer.Serialize(writer, new RawProductAttributeValue(attribute.UntypedValue!), options);
             }
 
             writer.WriteEndObject();

@@ -14,7 +14,7 @@ namespace OrchardCore.Commerce.Models;
 public class ProductPart : ContentPart, ISkuHolderContent
 {
     /// <inheritdoc cref="ISkuHolder.Sku"/>
-    public string Sku { get; set; } = ModelConstants.NewProductKey;
+    public string? Sku { get; set; } = ModelConstants.NewProductKey;
 
     /// <summary>
     /// Gets whether the product can currently be bought based on current inventory settings. If there is no
@@ -26,5 +26,5 @@ public class ProductPart : ContentPart, ISkuHolderContent
     /// <summary>
     /// Gets or sets the image associated with this product, which will be displayed on the product's page.
     /// </summary>
-    public MediaField ProductImage { get; set; }
+    public MediaField? ProductImage { get; set; }
 }

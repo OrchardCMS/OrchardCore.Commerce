@@ -20,7 +20,7 @@ public class PriceIndexProvider : IndexProvider<ContentItem>
         context.For<PriceIndex>()
             .Map(contentItem =>
             {
-                if (!contentItem.Published || !contentItem.Latest) return null;
+                if (!contentItem.Published || !contentItem.Latest) return null!;
 
                 if (contentItem.GetMaybe<PricePart>() is { Price.Value: var price })
                 {
@@ -42,6 +42,6 @@ public class PriceIndexProvider : IndexProvider<ContentItem>
                     };
                 }
 
-                return null;
+                return null!;
             });
 }

@@ -11,27 +11,27 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class AddressFieldViewModel
 {
-    public Address Address { get; set; }
+    public Address? Address { get; set; }
 
-    public string UserAddressToSave { get; set; }
+    public string? UserAddressToSave { get; set; }
     public bool ToBeSaved { get; set; }
 
     [BindNever]
-    public HtmlString AddressHtml { get; set; }
+    public HtmlString? AddressHtml { get; set; }
 
     [BindNever]
-    public IEnumerable<SelectListItem> Regions { get; set; }
+    public IEnumerable<SelectListItem> Regions { get; set; } = [];
 
     [BindNever]
     public IDictionary<string, IDictionary<string, string>> Provinces { get; } =
         new Dictionary<string, IDictionary<string, string>>();
 
     [BindNever]
-    public ContentItem ContentItem { get; set; }
+    public ContentItem? ContentItem { get; set; }
 
     [BindNever]
-    public AddressField AddressPart { get; set; }
+    public AddressField? AddressPart { get; set; }
 
     [BindNever]
-    public ContentPartFieldDefinition PartFieldDefinition { get; set; }
+    public ContentPartFieldDefinition? PartFieldDefinition { get; set; }
 }

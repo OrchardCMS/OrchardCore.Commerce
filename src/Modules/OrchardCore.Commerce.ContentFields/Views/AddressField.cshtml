@@ -4,7 +4,7 @@
 
 @{
     var definition = Model.PartFieldDefinition;
-    var name = $"{definition.PartDefinition.Name}-{definition.Name}".HtmlClassify();
+    var name = $"{definition?.PartDefinition.Name}-{definition?.Name}".HtmlClassify();
 }
 
 <dl class="field field-type-addressfield field-name-@name">

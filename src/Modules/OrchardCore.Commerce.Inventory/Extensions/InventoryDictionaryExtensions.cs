@@ -11,5 +11,5 @@ public static class InventoryDictionaryExtensions
             part
                 .Inventory
                 .Where(inventory => part.InventoryKeys.Count == 0 || part.InventoryKeys.Contains(inventory.Key))
-                .ToDictionary(key => key.Key, value => value.Value);
+                .ToDictionaryIgnoreCase(key => key.Key, value => value.Value);
 }

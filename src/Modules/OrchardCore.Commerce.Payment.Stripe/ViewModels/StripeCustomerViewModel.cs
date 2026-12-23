@@ -4,5 +4,5 @@ namespace OrchardCore.Commerce.Payment.Stripe.ViewModels;
 
 public class StripeCustomerViewModel
 {
-    public CustomerCreateOptions CustomerCreateOptions { get; set; }
+    public CustomerCreateOptions? CustomerCreateOptions { get; set; }
 }

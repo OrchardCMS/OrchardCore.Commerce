@@ -13,12 +13,12 @@ namespace OrchardCore.Commerce.Abstractions.Abstractions;
     Justification = "Nothing to say besides what's already on the property names.")]
 public interface ICheckoutViewModel : IPaymentViewModel, IShape
 {
-    string ShoppingCartId { get; }
+    string? ShoppingCartId { get; }
     Amount GrossTotal { get; }
     IEnumerable<SelectListItem> Regions { get; }
     IEnumerable<Region> RegionData { get; set; }
     IDictionary<string, IDictionary<string, string>> Provinces { get; }
-    string UserEmail { get; }
+    string? UserEmail { get; }
     bool IsInvalid { get; set; }
     bool ShouldIgnoreAddress { get; set; }
     IEnumerable<IShape> CheckoutShapes { get; }

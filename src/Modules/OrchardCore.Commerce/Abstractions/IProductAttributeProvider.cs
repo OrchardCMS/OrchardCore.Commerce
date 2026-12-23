@@ -16,7 +16,7 @@ public interface IProductAttributeProvider
     /// <summary>
     /// Parses the provided strings.
     /// </summary>
-    IProductAttributeValue Parse(
+    IProductAttributeValue? Parse(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
         string[] value);
@@ -24,24 +24,24 @@ public interface IProductAttributeProvider
     /// <summary>
     /// Returns the given set of <paramref name="attributes"/> in dictionary form, keyed by attribute type.
     /// </summary>
-    IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes);
+    IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes);
 
     /// <summary>
     /// Procures a dictionary of <paramref name="selectedAttributes"/> using the given <paramref name="productPart"/>
     /// and <paramref name="attributesList"/>.
     /// </summary>
     Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList);
 
     /// <summary>
     /// Parses the provided attribute value.
     /// </summary>
-    IProductAttributeValue CreateFromValue(
+    IProductAttributeValue? CreateFromValue(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        object value) =>
+        object? value) =>
 #pragma warning disable CS0618 // Type or member is obsolete. Backwards compatibility.
         CreateFromJsonElement(
             partDefinition,
@@ -62,7 +62,7 @@ public interface IProductAttributeProvider
 
 public static class ProductAttributeProviderExtensions
 {
-    public static IProductAttributeValue Parse(
+    public static IProductAttributeValue? Parse(
         this IProductAttributeProvider provider,
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,

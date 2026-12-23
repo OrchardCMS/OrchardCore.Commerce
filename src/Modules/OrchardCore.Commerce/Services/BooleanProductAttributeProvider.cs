@@ -30,17 +30,17 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
     public IProductAttributeValue Parse(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        string[] value) =>
+        string[]? value) =>
             new BooleanProductAttributeValue(
                 partDefinition.Name + "." + attributeFieldDefinition.Name,
                 value?.Contains("true", StringComparer.InvariantCultureIgnoreCase) == true);
 
     public async Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {
-        var selectedBooleanAttributes = new Dictionary<string, string>();
+        var selectedBooleanAttributes = new Dictionary<string, string?>();
         if (selectedAttributes.TryGetValue(Boolean, out var selectedBooleanAttributesRaw))
         {
             selectedBooleanAttributes = selectedBooleanAttributesRaw.ToDictionary(
@@ -48,7 +48,7 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
         }
         else
         {
-            selectedAttributes.Add(Boolean, new Dictionary<string, string>());
+            selectedAttributes.Add(Boolean, new Dictionary<string, string?>());
         }
 
         var booleanAttributesList = (await _productAttributeService.GetProductAttributeFieldsAsync(productPart.ContentItem))
@@ -73,8 +73,8 @@ public class BooleanProductAttributeProvider : IProductAttributeProvider
         }
     }
 
-    public IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
-        new Dictionary<string, IDictionary<string, string>>
+    public IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
+        new Dictionary<string, IDictionary<string, string?>>
         {
             {
                 Boolean,

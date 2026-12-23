@@ -8,20 +8,20 @@ namespace OrchardCore.Commerce.ContentFields.ViewModels;
 public class PriceFieldEditViewModel
 {
     public decimal Value { get; set; }
-    public string Currency { get; set; }
+    public string? Currency { get; set; }
 
     [BindNever]
     public bool IsValid { get; set; }
 
     [BindNever]
-    public ContentPartFieldDefinition PartFieldDefinition { get; set; }
+    public ContentPartFieldDefinition? PartFieldDefinition { get; set; }
 
     [BindNever]
-    public SelectList Currencies { get; set; }
+    public SelectList? Currencies { get; set; }
 
     [BindNever]
-    public PriceFieldSettings Settings { get; set; }
+    public PriceFieldSettings? Settings { get; set; }
 
     [BindNever]
-    public string PreferredCurrencyIsoCode { get; set; }
+    public string? PreferredCurrencyIsoCode { get; set; }
 }

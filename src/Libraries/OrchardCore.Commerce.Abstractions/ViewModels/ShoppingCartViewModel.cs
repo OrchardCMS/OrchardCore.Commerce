@@ -10,7 +10,7 @@ namespace OrchardCore.Commerce.Abstractions.ViewModels;
 
 public class ShoppingCartViewModel
 {
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     [JsonIgnore]
     public IList<LocalizedHtmlString> InvalidReasons { get; } = [];
