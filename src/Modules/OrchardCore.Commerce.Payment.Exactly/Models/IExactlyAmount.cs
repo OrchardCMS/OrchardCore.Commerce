@@ -33,7 +33,10 @@ public static class ExactlyAmountExtensions
 
     public static Amount GetAmount(this IExactlyAmount source, IMoneyService moneyService)
     {
-        ArgumentException.ThrowIfNullOrEmpty(source.Amount, $"{nameof(source)}.{nameof(source.Amount)}");
+        if (string.IsNullOrEmpty(source.Amount))
+        {
+            throw new ArgumentException($"{nameof(source)}.{nameof(source.Amount)} must not be null.");
+        }
 
         var amount = decimal.Parse(source.Amount, CultureInfo.InvariantCulture);
         return new(amount, moneyService.GetCurrency(source.Currency));
