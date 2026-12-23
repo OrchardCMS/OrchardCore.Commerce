@@ -54,37 +54,36 @@ public class PriceProvider : IPriceProvider
     private ShoppingCartItem AddPriceToShoppingCartItem(ShoppingCartItem item, ProductPart productPart)
     {
         var currency = _moneyService.CurrentDisplayCurrency;
-        var pricePartsList = productPart.ContentItem.OfType<PricePart>().ToList();
-        var priceParts = pricePartsList.AsEnumerable();
+        var priceParts = productPart.ContentItem.OfType<PricePart>().ToList();
+        IEnumerable<PrioritizedPrice> newPrices;
 
         // Handle when there is no hard set currency in the settings.
         if (currency.CurrencyIsoCode == Currency.UnspecifiedCurrency.CurrencyIsoCode)
         {
-            if (pricePartsList.Count == 1)
+            if (priceParts.Count == 1)
             {
-                return item.WithPrices([new PrioritizedPrice(0, pricePartsList[0].Price)]);
+                return item.WithPrices([new PrioritizedPrice(0, priceParts[0].Price)]);
             }
 
             var displayCurrency = Currency.FromCulture(CultureInfo.CurrentUICulture).CurrencyIsoCode;
             var defaultCurrency = _moneyService.DefaultCurrency.CurrencyIsoCode;
-            priceParts = priceParts.OrderBy(pricePart => pricePart.Price.Currency.CurrencyIsoCode switch
+            newPrices = priceParts.Select(pricePart => new PrioritizedPrice(
+                pricePart.Price.Currency.CurrencyIsoCode switch
             {
                 { } displayValue when displayValue == displayCurrency => 0,
-                { } defaultValue when defaultValue == defaultCurrency => 1,
-                CurrencySettings.DefaultValue => 2,
-                _ => 3,
-            });
+                { } defaultValue when defaultValue == defaultCurrency => 10,
+                CurrencySettings.DefaultValue => 20,
+                _ => 30,
+            },
+                pricePart.Price));
         }
         else
         {
-            priceParts = priceParts
-                .Where(pricePart => pricePart.Price.Currency.Equals(currency));
+            newPrices = priceParts
+                .Where(pricePart => pricePart.Price.Currency.Equals(currency))
+                .Select(pricePart => new PrioritizedPrice(0, pricePart.Price));
         }
 
-        var newPrices = priceParts
-            .Reverse()
-            .Select((pricePart, index) => new PrioritizedPrice(index, pricePart.Price))
-            .Reverse();
         return item.WithPrices(newPrices);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
+using System;
 using System.Globalization;
 
 namespace OrchardCore.Commerce.Payment.Exactly.Models;
@@ -32,7 +33,9 @@ public static class ExactlyAmountExtensions
 
     public static Amount GetAmount(this IExactlyAmount source, IMoneyService moneyService)
     {
-        var amount = decimal.TryParse(source.Amount, CultureInfo.InvariantCulture, out var result) ? result : 0;
+        ArgumentException.ThrowIfNullOrEmpty(source.Amount, $"{nameof(source)}.{nameof(source.Amount)}");
+
+        var amount = decimal.Parse(source.Amount, CultureInfo.InvariantCulture);
         return new(amount, moneyService.GetCurrency(source.Currency));
     }
 }

@@ -112,7 +112,7 @@ public class ShoppingCartSerializer : IShoppingCartSerializer
                     .SelectWhere(attribute =>
                         type.GetFieldDefinition(attribute.Key) is ({ } partDefinition, { } fieldDefinition)
                             ? _attributeProviders
-                                .Select(provider => provider.Parse(partDefinition, fieldDefinition, attribute.Value))
+                                .SelectWhere(provider => provider.Parse(partDefinition, fieldDefinition, attribute.Value))
                                 .FirstOrDefault()
                             : null));
 
