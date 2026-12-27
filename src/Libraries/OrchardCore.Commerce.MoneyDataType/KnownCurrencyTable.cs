@@ -66,6 +66,7 @@ internal static class KnownCurrencyTable
                 .ToDictionary(currency => currency.CurrencyIsoCode, currency => currency);
 
             AddCurrency(new Currency("BitCoin", "BitCoin", "₿", "BTC", 8));
+            AddCurrency(new Currency("Nano", "Nano", "XNO", "XNO", 6));
             AddCurrency(Currency.Euro); // International currency not derived from a culture.
             AddCurrency(Currency.UnspecifiedCurrency);
         }

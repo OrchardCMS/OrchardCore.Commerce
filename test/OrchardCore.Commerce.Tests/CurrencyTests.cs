@@ -21,6 +21,7 @@ public class CurrencyTests
         { CanadianDollar.CurrencyIsoCode, 1234.56m, "$1,234.56" },
         { SwissFranc.CurrencyIsoCode, 1234.56m, "CHF 1’234.56" },
         { ChineseYuan.CurrencyIsoCode, 1234.56m, "¥1,234.56" },
+        { Nano.CurrencyIsoCode, 1234.56m, "(XNO) 1,234.560000" },
     };
 
     [Theory]
@@ -29,6 +30,14 @@ public class CurrencyTests
     {
         var currency = FromIsoCurrencyCode(currencyCode, _currencyProviders);
         Validate(currency, amount, expectedFormat);
+    }
+
+    [Fact]
+    public void NanoIsAKnownCurrency()
+    {
+        Assert.True(IsKnownCurrency("XNO"));
+        Assert.Equal("Nano", FromIsoCurrencyCode("XNO", _currencyProviders).EnglishName);
+        Assert.Equal(6, Nano.DecimalPlaces);
     }
 
     [Fact]

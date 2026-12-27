@@ -133,6 +133,7 @@ public readonly partial struct Currency
     public static ICurrency CentralAfricanCfaFranc => _defaultProvider.GetCurrency("XAF");
     public static ICurrency EastCaribbeanDollar => _defaultProvider.GetCurrency("XCD");
     public static ICurrency SpecialDrawingRights => _defaultProvider.GetCurrency("XDR");
+    public static ICurrency Nano => _defaultProvider.GetCurrency("XNO");
     public static ICurrency WestAfricanCfaFranc => _defaultProvider.GetCurrency("XOF");
     public static ICurrency YemeniRial => _defaultProvider.GetCurrency("YER");
     public static ICurrency SouthAfricanRand => _defaultProvider.GetCurrency("ZAR");
