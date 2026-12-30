@@ -27,3 +27,14 @@ If you only ship to a restricted list of locations, it should be enough to look 
    - Match against the tax code for products with reduced tax rates.
 4. Set the tax rate as a numeric percentage.
 5. Use the _Add Row_ button to add more rules. These are evaluated from top to bottom, so you can put more specific (e.g. regional) rules above the more generic (e.g. national) ones.
+
+## Price display settings
+
+When taxes apply to a product, configure which prices are shown under _Configuration_ → _Commerce_ → _Price Display_ in the admin dashboard:
+
+- **Use Net Price Display**: Shows the Net Price (with the localized _Net Price_ label) on Product Summary, Product Detail, Shopping Cart, and Stripe Checkout.
+- **Use Gross Price Display**: Shows the Gross Price (with the localized _Gross Price_ label) across the same views.
+- When **both** options are enabled, both Net Price and Gross Price are displayed (including labeled old prices in the cart when discounted).
+- When **neither** option is enabled, Gross Price is shown by default when taxes apply.
+
+When a product has an active discount, both Product Summary and Product Detail render the struck-through old price next to the discounted current price matching the active display setting, while product pages estimate pricing independently of items already in the shopping cart.
