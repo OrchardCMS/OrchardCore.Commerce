@@ -8,8 +8,8 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class ProductListPartViewModel
 {
-    public ProductListPart ProductListPart { get; set; }
-    public IShape Pager { get; set; }
-    public IEnumerable<ContentItem> Products { get; set; }
-    public BuildPartDisplayContext Context { get; set; }
+    public ProductListPart? ProductListPart { get; set; }
+    public IShape? Pager { get; set; }
+    public IEnumerable<ContentItem>? Products { get; set; }
+    public BuildPartDisplayContext? Context { get; set; }
 }

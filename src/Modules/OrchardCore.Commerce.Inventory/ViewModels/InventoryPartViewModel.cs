@@ -13,5 +13,5 @@ public class InventoryPartViewModel
 
     public int MaximumOrderQuantity { get; set; }
     public int MinimumOrderQuantity { get; set; }
-    public string OutOfStockMessage { get; set; }
+    public string? OutOfStockMessage { get; set; }
 }

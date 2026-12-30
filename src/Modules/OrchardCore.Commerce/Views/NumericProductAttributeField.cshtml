@@ -3,12 +3,12 @@
 @{
     int index = Model.Index;
     var attr = Model.AttributeDescription as ProductAttributeDescription;
-    var settings = attr.Settings as NumericProductAttributeFieldSettings;
+    var settings = attr?.Settings as NumericProductAttributeFieldSettings ?? new();
     var id = $"{Model.IdPrefix}-attribute-{index}";
 }
 
-<label for="@id">@attr.Name</label>
-<input type="hidden" name="line.Attributes[@index].Key" value="@attr.PartName.@attr.Name" />
+<label for="@id">@attr?.Name</label>
+<input type="hidden" name="line.Attributes[@index].Key" value="@attr?.PartName.@attr?.Name" />
 <input id="@id" type="number" name="line.Attributes[@index].Value" value="@(settings.DefaultValue.ToString() ?? "")"
        min="@settings.Minimum" max="@settings.Maximum" step="@Math.Pow(10, -settings.DecimalPlaces)"
        placeholder="@settings.Placeholder" required="@settings.Required" class="form-control" />

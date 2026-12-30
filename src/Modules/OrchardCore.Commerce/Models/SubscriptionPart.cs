@@ -23,7 +23,7 @@ public class SubscriptionPart : ContentPart
     public IDictionary<string, string> Metadata
 #pragma warning restore CA2227
     {
-        get => JsonSerializer.Deserialize<IDictionary<string, string>>(SerializedMetadata.Text);
+        get => JsonSerializer.Deserialize<IDictionary<string, string>>(SerializedMetadata.Text) ?? new Dictionary<string, string>();
         set => SerializedMetadata.Text = JsonSerializer.Serialize(value);
     }
 }

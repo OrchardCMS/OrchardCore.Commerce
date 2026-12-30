@@ -19,8 +19,8 @@ public class ChargeResponse : IExactlyResponseData
     };
 
     public string Type => "charge";
-    public string Id { get; set; }
-    public ChargeAttributes Attributes { get; set; }
+    public string? Id { get; set; }
+    public ChargeAttributes? Attributes { get; set; }
 
     [SuppressMessage(
         "StyleCop.CSharp.NamingRules",
@@ -68,13 +68,14 @@ public class ChargeResponse : IExactlyResponseData
             ["contact_issuer"] = T["the transaction was declined, the customer should contact issuer"],
         };
 
-    public Commerce.Abstractions.Models.Payment ToPayment(IMoneyService moneyService)
+    public Commerce.Abstractions.Models.Payment? ToPayment(IMoneyService moneyService)
     {
-        var type = Attributes.Processing.PaymentMethod.Type;
+        if (Attributes?.Processing?.PaymentMethod?.Type is not { } type) return null;
+
         var amount = Attributes.Processing.GetAmount(moneyService);
         return new(
             type,
-            Id,
+            Id!,
             $"Exactly transaction via {type} for {amount}",
             amount,
             Attributes.CreatedAt);
@@ -108,29 +109,29 @@ public class ChargeResponse : IExactlyResponseData
 
     public class ChargeProcessing : IExactlyAmount
     {
-        public PaymentMethod PaymentMethod { get; set; }
-        public string Amount { get; set; }
-        public string Currency { get; set; }
-        public DateTime ProcessedAt { get; set; }
-        public string ResultCode { get; set; }
+        public PaymentMethod? PaymentMethod { get; set; }
+        public string? Amount { get; set; }
+        public string? Currency { get; set; }
+        public DateTime? ProcessedAt { get; set; }
+        public string? ResultCode { get; set; }
     }
 
     public class ChargeAttributes
     {
-        public string ProjectId { get; set; }
+        public string? ProjectId { get; set; }
 
         [JsonPropertyName("status")]
-        private string StringStatus { get; set; }
+        private string? StringStatus { get; set; }
 
         [JsonIgnore]
-        public ChargeResponseStatus Status
+        public ChargeResponseStatus? Status
         {
-            get => _statusMap.GetMaybe(StringStatus);
-            set => StringStatus = _statusMap.Single(pair => pair.Value == value).Key;
+            get => StringStatus is null ? null : _statusMap.GetMaybe(StringStatus);
+            set => StringStatus = value is null ? null : _statusMap.Single(pair => pair.Value == value).Key;
         }
 
         [JsonPropertyName("environmentMode")]
-        private string StringEnvironmentMode { get; set; }
+        private string StringEnvironmentMode { get; set; } = "live";
 
         [JsonIgnore]
         public bool IsLive
@@ -141,11 +142,11 @@ public class ChargeResponse : IExactlyResponseData
 
         public DateTime CreatedAt { get; set; }
 
-        public ChargeProcessing Processing { get; set; }
-        public IEnumerable<object> StatusHistory { get; set; }
-        public object Meta { get; set; }
-        public string ReferenceId { get; set; }
+        public ChargeProcessing? Processing { get; set; }
+        public IEnumerable<object>? StatusHistory { get; set; }
+        public object? Meta { get; set; }
+        public string? ReferenceId { get; set; }
         public DateTime ExpireAt { get; set; }
-        public IEnumerable<ChargeAction> Actions { get; set; }
+        public IEnumerable<ChargeAction>? Actions { get; set; }
     }
 }

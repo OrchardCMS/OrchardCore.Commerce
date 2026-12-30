@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Http;
 using OrchardCore.Commerce.Payment.Stripe.Abstractions;
 using Stripe;
+using System;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Address = OrchardCore.Commerce.AddressDataType.Address;
 
@@ -14,6 +16,8 @@ public class StripeCustomerService : IStripeCustomerService
     private readonly IRequestOptionsService _requestOptionsService;
     private readonly CustomerService _customerService;
     private readonly ICachingUserManager _cachingUserManager;
+
+    private CancellationToken CancellationToken => _hca.HttpContext?.RequestAborted ?? default;
 
     public StripeCustomerService(
         CustomerService customerService,
@@ -32,7 +36,7 @@ public class StripeCustomerService : IStripeCustomerService
         var list = await _customerService.SearchAsync(
             options,
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
         return list;
     }
 
@@ -40,9 +44,9 @@ public class StripeCustomerService : IStripeCustomerService
         await _customerService.GetAsync(
             customerId,
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
 
-    public async Task<Customer> GetFirstCustomerByEmailAsync(string customerEmail)
+    public async Task<Customer?> GetFirstCustomerByEmailAsync(string customerEmail)
     {
         var list = await _customerService.ListAsync(
             new CustomerListOptions
@@ -51,19 +55,24 @@ public class StripeCustomerService : IStripeCustomerService
                 Limit = 1,
             },
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
         return list.Data.FirstOrDefault();
     }
 
     public async Task<Customer> GetAndUpdateOrCreateCustomerAsync(
-        Address billingAddress,
-        Address shippingAddress,
-        string email,
-        string phone)
+        Address? billingAddress,
+        Address? shippingAddress,
+        string? email,
+        string? phone)
     {
+        if (string.IsNullOrEmpty(email) && _hca.HttpContext?.User is { } user)
+        {
+            email = (await _cachingUserManager.GetUserByClaimsPrincipalAsync(user))?.Email;
+        }
+
         if (string.IsNullOrEmpty(email))
         {
-            email = (await _cachingUserManager.GetUserByClaimsPrincipalAsync(_hca.HttpContext.User))?.Email;
+            throw new InvalidOperationException("No email found.");
         }
 
         var customer = await GetFirstCustomerByEmailAsync(email);
@@ -78,17 +87,17 @@ public class StripeCustomerService : IStripeCustomerService
     }
 
     public async Task<Customer> CreateCustomerAsync(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone)
+        string? phone)
     {
         var customerCreateOptions = PopulateCustomerCreateOptions(billingAddress, shippingAddress, email, phone);
 
         var customer = await _customerService.CreateAsync(
             customerCreateOptions,
             await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
 
         return customer;
     }
@@ -98,32 +107,33 @@ public class StripeCustomerService : IStripeCustomerService
         var customer = await _customerService.CreateAsync(
             customerCreateOptions,
             await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
 
         return customer;
     }
 
     public async Task<Customer> UpdateCustomerAsync(
         string customerId,
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone)
+        string? phone)
     {
-        var customerUpdateOptions = PopulateCustomerUpdateOptions(billingAddress, shippingAddress, email, phone);
+        var customerUpdateOptions = PopulateCustomerUpdateOptions(
+            billingAddress, shippingAddress, email, phone ?? string.Empty);
 
         var customer = await _customerService.UpdateAsync(
             customerId,
             customerUpdateOptions,
             await _requestOptionsService.SetIdempotencyKeyAsync(),
-            cancellationToken: _hca.HttpContext.RequestAborted);
+            cancellationToken: CancellationToken);
 
         return customer;
     }
 
     private static CustomerUpdateOptions PopulateCustomerUpdateOptions(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
         string phone) =>
         new()
@@ -136,30 +146,30 @@ public class StripeCustomerService : IStripeCustomerService
         };
 
     public CustomerCreateOptions PopulateCustomerCreateOptions(
-        Address billingAddress,
-        Address shippingAddress,
+        Address? billingAddress,
+        Address? shippingAddress,
         string email,
-        string phone) =>
+        string? phone) =>
         new()
         {
-            Name = billingAddress.Name,
+            Name = billingAddress?.Name,
             Email = email,
             Phone = phone,
             Address = CreateAddressOptions(billingAddress),
             Shipping = CreateShippingOptions(shippingAddress),
         };
 
-    private static AddressOptions CreateAddressOptions(Address address) => new()
+    private static AddressOptions CreateAddressOptions(Address? address) => new()
     {
-        City = address.City,
-        Country = address.Region,
-        Line1 = address.StreetAddress1,
-        Line2 = address.StreetAddress2,
-        PostalCode = address.PostalCode,
-        State = address.Province,
+        City = address?.City,
+        Country = address?.Region,
+        Line1 = address?.StreetAddress1,
+        Line2 = address?.StreetAddress2,
+        PostalCode = address?.PostalCode,
+        State = address?.Province,
     };
 
-    private static ShippingOptions CreateShippingOptions(Address shippingAddress) =>
+    private static ShippingOptions? CreateShippingOptions(Address? shippingAddress) =>
         shippingAddress?.Name != null
             ? new ShippingOptions
             {

@@ -8,7 +8,7 @@
 @using static OrchardCore.Commerce.AddressDataType.Constants.CommonNameParts
 
 @{
-    var namePrefix = Model.CityName[..^(nameof(Address.City).Length)];
+    var namePrefix = Model.CityName?[..^(nameof(Address.City).Length)] ?? string.Empty;
     var idPrefix = namePrefix.Replace('.', '_');
 
     var namePrefixWithoutAddress = namePrefix[..^((nameof(AddressField.Address)).Length + 1)];
@@ -26,7 +26,7 @@
 
     string NameForNamePart(string key) => $"{nameof(Address.NameParts)}.{key}";
     string ClassesForNamePart(string key) => $"address__name address__name_{key.ToLowerInvariant()}";
-    string GetNamePart(string key) => address.NameParts.GetMaybe(key);
+    string? GetNamePart(string key) => address.NameParts.GetMaybe(key);
 
     var titleName = namePrefix + NameForNamePart(Honorific);
     var titleId = Html.Id(titleName);

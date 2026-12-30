@@ -6,7 +6,7 @@
 @if (Model.Tiers?.Any() == true)
 {
     <div class="product-price-tiers">
-        <div>@T["Default Price:"] @Model.TieredPricePart.DefaultPrice.ToString()</div>
+        <div>@T["Default Price:"] @Model.TieredPricePart?.DefaultPrice.ToString()</div>
         <div>@T["Tiers:"]</div>
         <ul>
             @foreach (var tier in Model.Tiers)

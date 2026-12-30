@@ -24,7 +24,7 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
 
     public string Symbol { get; }
 
-    public CultureInfo Culture { get; }
+    public CultureInfo? Culture { get; }
 
     private string DebuggerDisplay => CurrencyIsoCode;
 
@@ -49,10 +49,10 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
     }
 
     public Currency(
-        string nativeName,
-        string englishName,
-        string symbol,
-        string isoSymbol,
+        string? nativeName,
+        string? englishName,
+        string? symbol,
+        string? isoSymbol,
         int decimalDigits = DefaultDecimalDigits)
     {
         ThrowIfMissing(nativeName);
@@ -68,19 +68,19 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
         }
 
         Culture = null;
-        NativeName = nativeName;
-        EnglishName = englishName;
-        Symbol = symbol;
-        CurrencyIsoCode = isoSymbol;
+        NativeName = nativeName!;
+        EnglishName = englishName!;
+        Symbol = symbol!;
+        CurrencyIsoCode = isoSymbol!;
         DecimalPlaces = decimalDigits;
     }
 
     public bool Equals(Currency other) => Equals(other as ICurrency);
 
-    public bool Equals(ICurrency other) =>
+    public bool Equals(ICurrency? other) =>
         other != null && CurrencyIsoCode.Equals(other.CurrencyIsoCode, StringComparison.OrdinalIgnoreCase);
 
-    public override bool Equals(object obj) => obj is ICurrency other && Equals(other);
+    public override bool Equals(object? obj) => obj is ICurrency other && Equals(other);
 
     public override int GetHashCode() => StringComparer.OrdinalIgnoreCase.GetHashCode(CurrencyIsoCode);
 
@@ -102,7 +102,7 @@ public readonly partial struct Currency : ICurrency, IEquatable<Currency>
 
     public static bool operator !=(Currency left, Currency right) => !(left == right);
 
-    private static void ThrowIfMissing(string argument, [CallerArgumentExpression(nameof(argument))] string name = null)
+    private static void ThrowIfMissing(string? argument, [CallerArgumentExpression(nameof(argument))] string? name = null)
     {
         if (string.IsNullOrWhiteSpace(argument))
         {

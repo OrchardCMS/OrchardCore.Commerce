@@ -12,10 +12,8 @@ public static class PriceProviderExtensions
     public static async Task<IDictionary<string, ProductPart>> GetSkuProductsAsync(
         this IProductService productService,
         IList<ShoppingCartItem> items) =>
-            (await productService
-                .GetProductsAsync(items.Select(item => item.ProductSku)))
-                .Distinct()
-                .ToDictionary(productPart => productPart.Sku);
+            (await productService.GetProductsAsync(items.Select(item => item.ProductSku)))
+                .ToDictionaryBySku();
 
     public static async Task<ShoppingCartItem> AddPriceAsync(this IPriceService priceService, ShoppingCartItem item) =>
         (await priceService.AddPricesAsync([item])).Single();

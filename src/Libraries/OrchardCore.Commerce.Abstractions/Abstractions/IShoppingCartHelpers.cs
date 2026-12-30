@@ -20,10 +20,10 @@ public interface IShoppingCartHelpers
     /// Creates a model from the current shopping cart. This includes everything except the <see cref="IShape"/>
     /// collection in <see cref="ShoppingCartViewModel.TableShapes"/>.
     /// </summary>
-    Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
-        string shoppingCartId,
-        Address shipping = null,
-        Address billing = null);
+    Task<ShoppingCartViewModel?> CreateShoppingCartViewModelAsync(
+        string? shoppingCartId,
+        Address? shipping = null,
+        Address? billing = null);
 
     /// <summary>
     /// Returns a <see cref="ShoppingCart"/> identified by <paramref name="shoppingCartId"/>.
@@ -31,12 +31,12 @@ public interface IShoppingCartHelpers
     /// <param name="shoppingCartId">
     /// The name used to identify the shopping cart. <see langword="null"/> refers to the default shopping cart.
     /// </param>
-    Task<ShoppingCart> RetrieveAsync(string shoppingCartId);
+    Task<ShoppingCart> RetrieveAsync(string? shoppingCartId);
 
     /// <summary>
     /// Retrieves a <see cref="ShoppingCart"/> using <see cref="RetrieveAsync"/>, then updates and stores it.
     /// </summary>
-    Task UpdateAsync(string shoppingCartId, Func<ShoppingCart, Task> updateTask);
+    Task UpdateAsync(string? shoppingCartId, Func<ShoppingCart, Task> updateTask);
 
     /// <summary>
     /// Calculate the total value in the <paramref name="cart"/>. All prices must be of a single currency.
@@ -57,7 +57,7 @@ public interface IShoppingCartHelpers
     /// Thrown if the cart validation fails. Its <see cref="FrontendException.HtmlMessage"/> can be displayed safely.
     /// </exception>
     Task<ShoppingCartItem> AddToCartAsync(
-        string shoppingCartId,
+        string? shoppingCartId,
         ShoppingCartItem item,
         bool storeIfOk = false);
 
@@ -65,11 +65,11 @@ public interface IShoppingCartHelpers
     /// Adds the product with the given <paramref name="sku"/> to the shopping cart without saving, validates the cart
     /// and calculates the display information for the added item.
     /// </summary>
-    Task<ShoppingCartLineViewModel> EstimateProductAsync(
-        string shoppingCartId,
+    Task<ShoppingCartLineViewModel?> EstimateProductAsync(
+        string? shoppingCartId,
         string sku,
-        Address shipping = null,
-        Address billing = null);
+        Address? shipping = null,
+        Address? billing = null);
 
     /// <summary>
     /// Returns a <see cref="OrderLineItem"/> list from the given <paramref name="shoppingCart"/> items.
@@ -79,9 +79,9 @@ public interface IShoppingCartHelpers
 
 public static class ShoppingCartHelpersExtensions
 {
-    public static Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
+    public static Task<ShoppingCartViewModel?> CreateShoppingCartViewModelAsync(
         this IShoppingCartHelpers service,
-        string shoppingCartId,
+        string? shoppingCartId,
         IContent order)
     {
         var orderPart = order as OrderPart ?? order.GetOrCreate<OrderPart>();

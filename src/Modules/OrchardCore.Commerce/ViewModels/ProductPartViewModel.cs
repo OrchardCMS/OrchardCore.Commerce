@@ -8,19 +8,19 @@ namespace OrchardCore.Commerce.ViewModels;
 
 public class ProductPartViewModel : ISkuHolderContent
 {
-    public string Sku { get; set; }
+    public string? Sku { get; set; }
 
     [BindNever]
     public bool IsSkuReadOnly { get; set; }
 
     [BindNever]
-    public ContentItem ContentItem { get; set; }
+    public ContentItem? ContentItem { get; set; }
 
     [BindNever]
-    public ProductPart ProductPart { get; set; }
+    public ProductPart? ProductPart { get; set; }
 
     [BindNever]
-    public IEnumerable<ProductAttributeDescription> Attributes { get; set; }
+    public IEnumerable<ProductAttributeDescription>? Attributes { get; set; }
 
     [BindNever]
     public IDictionary<string, bool> CanBeBought { get; private set; } = new Dictionary<string, bool>();

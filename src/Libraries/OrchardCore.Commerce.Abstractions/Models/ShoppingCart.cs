@@ -10,7 +10,7 @@ namespace OrchardCore.Commerce.Abstractions.Models;
 /// </summary>
 public class ShoppingCart
 {
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// Gets the list of quantities of product variants in the cart.
@@ -44,7 +44,7 @@ public class ShoppingCart
     /// sharing it and mutating the object passed in.
     /// </para>
     /// </remarks>
-    public ShoppingCart(IEnumerable<ShoppingCartItem> items) =>
+    public ShoppingCart(IEnumerable<ShoppingCartItem>? items) =>
         Items = new List<ShoppingCartItem>(items ?? []);
 
     /// <summary>
@@ -86,7 +86,7 @@ public class ShoppingCart
     /// Removes an item from the cart.
     /// </summary>
     /// <param name="item">The product variant to remove. Quantity will be ignored.</param>
-    public void RemoveItem(ShoppingCartItem item)
+    public void RemoveItem(ShoppingCartItem? item)
     {
         if (Items.FirstOrDefault(line => line.IsSameProductAs(item)) is { } itemToRemove)
         {

@@ -14,7 +14,7 @@ public class AddressFieldSettingsDriver : ContentPartFieldDefinitionDisplayDrive
         Initialize<AddressPartFieldSettings>("AddressFieldSettings_Edit", viewModel =>
         {
             var settings = model.Settings.ToObject<AddressPartFieldSettings>();
-            viewModel.Hint = settings.Hint;
+            viewModel.Hint = settings?.Hint ?? string.Empty;
         }).PlaceInContent();
 
     public override async Task<IDisplayResult> UpdateAsync(ContentPartFieldDefinition model, UpdatePartFieldEditorContext context)

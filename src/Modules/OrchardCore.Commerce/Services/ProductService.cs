@@ -53,7 +53,7 @@ public class ProductService : IProductService
         return await FillContentItemsAndGetProductPartsAsync(contentItems);
     }
 
-    public async Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart productPart)
+    public async Task<string> GetOrderFullSkuAsync(ShoppingCartItem item, ProductPart? productPart)
     {
         var sku = item.ProductSku.ToUpperInvariant();
         if (productPart == null) return sku;
@@ -92,7 +92,7 @@ public class ProductService : IProductService
         sku.Partition("-").Right ??
         throw new ArgumentException("The SKU doesn't contain a dash. Is it a product variant SKU?", nameof(sku));
 
-    public async Task<(PriceVariantsPart Part, string VariantKey)> GetExactVariantAsync(string sku)
+    public async Task<(PriceVariantsPart? Part, string VariantKey)> GetExactVariantAsync(string sku)
     {
         var productPart = await this.GetProductAsync(sku);
         var priceVariantsPart = productPart?.ContentItem.GetMaybe<PriceVariantsPart>();
@@ -136,7 +136,10 @@ public class ProductService : IProductService
                 }
             }
 
-            results.Add(contentItem.GetMaybe<ProductPart>());
+            if (contentItem.TryGet<ProductPart>(out var productPart))
+            {
+                results.Add(productPart);
+            }
         }
 
         return results;

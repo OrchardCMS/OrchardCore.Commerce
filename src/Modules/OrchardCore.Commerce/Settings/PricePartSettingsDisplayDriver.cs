@@ -25,7 +25,7 @@ public class PricePartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDr
         _moneyService = moneyService;
     }
 
-    public override IDisplayResult Edit(ContentTypePartDefinition model, BuildEditorContext context)
+    public override IDisplayResult? Edit(ContentTypePartDefinition model, BuildEditorContext context)
     {
         if (model.PartDefinition.Name != nameof(PricePart)) return null;
 
@@ -51,7 +51,7 @@ public class PricePartSettingsDisplayDriver : ContentTypePartDefinitionDisplayDr
             .PlaceInContent();
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ContentTypePartDefinition model, UpdateTypePartEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ContentTypePartDefinition model, UpdateTypePartEditorContext context)
     {
         if (model.PartDefinition.Name != nameof(PricePart)) return null;
 

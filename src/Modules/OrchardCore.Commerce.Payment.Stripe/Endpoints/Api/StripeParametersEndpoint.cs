@@ -1,4 +1,3 @@
-#nullable enable
 using Lombiq.HelpfulLibraries.AspNetCore.Extensions;
 using Lombiq.HelpfulLibraries.OrchardCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -43,7 +42,7 @@ public static class StripeParametersEndpoint
 
         var order = await contentManager.GetAsync(confirmParametersViewModel.OrderId);
         var model = await stripePaymentService.GetStripeConfirmParametersAsync(
-            confirmParametersViewModel.ReturnUrl,
+            confirmParametersViewModel.ReturnUrl ?? string.Empty,
             order);
 
         // Return the model as a JSON result. We use the JsonSerializerOptions to configure the JSON serialization for

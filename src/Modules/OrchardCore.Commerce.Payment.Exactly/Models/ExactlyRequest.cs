@@ -3,6 +3,6 @@
 public class ExactlyRequest<T>
     where T : IExactlyRequestAttributes
 {
-    public string Type => Attributes?.Type;
-    public T Attributes { get; set; }
+    public string? Type => Attributes?.Type;
+    public T? Attributes { get; set; }
 }

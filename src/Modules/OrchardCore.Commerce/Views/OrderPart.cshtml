@@ -1,8 +1,12 @@
 @using OrchardCore.Commerce.Abstractions.Constants
 @model OrderPartViewModel
 
+@{
+    Model.OrderPart ??= new();
+}
+
 <section id="shopping-cart">
-    @if (Model.LineItems?.Any() == true)
+    @if (Model.LineItems.Any())
     {
         <div class="container">
             <table class="table">
@@ -29,7 +33,7 @@
                                             <shape tag="li"
                                                    Type="@(attribute.GetType().Name)"
                                                    prop-attribute="@(attribute)"
-                                                   prop-product="@item.ProductPart.ContentItem"
+                                                   prop-product="@item.ProductPart?.ContentItem"
                                                    prop-label="@(attribute.Label)" />
                                         }
                                     </ul>
@@ -70,7 +74,7 @@
     <div class="panel-heading">
         <label>@T["Charges"]</label>
     </div>
-    @if (Model.Charges?.Any() == true)
+    @if (Model.Charges.Any())
     {
         @foreach (var charge in Model.Charges)
         {

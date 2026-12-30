@@ -7,14 +7,14 @@ namespace OrchardCore.Commerce.ContentFields.ViewModels;
 
 public class PriceFieldDisplayViewModel
 {
-    public string AllowedIsoCode { get; set; }
+    public string? AllowedIsoCode { get; set; }
 
     [BindNever]
-    public PriceField Field { get; set; }
+    public PriceField? Field { get; set; }
 
     [BindNever]
-    public ContentPart Part { get; set; }
+    public ContentPart? Part { get; set; }
 
     [BindNever]
-    public ContentPartFieldDefinition PartFieldDefinition { get; set; }
+    public ContentPartFieldDefinition? PartFieldDefinition { get; set; }
 }

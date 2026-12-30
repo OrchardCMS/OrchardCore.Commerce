@@ -10,7 +10,7 @@
     var minOrderQuantity = 0;
     var maxOrderQuantity = 1;
 
-    if (line.Product.ContentItem.TryGet<InventoryPart>(out var inventoryPart))
+    if (line.Product!.ContentItem.TryGet<InventoryPart>(out var inventoryPart))
     {
         minOrderQuantity = (int)(inventoryPart.MinimumOrderQuantity.Value > 0 && !inventoryPart.IgnoreInventory.Value
             ? inventoryPart.MinimumOrderQuantity.Value

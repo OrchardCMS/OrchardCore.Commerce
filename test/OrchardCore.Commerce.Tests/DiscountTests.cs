@@ -23,14 +23,14 @@ public sealed class DiscountTests
             {
                 new()
                 {
-                    ProductPart = null,
+                    ProductPart = null!,
                     Quantity = 10,
                     ProductSku = "test",
                     ProductName = "Test",
                     UnitPrice = CreateUsDollarAmount(10),
                     LinePrice = CreateUsDollarAmount(100),
-                    ProductRouteValues = null,
-                    Attributes = null,
+                    ProductRouteValues = null!,
+                    Attributes = null!,
                 },
             };
 
@@ -38,13 +38,13 @@ public sealed class DiscountTests
 
         var promotionAndTaxContext = new PromotionAndTaxProviderContext(
             viewModelLineItems.Select(item => new PromotionAndTaxProviderContextLineItem(
-                Content: null,
+                Content: null!,
                 item.UnitPrice,
                 item.Quantity,
                 [])),
             [total],
-            ShippingAddress: null,
-            BillingAddress: null);
+            ShippingAddress: null!,
+            BillingAddress: null!);
 
         promotionAndTaxContext = await promotionService.AddPromotionsAsync(promotionAndTaxContext);
 

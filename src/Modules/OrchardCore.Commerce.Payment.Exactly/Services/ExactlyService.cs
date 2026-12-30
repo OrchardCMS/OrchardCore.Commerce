@@ -24,7 +24,7 @@ public class ExactlyService : IExactlyService
 
     public async Task<ChargeResponse> CreateTransactionAsync(OrderPart orderPart, Amount? total = null)
     {
-        var charge = await ChargeRequest.CreateForCurrentUserAsync(orderPart, _hca.HttpContext, total);
+        var charge = await ChargeRequest.CreateForCurrentUserAsync(orderPart, _hca.HttpContext!, total);
         var request = new ExactlyDataWrapper<ExactlyRequest<ChargeRequest>>(
             new ExactlyRequest<ChargeRequest> { Attributes = charge });
 

@@ -9,8 +9,8 @@ public class EditProductAttributeFieldViewModel<TField, TFieldSettings>
     where TField : ProductAttributeField
     where TFieldSettings : ProductAttributeFieldSettings
 {
-    public TField Field { get; set; }
-    public TFieldSettings Settings { get; set; }
-    public ContentPart Part { get; set; }
-    public ContentPartFieldDefinition PartFieldDefinition { get; set; }
+    public TField? Field { get; set; }
+    public TFieldSettings? Settings { get; set; }
+    public ContentPart? Part { get; set; }
+    public ContentPartFieldDefinition? PartFieldDefinition { get; set; }
 }

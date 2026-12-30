@@ -2,7 +2,7 @@
 
 public static class CultureInfoExtensions
 {
-    public static RegionInfo TryGetRegionInfo(this CultureInfo cultureInfo)
+    public static RegionInfo? TryGetRegionInfo(this CultureInfo cultureInfo)
     {
         try
         {

@@ -35,9 +35,9 @@ public class TaxPartAndPricePartHandler : CreatingOrUpdatingPartHandler<PricePar
     {
         if (!part.ContentItem.TryGet<TaxPart>(out var taxPart)) return;
 
-        var taxRate = taxPart.TaxRate?.Value ?? 0;
+        var taxRate = taxPart.TaxRate.Value ?? 0;
 
-        var isGrossPricePresent = taxPart.GrossPrice?.Amount.IsValid == true;
+        var isGrossPricePresent = taxPart.GrossPrice.Amount.IsValid;
         var isTaxRatePresent = taxRate > 0;
 
         if (taxRate < 0)
@@ -48,7 +48,7 @@ public class TaxPartAndPricePartHandler : CreatingOrUpdatingPartHandler<PricePar
         }
         else if (isGrossPricePresent)
         {
-            await UpdatePricePartAsync(part.ContentItem, taxPart.GrossPrice.Amount, taxRate);
+            await UpdatePricePartAsync(part.ContentItem, taxPart.GrossPrice!.Amount, taxRate);
         }
         else if (isTaxRatePresent)
         {

@@ -9,17 +9,18 @@ public class FakeCartStorage : IShoppingCartPersistence
 {
     private readonly Dictionary<string, ShoppingCart> _carts = [];
 
-    public FakeCartStorage(ShoppingCart cart = null, string cartId = null) =>
+    public FakeCartStorage(ShoppingCart? cart = null, string? cartId = null) =>
         _carts[cartId ?? string.Empty] = cart != null
             ? new ShoppingCart(cart.Items)
             : new ShoppingCart();
 
-    public Task<ShoppingCart> RetrieveAsync(string shoppingCartId)
+    public Task<ShoppingCart> RetrieveAsync(string? shoppingCartId)
     {
-        if (!_carts.TryGetValue(shoppingCartId ?? string.Empty, out var cart))
+        shoppingCartId ??= string.Empty;
+        if (!_carts.TryGetValue(shoppingCartId, out var cart))
         {
             cart = new ShoppingCart { Id = shoppingCartId };
-            _carts.Add(shoppingCartId ?? string.Empty, cart);
+            _carts.Add(shoppingCartId, cart);
         }
 
         return Task.FromResult(cart);
@@ -31,8 +32,9 @@ public class FakeCartStorage : IShoppingCartPersistence
         return Task.CompletedTask;
     }
 
-    public Task RemoveAsync(string shoppingCartId)
+    public Task RemoveAsync(string? shoppingCartId)
     {
+        shoppingCartId ??= string.Empty;
         _carts.Remove(shoppingCartId);
         return Task.CompletedTask;
     }

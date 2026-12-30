@@ -3,7 +3,7 @@
 @model PriceFieldEditViewModel
 
 @{
-    var settings = Model.Settings;
+    var settings = Model.Settings ?? new();
     var label = string.IsNullOrEmpty(settings.Label) ? Model.PartFieldDefinition.DisplayName() : settings.Label;
 
     var uniqueId = Guid.NewGuid();

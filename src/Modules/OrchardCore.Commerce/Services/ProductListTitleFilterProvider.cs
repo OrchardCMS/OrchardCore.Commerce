@@ -24,23 +24,24 @@ public class ProductListTitleFilterProvider : IProductListFilterProvider
     public Task<IEnumerable<string>> GetFilterIdsAsync(ProductListPart productListPart) =>
         Task.FromResult<IEnumerable<string>>([TitleFilterId]);
 
-    public Task<IQuery<ContentItem>> BuildQueryAsync(ProductListFilterContext context)
+    public Task<IQuery<ContentItem>?> BuildQueryAsync(ProductListFilterContext context)
     {
-        var query = context.Query;
-        if (context.FilterParameters.FilterValues.TryGetValue(TitleFilterId, out var title))
+        var query = context.Query!;
+
+        if (context.FilterParameters?.FilterValues.TryGetValue(TitleFilterId, out var title) == true)
         {
             query = query.With<ContentItemIndex>(index => index.DisplayText.Contains(title));
         }
 
-        if (context.FilterParameters.OrderBy.EqualsOrdinalIgnoreCase(TitleAscOrderById))
+        if (context.FilterParameters?.OrderBy?.EqualsOrdinalIgnoreCase(TitleAscOrderById) == true)
         {
             query = query.With<ContentItemIndex>().OrderBy(index => index.DisplayText);
         }
-        else if (context.FilterParameters.OrderBy.EqualsOrdinalIgnoreCase(TitleDescOrderById))
+        else if (context.FilterParameters?.OrderBy?.EqualsOrdinalIgnoreCase(TitleDescOrderById) == true)
         {
             query = query.With<ContentItemIndex>().OrderByDescending(index => index.DisplayText);
         }
 
-        return Task.FromResult(query);
+        return Task.FromResult<IQuery<ContentItem>?>(query);
     }
 }

@@ -40,8 +40,8 @@ public class ProductListPartDisplayDriver : ContentPartDisplayDriver<ProductList
     {
         viewModel.ProductListPart = part;
 
-        var filterParameters = await _productFilterProviders
-            .MaxBy(provider => provider.Priority).GetFilterParametersAsync(part) ?? new ProductListFilterParameters();
+        var filterParameters = await _productFilterProviders.MaxBy(provider => provider.Priority)!
+            .GetFilterParametersAsync(part);
 
         var productList = await _productListService.GetProductsAsync(part, filterParameters);
         viewModel.Products = productList.Products;

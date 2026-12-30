@@ -2,6 +2,7 @@ using OrchardCore.Commerce.Models;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata;
 using OrchardCore.ContentManagement.Records;
+using OrchardCore.Navigation;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -58,6 +59,8 @@ public class ProductListService : IProductListService
         {
             context.Query = await provider.BuildQueryAsync(context) ?? context.Query;
         }
+
+        filterParameters.Pager ??= new Pager(1, 20, 20);
 
         var totalItemCount = await query.CountAsync();
         var contentItems = await query.PaginateAsync(filterParameters.Pager.Page - 1, filterParameters.Pager.PageSize);

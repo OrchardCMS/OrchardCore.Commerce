@@ -56,7 +56,7 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
     protected override string SettingsGroupId
         => nameof(TaxRateSettings);
 
-    public override async Task<IDisplayResult> EditAsync(ISite model, TaxRateSettings section, BuildEditorContext context) =>
+    public override async Task<IDisplayResult?> EditAsync(ISite model, TaxRateSettings section, BuildEditorContext context) =>
         await AuthorizeAsync()
             ? Initialize<TaxRateSettingsViewModel>($"{nameof(TaxRateSettings)}_Edit", model =>
                 {
@@ -67,7 +67,7 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
                 .OnGroup(SettingsGroupId)
             : null;
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, TaxRateSettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, TaxRateSettings section, UpdateEditorContext context)
     {
         if (await context.CreateModelMaybeAsync<TaxRateSettingsViewModel>(Prefix, AuthorizeAsync) is not { } viewModel ||
             _hca.HttpContext?.Request.HasFormContentType != true)
@@ -77,8 +77,8 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
 
         // Parse and update rates.
         viewModel.Rates.SetItems(JsonSerializer
-            .Deserialize<IEnumerable<TaxRateSetting>>(viewModel.RatesJson, JOptions.CamelCase)
-            .Where(rate => !rate.IsEmpty));
+            .Deserialize<IEnumerable<TaxRateSetting>>(viewModel.RatesJson ?? "[]", JOptions.CamelCase)?
+            .Where(rate => !rate.IsEmpty) ?? []);
 
         // Show error if any string entries are invalid RegEx.
         for (var i = 0; i < viewModel.Rates.Count; i++)
@@ -98,7 +98,7 @@ public class TaxRateSettingsDisplayDriver : SiteDisplayDriver<TaxRateSettings>, 
         return await EditAsync(model, viewModel, context);
     }
 
-    private void Validate(BuildShapeContext context, int index, string value, string name)
+    private void Validate(BuildShapeContext context, int index, string? value, string name)
     {
         if (string.IsNullOrWhiteSpace(value) || IsValidRegex(value)) return;
 

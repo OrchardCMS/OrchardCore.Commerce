@@ -6,7 +6,7 @@ namespace OrchardCore.Commerce.AddressDataType;
 
 public class DefaultAddressFormatter : IAddressFormatter
 {
-    public string Format(Address address) =>
+    public string Format(Address? address) =>
         address is null
         ? "-"
         : JoinNotNullAndNotWhiteSpace(

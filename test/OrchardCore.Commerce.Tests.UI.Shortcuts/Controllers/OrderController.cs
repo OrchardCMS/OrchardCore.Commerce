@@ -7,6 +7,7 @@ using OrchardCore.Commerce.Abstractions.Abstractions;
 using OrchardCore.Commerce.Abstractions.Fields;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.AddressDataType;
+using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.Payment.Abstractions;
 using OrchardCore.Commerce.Payment.Controllers;
 using OrchardCore.ContentManagement;
@@ -41,7 +42,7 @@ public class OrderController : PaymentBaseController
     }
 
     [AllowAnonymous]
-    public async Task<IActionResult> CreateOrderWithSuccessfulPayment(long dateTimeTicks, string shoppingCartId)
+    public async Task<IActionResult> CreateOrderWithSuccessfulPayment(long dateTimeTicks, string? shoppingCartId)
     {
         var testTime = new DateTime(dateTimeTicks, DateTimeKind.Utc);
 
@@ -49,7 +50,7 @@ public class OrderController : PaymentBaseController
         var checkoutViewModel = await _paymentService.CreateCheckoutViewModelAsync(cart.Id);
         var order = await _contentManager.NewAsync(Order);
         var orderLineItems = await _shoppingCartHelpers.CreateOrderLineItemsAsync(cart);
-        order.Apply(checkoutViewModel.OrderPart);
+        if (checkoutViewModel?.OrderPart is { } orderPart) order.Apply(orderPart);
 
         order.Alter<OrderPart>(orderPart =>
         {
@@ -86,7 +87,7 @@ public class OrderController : PaymentBaseController
                     Kind: "Card",
                     ChargeText: "Test charge text",
                     TransactionId: "Test transaction ID",
-                    Amount: checkoutViewModel.SingleCurrencyTotal,
+                    Amount: checkoutViewModel?.SingleCurrencyTotal ?? new Amount(0, Currency.UnspecifiedCurrency),
                     CreatedUtc: testTime),
             ]);
         return await ProduceActionResultAsync(result);

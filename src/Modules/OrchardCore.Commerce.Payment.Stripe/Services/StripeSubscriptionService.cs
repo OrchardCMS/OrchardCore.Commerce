@@ -79,20 +79,20 @@ public class StripeSubscriptionService : IStripeSubscriptionService
         };
     }
 
-    public async Task<Subscription> CreateSubscriptionAsync(SubscriptionCreateOptions options = null) =>
+    public async Task<Subscription> CreateSubscriptionAsync(SubscriptionCreateOptions? options = null) =>
         await _subscriptionService.CreateAsync(
             options,
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
             cancellationToken: Aborted);
 
-    public async Task UpdateSubscriptionAsync(string subscriptionId, SubscriptionUpdateOptions options = null) =>
+    public async Task UpdateSubscriptionAsync(string subscriptionId, SubscriptionUpdateOptions? options = null) =>
         await _subscriptionService.UpdateAsync(
             subscriptionId,
             options,
             requestOptions: await _requestOptionsService.SetIdempotencyKeyAsync(),
             cancellationToken: Aborted);
 
-    public async Task<Subscription> GetSubscriptionAsync(string subscriptionId, SubscriptionGetOptions options = null) =>
+    public async Task<Subscription> GetSubscriptionAsync(string subscriptionId, SubscriptionGetOptions? options = null) =>
         await _subscriptionService.GetAsync(
             subscriptionId,
             options: options,

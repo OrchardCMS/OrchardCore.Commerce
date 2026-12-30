@@ -35,5 +35,5 @@ public interface IProductListFilterProvider
     /// <summary>
     /// Builds the query for the given product list and filter parameters.
     /// </summary>
-    Task<IQuery<ContentItem>> BuildQueryAsync(ProductListFilterContext context);
+    Task<IQuery<ContentItem>?> BuildQueryAsync(ProductListFilterContext context);
 }

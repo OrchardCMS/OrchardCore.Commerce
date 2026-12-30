@@ -53,7 +53,7 @@ public partial class AddressFormatter :
     /// <summary>
     /// Formats the address with the format strings provided.
     /// </summary>
-    public string Format(Address address)
+    public string Format(Address? address)
     {
         if (address is null) return "-";
 

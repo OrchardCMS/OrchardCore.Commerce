@@ -1,4 +1,3 @@
-#nullable enable
 using Lombiq.HelpfulLibraries.AspNetCore.Extensions;
 using Lombiq.HelpfulLibraries.OrchardCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -28,6 +27,11 @@ public static class StripeConfirmationTokenEndpoint
         if (!await authorizationService.AuthorizeAsync(httpContext.User, ApiPermissions.CommerceApiStripePayment))
         {
             return httpContext.ChallengeOrForbidApi();
+        }
+
+        if (string.IsNullOrEmpty(confirmationTokenId))
+        {
+            return TypedResults.NotFound();
         }
 
         var confirmationToken = await stripeConfirmationTokenService.GetConfirmationTokenAsync(confirmationTokenId);

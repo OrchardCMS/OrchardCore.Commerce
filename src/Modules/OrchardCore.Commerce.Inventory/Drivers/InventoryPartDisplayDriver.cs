@@ -67,7 +67,7 @@ public sealed class InventoryPartDisplayDriver : ContentPartDisplayDriver<Invent
         {
             part.SetInventory(
                 [.. part.InventoryKeys.Select(key => InventoryPart.GetUpdatedInventoryKey(key, skuBefore, currentSku))],
-                [.. part.InventoryKeys.Select(key => part.Inventory.GetMaybe(key))]);
+                [.. part.InventoryKeys.Select(part.GetCount)]);
         }
 
         part.ProductSku = currentSku;

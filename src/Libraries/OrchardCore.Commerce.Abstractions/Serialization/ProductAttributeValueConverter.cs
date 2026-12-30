@@ -13,7 +13,7 @@ public sealed class ProductAttributeValueConverter : JsonConverter<IProductAttri
     private const string ValuePropertyName = "value";
     private const string AttributeNamePropertyName = "attributeName";
 
-    public override IProductAttributeValue Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override IProductAttributeValue? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.StartObject)
         {
@@ -25,13 +25,15 @@ public sealed class ProductAttributeValueConverter : JsonConverter<IProductAttri
         var attributeName = attribute[AttributeNamePropertyName]?.GetValue<string>();
         var typeName = attribute[TypePropertyName]?.GetValue<string>();
 
-        var deserializer = IProductAttributeDeserializer.Deserializers.GetMaybe(typeName) ??
-            throw new InvalidOperationException($"Unknown or unsupported type \"{typeName}\".");
+        var deserializer = typeName != null &&
+            IProductAttributeDeserializer.Deserializers.TryGetValue(typeName, out var storedDeserializer)
+                ? storedDeserializer
+                : throw new InvalidOperationException($"Unknown or unsupported type \"{typeName}\".");
 
-        return deserializer.Deserialize(attributeName, attribute);
+        return attributeName is null ? null : deserializer.Deserialize(attributeName, attribute);
     }
 
-    public override void Write(Utf8JsonWriter writer, IProductAttributeValue value, JsonSerializerOptions options)
+    public override void Write(Utf8JsonWriter writer, IProductAttributeValue? value, JsonSerializerOptions options)
     {
         if (value is null) return;
 

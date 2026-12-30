@@ -18,7 +18,7 @@ public interface IShoppingCartPersistence
     /// <param name="shoppingCartId">
     /// The name used to identify the shopping cart. <see langword="null"/> refers to the default shopping cart.
     /// </param>
-    Task<ShoppingCart> RetrieveAsync(string shoppingCartId);
+    Task<ShoppingCart> RetrieveAsync(string? shoppingCartId);
 
     /// <summary>
     /// Saves the provided <see cref="ShoppingCart"/> <paramref name="items"/>.
@@ -31,12 +31,12 @@ public interface IShoppingCartPersistence
     /// <param name="shoppingCartId">
     /// The name used to identify the shopping cart. <see langword="null"/> refers to the default shopping cart.
     /// </param>
-    Task RemoveAsync(string shoppingCartId);
+    Task RemoveAsync(string? shoppingCartId);
 }
 
 public static class ShoppingCartPersistenceExtensions
 {
-    public static Task StoreAsync(this IShoppingCartPersistence service, ShoppingCart items, string shoppingCartId)
+    public static Task StoreAsync(this IShoppingCartPersistence service, ShoppingCart items, string? shoppingCartId)
     {
         items.Id = shoppingCartId ?? items.Id;
         return service.StoreAsync(items);

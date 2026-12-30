@@ -7,8 +7,8 @@ namespace OrchardCore.Commerce.Indexes;
 
 public class ProductPartIndex : MapIndex, ISkuHolder
 {
-    public string ContentItemId { get; set; }
-    public string Sku { get; set; }
+    public string? ContentItemId { get; set; }
+    public string? Sku { get; set; }
 }
 
 /// <summary>
@@ -27,5 +27,5 @@ public class ProductPartIndexProvider : IndexProvider<ContentItem>
                         Sku = productPart.Sku.ToUpperInvariant(),
                         ContentItemId = contentItem.ContentItemId,
                     }
-                    : null);
+                    : null!);
 }

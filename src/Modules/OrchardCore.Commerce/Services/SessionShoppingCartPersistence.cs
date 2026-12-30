@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Http;
 using OrchardCore.Commerce.Abstractions;
 using OrchardCore.Commerce.Abstractions.Models;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -11,7 +12,8 @@ public sealed class SessionShoppingCartPersistence : ShoppingCartPersistenceBase
     private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly IShoppingCartSerializer _shoppingCartSerializer;
 
-    private ISession Session => _httpContextAccessor.HttpContext?.Session;
+    private ISession Session => _httpContextAccessor.HttpContext?.Session ??
+        throw new InvalidOperationException("HTTP Context is required.");
 
     public SessionShoppingCartPersistence(
         IHttpContextAccessor httpContextAccessor,

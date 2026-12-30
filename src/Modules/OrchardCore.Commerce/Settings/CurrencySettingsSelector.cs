@@ -1,24 +1,21 @@
 using Microsoft.Extensions.Options;
 using OrchardCore.Commerce.Abstractions;
-using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
+using System;
 
 namespace OrchardCore.Commerce.Settings;
 
 public class CurrencySettingsSelector : ICurrencySelector
 {
-    private readonly CurrencySettings _options;
+    private readonly Lazy<IMoneyService> _moneyService;
+    private readonly CurrencySettings? _options;
 
-    public ICurrency CurrentDisplayCurrency
+    public ICurrency? CurrentDisplayCurrency =>
+        _moneyService.Value.GetCurrency(_options?.CurrentDisplayCurrency);
+
+    public CurrencySettingsSelector(IOptions<CurrencySettings> options, Lazy<IMoneyService> moneyService)
     {
-        get
-        {
-            var defaultIsoCode = _options?.CurrentDisplayCurrency;
-            return string.IsNullOrEmpty(defaultIsoCode)
-                ? Currency.UsDollar
-                : Currency.FromIsoCode(defaultIsoCode) ?? Currency.UsDollar;
-        }
+        _moneyService = moneyService;
+        _options = options.Value;
     }
-
-    public CurrencySettingsSelector(IOptions<CurrencySettings> options) => _options = options.Value;
 }

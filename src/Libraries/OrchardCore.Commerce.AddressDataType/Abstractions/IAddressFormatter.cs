@@ -8,5 +8,5 @@ public interface IAddressFormatter
     /// <summary>
     /// Returns a multi-line formatted string representing the <paramref name="address"/>.
     /// </summary>
-    string Format(Address address);
+    string Format(Address? address);
 }

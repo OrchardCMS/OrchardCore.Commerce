@@ -20,7 +20,7 @@ public interface IProductAttributeService
     /// <summary>
     /// Returns <see cref="ProductAttributeField"/>s and their settings of a given <paramref name="product"/>.
     /// </summary>
-    Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem product);
+    Task<IEnumerable<ProductAttributeDescription>> GetProductAttributeFieldsAsync(ContentItem? product);
 
     /// <summary>
     /// Returns the part and field definitions of the given <paramref name="type"/>'s specified <paramref name="attributeName"/>.
@@ -32,7 +32,7 @@ public interface IProductAttributeService
     /// Updates the <see cref="ProductPart.CanBeBought"/> dictionary and applies the changes to the SKU key of <see cref="ProductAttributeField"/>.
     /// </summary>
     /// <param name="part"><see cref="ProductPart"/>.</param>
-    void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string skuBefore);
+    void UpdateCanBeBoughtForProductAttributeField(ProductPart part, string? skuBefore);
 
     /// <summary>
     /// Filters <see cref="IProductAttributeService.GetProductAttributeFieldsAsync"/> result to only those attribute fields
@@ -43,7 +43,7 @@ public interface IProductAttributeService
     /// <summary>
     /// Returns the SKU suffix used to distinguish between product variants.
     /// </summary>
-    Task<string> GetProductKeyAsync(ContentItem product, ICollection<IProductAttributeValue> attributes, IShoppingCartSerializer serializer);
+    Task<string?> GetProductKeyAsync(ContentItem product, ICollection<IProductAttributeValue> attributes, IShoppingCartSerializer serializer);
 
     /// <summary>
     /// Updates <see cref="InventoryPart.Inventory"/> and <see cref="InventoryPart.InventoryKeys"/> based on the product
@@ -58,7 +58,7 @@ public static class ProductAttributeServiceExtensions
         this Service service, ContentItem product) =>
         (await service.GetProductAttributesRestrictedToPredefinedValuesAsync(product))
         .Where(description => description.Settings is FieldSettings)
-        .Select(description => ((FieldSettings)description.Settings).PredefinedValues.ToList())
+        .Select(description => ((FieldSettings?)description.Settings)?.PredefinedValues.ToList() ?? [])
         .ToList();
 
     public static async Task<IEnumerable<string>> GetProductAttributesCombinationsAsync(

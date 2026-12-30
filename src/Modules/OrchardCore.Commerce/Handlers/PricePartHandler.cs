@@ -1,3 +1,4 @@
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.ContentFields.Models;
 using OrchardCore.Commerce.Models;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
@@ -27,7 +28,7 @@ public class PricePartHandler : ContentPartHandler<PricePart>
         // Migrate objects to use PriceField instead of PricePart.Amount.
         if (part.Content.Price is { } price && part.Content.PriceField?.Amount.ToString() != price.ToString())
         {
-            part.Content.PriceField = JObject.FromObject(new PriceField { Amount = amount });
+            part.Content.PriceField = StrictJsonHelpers.ToJsonObject(new PriceField { Amount = amount });
             ((JsonObject)part.Content).Remove(nameof(PricePart.Price));
 
             await _session.SaveAsync(part.ContentItem);

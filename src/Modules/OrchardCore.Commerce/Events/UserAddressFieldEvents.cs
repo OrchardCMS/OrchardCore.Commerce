@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Http;
 using OrchardCore.Commerce.Abstractions.Abstractions;
 using OrchardCore.Commerce.Abstractions.Fields;
+using OrchardCore.Commerce.Abstractions.Helpers;
+using OrchardCore.Commerce.AddressDataType;
 using OrchardCore.Commerce.ContentFields.Events;
 using OrchardCore.Commerce.Models;
 using OrchardCore.Commerce.ViewModels;
@@ -37,14 +39,16 @@ public class UserAddressFieldEvents : IAddressFieldEvents
 
         await _userService.AlterUserSettingAsync(user, UserAddresses, contentItem =>
         {
-            var part = contentItem[nameof(UserAddressesPart)].AsObject();
+            var part = contentItem[nameof(UserAddressesPart)]!.AsObject();
 
             if (part[viewModel.UserAddressToSave] is not JsonObject)
             {
-                part[viewModel.UserAddressToSave] = JObject.FromObject(new AddressField());
+                part[viewModel.UserAddressToSave] = StrictJsonHelpers.ToJsonObject(new AddressField());
             }
 
-            part[viewModel.UserAddressToSave]![nameof(AddressField.Address)] = JObject.FromObject(viewModel.Address);
+            part[viewModel.UserAddressToSave]![nameof(AddressField.Address)] =
+                StrictJsonHelpers.ToJsonObject(viewModel.Address ?? new Address());
+
             return contentItem;
         });
     }

@@ -41,11 +41,11 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
     }
 
     public async Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {
-        var selectedNumericAttributes = new Dictionary<string, string>();
+        var selectedNumericAttributes = new Dictionary<string, string?>();
         if (selectedAttributes.TryGetValue(Numeric, out var selectedNumericAttributesRaw))
         {
             selectedNumericAttributes = selectedNumericAttributesRaw.ToDictionary(
@@ -53,7 +53,7 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
         }
         else
         {
-            selectedAttributes.Add(Numeric, new Dictionary<string, string>());
+            selectedAttributes.Add(Numeric, new Dictionary<string, string?>());
         }
 
         var numericAttributesList = (await _productAttributeService.GetProductAttributeFieldsAsync(productPart.ContentItem))
@@ -67,7 +67,7 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
             var (attributePartDefinition, attributeFieldDefinition) = _productAttributeService.GetFieldDefinition(
                 type, type.Name + "." + attribute.Name);
 
-            var defaultValue = ((attribute.Settings as NumericProductAttributeFieldSettings).DefaultValue ?? 0)
+            var defaultValue = ((attribute.Settings as NumericProductAttributeFieldSettings)?.DefaultValue ?? 0)
                 .ToString(CultureInfo.InvariantCulture);
             var selectedNumericAttribute = selectedNumericAttributes.FirstOrDefault(keyValuePair => keyValuePair.Key == attribute.Name);
             var selectedValue = selectedNumericAttribute.Value;
@@ -77,12 +77,12 @@ public class NumericProductAttributeProvider : IProductAttributeProvider
                     attributeFieldDefinition,
                     [selectedValue ?? defaultValue]);
 
-            if (matchingAttribute is not null) attributesList.Add(matchingAttribute);
+            attributesList.Add(matchingAttribute);
         }
     }
 
-    public IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
-        new Dictionary<string, IDictionary<string, string>>
+    public IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
+        new Dictionary<string, IDictionary<string, string?>>
         {
             {
                 Numeric,

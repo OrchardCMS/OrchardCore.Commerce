@@ -2,6 +2,6 @@
 
 public class ConfirmParametersViewModel
 {
-    public string ReturnUrl { get; set; }
-    public string OrderId { get; set; }
+    public string? ReturnUrl { get; set; }
+    public string? OrderId { get; set; }
 }

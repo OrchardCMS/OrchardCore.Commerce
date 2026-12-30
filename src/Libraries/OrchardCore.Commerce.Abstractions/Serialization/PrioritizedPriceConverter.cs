@@ -12,14 +12,14 @@ public sealed class PrioritizedPriceConverter : JsonConverter<PrioritizedPrice>
     public const string PriorityName = "priority";
     public const string AmountName = "amount";
 
-    public override PrioritizedPrice Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+    public override PrioritizedPrice? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         var priority = int.MinValue;
         var amount = Amount.Unspecified;
 
         if (reader.TokenType == JsonTokenType.String)
         {
-            return new(priority, AmountConverter.ReadString(reader.GetString()));
+            return new(priority, AmountConverter.ReadString(reader.GetString()!));
         }
 
         while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)

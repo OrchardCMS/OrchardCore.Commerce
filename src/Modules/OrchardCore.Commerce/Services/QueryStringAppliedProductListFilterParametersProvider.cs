@@ -37,13 +37,16 @@ public class QueryStringAppliedProductListFilterParametersProvider : IAppliedPro
         var orderByValue = queryStrings
             .Where(queryString => queryString.Key.StartsWith(QueryStringKeyOrderBy, StringComparison.InvariantCulture))
             .SelectMany(queryString => queryString.Value)
+            .NotNull()
             .SelectWhere(value => value.Trim(), value => value.Split().Length == 1) // The orderBy should never contain spaces.
             .FirstOrDefault();
         var filterValues = queryStrings
-            .Where(queryString => queryString.Key.StartsWith(QueryStringPrefix, StringComparison.InvariantCulture))
+            .Where(queryString =>
+                queryString.Key.StartsWith(QueryStringPrefix, StringComparison.InvariantCulture) &&
+                queryString.Value.Count > 0)
             .ToDictionary(
                 queryString => queryString.Key[QueryStringPrefix.Length..],
-                queryString => queryString.Value.FirstOrDefault());
+                queryString => queryString.Value.FirstOrDefault()!);
 
         var pagerParameters = new PagerParameters();
         await _updateModelAccessor.ModelUpdater.TryUpdateModelAsync(pagerParameters);

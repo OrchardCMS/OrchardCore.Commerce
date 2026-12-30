@@ -1,6 +1,7 @@
 using Fluid;
 using Fluid.Values;
 using OrchardCore.Commerce.Abstractions;
+using OrchardCore.Commerce.Abstractions.Helpers;
 using OrchardCore.Commerce.Abstractions.Models;
 using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Extensions;
@@ -22,9 +23,9 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
     public OrderPartToOrderSummaryLiquidFilter(IOrderLineItemService orderLineItemService) =>
         _orderLineItemService = orderLineItemService;
 
-    public ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context) =>
+    public ValueTask<FluidValue> ProcessAsync(FluidValue? input, FilterArguments arguments, LiquidTemplateContext context) =>
         input?.ToObjectValue() is { } objectOrderPart &&
-        JObject.FromObject(objectOrderPart).ToObject<OrderPart>() is { } orderPart
+        StrictJsonHelpers.ToJsonObject(objectOrderPart).ToObject<OrderPart>() is { } orderPart
             ? ProcessInnerAsync(orderPart)
             : input;
 
@@ -50,7 +51,7 @@ public class OrderPartToOrderSummaryLiquidFilter : ILiquidFilter
             .Select(viewModel => new
             {
                 ViewModel = viewModel,
-                TaxRate = viewModel.ProductPart.ContentItem?.GetMaybe<TaxPart>()?.TaxRate?.Value,
+                TaxRate = viewModel.ProductPart?.ContentItem?.GetMaybe<TaxPart>()?.TaxRate.Value,
                 UnitTax = viewModel.UnitPrice - Round(viewModel.UnitPriceValue, viewModel),
                 SubTotal = subTotal,
                 TaxTotal = total - subTotal,

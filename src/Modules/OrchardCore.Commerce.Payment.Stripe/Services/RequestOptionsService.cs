@@ -15,7 +15,7 @@ public class RequestOptionsService : IRequestOptionsService
     private readonly ISiteService _siteService;
 
     private readonly Func<ISite, string> _apiKeyAccessor;
-    private RequestOptions _requestOptions;
+    private RequestOptions? _requestOptions;
 
     public RequestOptionsService(
         ISiteService siteService,
@@ -28,8 +28,8 @@ public class RequestOptionsService : IRequestOptionsService
         _apiKeyAccessor = siteSettings =>
             siteSettings
                 .GetOrCreate<StripeApiSettings>()
-                .SecretKey
-                .DecryptStripeApiKey(dataProtectionProvider, logger);
+                .SecretKey!
+                .DecryptStripeApiKey(dataProtectionProvider, logger)!;
     }
 
     public Task<RequestOptions> GetOrCreateRequestOptionsAsync() =>

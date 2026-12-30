@@ -14,11 +14,8 @@ public static class NotificationUITestContextExtensions
     /// If the element is found then this doesn't matter. Otherwise if it's <see langword="true"/> then <see
     /// langword="null"/> is returned and if it's <see langword="false"/> an exception is thrown.
     /// </param>
-    public static string GetErrorMessage(this UITestContext context, bool safely = false)
-    {
-        var by = By.ClassName("message-error").Safely(safely);
-        return context.Get(by)?.Text?.Trim();
-    }
+    public static string GetErrorMessage(this UITestContext context, bool safely = false) =>
+        context.GetText(By.ClassName("message-error").Safely(safely));
 
     /// <summary>
     /// Looks for the element with the <c>message-error</c> class, it shouldn't exist or its content should be empty. If

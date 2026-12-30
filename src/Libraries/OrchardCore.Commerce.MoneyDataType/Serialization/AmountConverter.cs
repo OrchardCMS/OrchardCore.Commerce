@@ -22,16 +22,16 @@ public sealed class AmountConverter : JsonConverter<Amount>
     public override Amount Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         decimal value = default;
-        ICurrency currency = null;
-        string nativeName = null;
-        string englishName = null;
-        string symbol = null;
-        string iso = null;
+        ICurrency? currency = null;
+        string? nativeName = null;
+        string? englishName = null;
+        string? symbol = null;
+        string? iso = null;
         int? decimalDigits = null;
 
         if (reader.TokenType == JsonTokenType.String)
         {
-            return ReadString(reader.GetString());
+            return ReadString(reader.GetString()!);
         }
 
         while (reader.Read() && reader.TokenType == JsonTokenType.PropertyName)
@@ -45,7 +45,7 @@ public sealed class AmountConverter : JsonConverter<Amount>
                     value = reader.GetDecimal();
                     break;
                 case CurrencyName:
-                    currency = FromIsoCode(reader.GetString());
+                    currency = FromIsoCurrencyCode(reader.GetString());
                     break;
                 case Name: // Kept for backwards compatibility
                 case NativeName:
@@ -104,11 +104,11 @@ public sealed class AmountConverter : JsonConverter<Amount>
     }
 
     private static ICurrency HandleUnknownCurrency(
-        ICurrency currency,
-        string nativeName,
-        string englishName,
-        string symbol,
-        string iso,
+        ICurrency? currency,
+        string? nativeName,
+        string? englishName,
+        string? symbol,
+        string? iso,
         int? decimalDigits)
     {
         if (!IsKnownCurrency(currency?.CurrencyIsoCode ?? string.Empty))
@@ -136,7 +136,7 @@ public sealed class AmountConverter : JsonConverter<Amount>
             throw new InvalidOperationException($"Unable to parse string amount \"{text}\".");
         }
 
-        var currency = FromIsoCode(parts[0]);
+        var currency = FromIsoCurrencyCode(parts[0]);
         var value = decimal.Parse(string.Join(string.Empty, parts.Skip(1)), CultureInfo.InvariantCulture);
 
         return new(value, currency);

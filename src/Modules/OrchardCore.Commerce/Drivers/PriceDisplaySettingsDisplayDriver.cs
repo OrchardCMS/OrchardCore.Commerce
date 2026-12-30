@@ -35,7 +35,7 @@ public class PriceDisplaySettingsDisplayDriver : SiteDisplayDriver<PriceDisplayS
     protected override string SettingsGroupId
         => GroupId;
 
-    public override async Task<IDisplayResult> EditAsync(ISite model, PriceDisplaySettings section, BuildEditorContext context)
+    public override async Task<IDisplayResult?> EditAsync(ISite model, PriceDisplaySettings section, BuildEditorContext context)
     {
         if (!await AuthorizeAsync())
         {
@@ -53,7 +53,7 @@ public class PriceDisplaySettingsDisplayDriver : SiteDisplayDriver<PriceDisplayS
             .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, PriceDisplaySettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, PriceDisplaySettings section, UpdateEditorContext context)
     {
         if (await context.CreateModelMaybeAsync<PriceDisplaySettingsViewModel>(Prefix, AuthorizeAsync) is { } viewModel)
         {

@@ -14,7 +14,7 @@ public interface ICheckoutEvents
     /// Invoked at the start of a new <see cref="OrderPart"/> creation which is used to create the <see
     /// cref="ICheckoutViewModel"/>.
     /// </summary>
-    Task OrderCreatingAsync(OrderPart orderPart, string shoppingCartId) => Task.CompletedTask;
+    Task OrderCreatingAsync(OrderPart orderPart, string? shoppingCartId) => Task.CompletedTask;
 
     /// <summary>
     /// Invoked after the creation of <see cref="ICheckoutViewModel"/> to check whether the model is invalid.

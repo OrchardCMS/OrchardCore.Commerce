@@ -12,20 +12,20 @@ namespace OrchardCore.Commerce.ViewModels;
 public class TieredPricePartViewModel
 {
     public decimal? DefaultPrice { get; set; }
-    public string TieredValuesSerialized { get; set; }
-    public string Currency { get; set; }
+    public string? TieredValuesSerialized { get; set; }
+    public string? Currency { get; set; }
 
     [BindNever]
-    public IEnumerable<ICurrency> Currencies { get; set; }
+    public IEnumerable<ICurrency>? Currencies { get; set; }
 
     [BindNever]
-    public IEnumerable<PriceTier> Tiers { get; private set; }
+    public IEnumerable<PriceTier>? Tiers { get; private set; }
 
     [BindNever]
-    public ContentItem ContentItem { get; set; }
+    public ContentItem? ContentItem { get; set; }
 
     [BindNever]
-    public TieredPricePart TieredPricePart { get; set; }
+    public TieredPricePart? TieredPricePart { get; set; }
 
     public void InitializeTiers(
         Amount defaultPrice,
@@ -40,5 +40,8 @@ public class TieredPricePartViewModel
     }
 
     public IEnumerable<PriceTier> DeserializePriceTiers() =>
-        JArray.Parse(TieredValuesSerialized).ToObject<IEnumerable<PriceTier>>().OrderBy(tier => tier.Quantity);
+        JArray
+            .Parse(TieredValuesSerialized ?? "[]")
+            .ToObject<IEnumerable<PriceTier>>()?
+            .OrderBy(tier => tier.Quantity) ?? Enumerable.Empty<PriceTier>();
 }

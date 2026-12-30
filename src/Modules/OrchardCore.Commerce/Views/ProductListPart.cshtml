@@ -4,7 +4,7 @@
 
 @inject IContentItemDisplayManager ContentItemDisplayManager
 
-@if (Model.Products.Any())
+@if (Model.Context != null && Model.Products?.Any() == true)
 {
     <ul class="list-group">
         @foreach (var contentItem in Model.Products)

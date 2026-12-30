@@ -64,13 +64,13 @@ public class StripePaymentService : IStripePaymentService
         _stripePaymentIntentService = stripePaymentIntentService;
     }
 
-    public async Task<string> GetPublicKeyAsync()
+    public async Task<string?> GetPublicKeyAsync()
     {
         var stripeApiSettings = (await _siteService.GetSiteSettingsAsync()).GetOrCreate<StripeApiSettings>();
         return stripeApiSettings.PublishableKey;
     }
 
-    public async Task<string> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart)
+    public async Task<string?> CreateClientSecretAsync(Amount total, ShoppingCartViewModel cart)
     {
         var stripeApiSettings = (await _siteService.GetSiteSettingsAsync()).GetOrCreate<StripeApiSettings>();
 
@@ -95,7 +95,7 @@ public class StripePaymentService : IStripePaymentService
         return initPaymentIntent.ClientSecret;
     }
 
-    public async Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string shoppingCartId) =>
+    public async Task UpdateOrderToOrderedAsync(PaymentIntent paymentIntent, string? shoppingCartId) =>
         await _paymentService.UpdateOrderToOrderedAsync(
             await GetOrderByPaymentIntentIdAsync(paymentIntent.Id),
             shoppingCartId,
@@ -104,7 +104,7 @@ public class StripePaymentService : IStripePaymentService
     public Task<PaymentOperationStatusViewModel> UpdateAndRedirectToFinishedOrderAsync(
         ContentItem order,
         PaymentIntent paymentIntent,
-        string shoppingCartId
+        string? shoppingCartId
         )
     {
         try
@@ -139,10 +139,10 @@ public class StripePaymentService : IStripePaymentService
         await _contentManager.UpdateAsync(order);
     }
 
-    public Task<OrderPayment> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId) =>
+    public Task<OrderPayment?> GetOrderPaymentByPaymentIntentIdAsync(string paymentIntentId) =>
         _session
             .Query<OrderPayment, OrderPaymentIndex>(index => index.PaymentIntentId == paymentIntentId)
-            .FirstOrDefaultAsync(_hca.HttpContext?.RequestAborted ?? default);
+            .FirstOrDefaultAsync(_hca.HttpContext?.RequestAborted ?? default)!;
 
     public Task SaveOrderPaymentAsync(string orderContentItemId, string paymentIntentId) =>
         _session.SaveAsync(new OrderPayment
@@ -152,12 +152,14 @@ public class StripePaymentService : IStripePaymentService
         });
 
     public async Task<ContentItem> CreateOrUpdateOrderFromShoppingCartAsync(
-        IUpdateModelAccessor updateModelAccessor,
-        string shoppingCartId,
-        string paymentIntentId = null,
-        OrderPart orderPart = null)
+        IUpdateModelAccessor? updateModelAccessor,
+        string? shoppingCartId,
+        string? paymentIntentId = null,
+        OrderPart? orderPart = null)
     {
-        var innerPaymentIntentId = paymentIntentId ?? (await _paymentIntentPersistence.RetrieveAsync(shoppingCartId))?.PaymentIntentId;
+        var innerPaymentIntentId = paymentIntentId ??
+            (await _paymentIntentPersistence.RetrieveAsync(shoppingCartId))?.PaymentIntentId ??
+            throw new InvalidOperationException("Missing payment intent ID.");
         var paymentIntent = await _stripePaymentIntentService.GetPaymentIntentAsync(innerPaymentIntentId);
 
         // Stripe doesn't support multiple shopping cart IDs because we can't send that info to the middleware anyway.
@@ -181,9 +183,9 @@ public class StripePaymentService : IStripePaymentService
                     // Store the current applicable discount info so they will be available in the future.
                     orderPart.AdditionalData.SetDiscountsByProduct(cartViewModel
                         .Lines
-                        .Where(line => line.AdditionalData.GetDiscounts().Any())
+                        .Where(line => line.ProductSku != null && line.AdditionalData.GetDiscounts().Any())
                         .ToDictionary(
-                            line => line.ProductSku,
+                            line => line.ProductSku!,
                             line => line.AdditionalData.GetDiscounts()));
                 });
 
@@ -210,8 +212,8 @@ public class StripePaymentService : IStripePaymentService
     }
 
     public async Task<PaymentOperationStatusViewModel> PaymentConfirmationAsync(
-        string paymentIntentId,
-        string shoppingCartId,
+        string? paymentIntentId,
+        string? shoppingCartId,
         bool needToJudgeIntentStorage = true)
     {
         // If it is null it means the session was not loaded yet and a redirect is needed.
@@ -220,13 +222,14 @@ public class StripePaymentService : IStripePaymentService
             return new PaymentOperationStatusViewModel
             {
                 Status = PaymentOperationStatus.WaitingForRedirect,
-                Url = _hca.HttpContext?.Request.GetDisplayUrl(),
+                Url = _hca.HttpContext?.Request.GetDisplayUrl() ?? string.Empty,
             };
         }
 
         // If we can't find a valid payment intent based on ID or if we can't find the associated order, then something
         // went wrong and continuing from here would only cause a crash anyway.
-        if (await _stripePaymentIntentService.GetPaymentIntentAsync(paymentIntentId) is not { PaymentMethod: not null } fetchedPaymentIntent ||
+        if (paymentIntentId == null ||
+            await _stripePaymentIntentService.GetPaymentIntentAsync(paymentIntentId) is not { PaymentMethod: not null } fetchedPaymentIntent ||
             (await GetOrderPaymentByPaymentIntentIdAsync(paymentIntentId))?.OrderId is not { } orderId ||
             await _contentManager.GetAsync(orderId) is not { } order)
         {
@@ -234,8 +237,7 @@ public class StripePaymentService : IStripePaymentService
             {
                 Status = PaymentOperationStatus.NotFound,
                 ShowMessage = H[
-                    "Couldn't find the payment intent \"{0}\" or the order associated with it.",
-                    paymentIntentId ?? string.Empty],
+                    "Couldn't find the payment intent \"{0}\" or the order associated with it.", paymentIntentId ?? string.Empty],
             };
         }
 
@@ -282,7 +284,7 @@ public class StripePaymentService : IStripePaymentService
             return new PaymentOperationStatusViewModel
             {
                 Status = PaymentOperationStatus.WaitingForRedirect,
-                Url = _hca.HttpContext?.Request.GetDisplayUrl(),
+                Url = _hca.HttpContext?.Request.GetDisplayUrl() ?? string.Empty,
             };
         }
 
@@ -297,7 +299,7 @@ public class StripePaymentService : IStripePaymentService
 
     public async Task<PaymentIntentConfirmOptions> GetStripeConfirmParametersAsync(
         string returnUrl,
-        ContentItem order = null)
+        ContentItem? order = null)
     {
         if (order == null)
         {
@@ -306,8 +308,8 @@ public class StripePaymentService : IStripePaymentService
         }
 
         var part = order.GetOrCreate<OrderPart>();
-        var billing = part.BillingAddress.Address ?? new Address();
-        var shipping = part.ShippingAddress.Address ?? new Address();
+        var billing = part.BillingAddress.Address;
+        var shipping = part.ShippingAddress.Address;
 
         var model = new PaymentIntentConfirmOptions
         {
@@ -316,9 +318,9 @@ public class StripePaymentService : IStripePaymentService
             {
                 BillingDetails = new PaymentIntentPaymentMethodDataBillingDetailsOptions
                 {
-                    Email = part.Email?.Text,
+                    Email = part.Email.Text,
                     Name = billing.Name,
-                    Phone = part.Phone?.Text,
+                    Phone = part.Phone.Text,
                     Address = CreateAddressOptions(billing),
                 },
             },
@@ -327,7 +329,7 @@ public class StripePaymentService : IStripePaymentService
                 : new ChargeShippingOptions
                 {
                     Name = shipping.Name,
-                    Phone = part.Phone?.Text,
+                    Phone = part.Phone.Text,
                     Address = CreateAddressOptions(shipping),
                 },
         };

@@ -67,19 +67,19 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
         _htmlLocalizer = htmlLocalizer;
     }
 
-    public async Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
-        string shoppingCartId,
-        Address shipping = null,
-        Address billing = null)
+    public async Task<ShoppingCartViewModel?> CreateShoppingCartViewModelAsync(
+        string? shoppingCartId,
+        Address? shipping = null,
+        Address? billing = null)
     {
         var cart = await _shoppingCartPersistence.RetrieveAsync(shoppingCartId);
         return await CreateShoppingCartViewModelAsync(cart, shipping, billing);
     }
 
-    private async Task<ShoppingCartViewModel> CreateShoppingCartViewModelAsync(
+    private async Task<ShoppingCartViewModel?> CreateShoppingCartViewModelAsync(
         ShoppingCart cart,
-        Address shipping = null,
-        Address billing = null)
+        Address? shipping = null,
+        Address? billing = null)
     {
         var products = await _productService.GetProductDictionaryAsync(cart.Items.Select(line => line.ProductSku));
         var items = await _priceService.AddPricesAsync(cart.Items);
@@ -88,13 +88,15 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
             .Select(async item =>
             {
                 var product = products[item.ProductSku];
-                var price = _priceService.SelectPrice(item.Prices);
+                var price = _priceService.SelectPrice(item.Prices?.NotNull() ?? []);
 
                 var attributes = item.HasRawAttributes()
                     ? await _shoppingCartSerializer.PostProcessAttributesAsync(item.Attributes, product)
                     : item.Attributes;
 
-                return new ShoppingCartLineViewModel(attributes: attributes.ToDictionary(attr => attr.AttributeName))
+                return new ShoppingCartLineViewModel(attributes: attributes
+                    .Where(attr => attr.AttributeName != null)
+                    .ToDictionary(attr => attr.AttributeName!))
                 {
                     Quantity = item.Quantity,
                     Product = product,
@@ -137,10 +139,10 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
         return model;
     }
 
-    public Task<ShoppingCart> RetrieveAsync(string shoppingCartId) =>
+    public Task<ShoppingCart> RetrieveAsync(string? shoppingCartId) =>
         _shoppingCartPersistence.RetrieveAsync(shoppingCartId);
 
-    public async Task UpdateAsync(string shoppingCartId, Func<ShoppingCart, Task> updateTask)
+    public async Task UpdateAsync(string? shoppingCartId, Func<ShoppingCart, Task> updateTask)
     {
         var cart = await RetrieveAsync(shoppingCartId);
         await updateTask(cart);
@@ -159,7 +161,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
             : (await cart.CalculateTotalsAsync(_priceService)).ToDictionary(total => total.Currency.CurrencyIsoCode);
 
     public async Task<ShoppingCartItem> AddToCartAsync(
-        string shoppingCartId,
+        string? shoppingCartId,
         ShoppingCartItem item,
         bool storeIfOk = false)
     {
@@ -169,7 +171,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
     }
 
     private async Task<(ShoppingCart Cart, ShoppingCartItem Item)> AddItemAndGetCartAsync(
-        string shoppingCartId,
+        string? shoppingCartId,
         ShoppingCartItem item)
     {
         var cart = await _shoppingCartPersistence.RetrieveAsync(shoppingCartId);
@@ -194,18 +196,18 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
         return (cart, parsedLine);
     }
 
-    public Task<ShoppingCartLineViewModel> EstimateProductAsync(
-        string shoppingCartId,
+    public Task<ShoppingCartLineViewModel?> EstimateProductAsync(
+        string? shoppingCartId,
         string sku,
-        Address shipping = null,
-        Address billing = null) =>
+        Address? shipping = null,
+        Address? billing = null) =>
         EstimateProductAsync(new ProductEstimationContext(
             shoppingCartId,
             new ShoppingCartItem(quantity: 1, productSku: sku),
             shipping,
             billing));
 
-    private async Task<ShoppingCartLineViewModel> EstimateProductAsync(ProductEstimationContext context)
+    private async Task<ShoppingCartLineViewModel?> EstimateProductAsync(ProductEstimationContext context)
     {
         foreach (var updater in _productEstimationContextUpdaters)
         {
@@ -217,21 +219,20 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
 
         var (cart, _) = await AddItemAndGetCartAsync(context.ShoppingCartId, context.ShoppingCartItem);
 
-        return (await CreateShoppingCartViewModelAsync(cart, context.ShippingAddress, context.BillingAddress))
+        return (await CreateShoppingCartViewModelAsync(cart, context.ShippingAddress, context.BillingAddress))?
             .Lines
             .FirstOrDefault(line => line.ProductSku == context.ShoppingCartItem.ProductSku);
     }
 
-    private async Task<LocalizedHtmlString> GetErrorAsync(string sku, ShoppingCartItem item)
+    private async Task<LocalizedHtmlString?> GetErrorAsync(string sku, ShoppingCartItem? item)
     {
         if (item is null)
         {
             return H["Product with SKU {0} not found.", sku];
         }
 
-        item = (await _priceService.AddPricesAsync([item])).Single();
-
-        return item.Prices.Any()
+        var updated = (await _priceService.AddPricesAsync([item])).Single();
+        return updated.PricesSafe.Any()
             ? null
             : H["Can't add product {0} because it doesn't have a price, or its currency doesn't match the current display currency.", sku];
     }
@@ -240,13 +241,13 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
     {
         static string TrimSku(ShoppingCartItem item) => item.ProductSku.Split('-')[0];
 
-        var contentItems = (await _productService.GetProductsAsync(shoppingCart.Items.Select(TrimSku)))
-            .ToDictionary(item => item.Sku, item => item.ContentItem);
+        var products = (await _productService.GetProductsAsync(shoppingCart.Items.Select(TrimSku)))
+            .ToDictionaryBySku();
 
         return await shoppingCart.Items.AwaitEachAsync(async item =>
         {
             item = await _priceService.AddPriceAsync(item);
-            var price = _priceSelectionStrategy.SelectPrice(item.Prices);
+            var price = _priceSelectionStrategy.SelectPrice(item.PricesSafe);
             var fullSku = await _productService.GetOrderFullSkuAsync(item, await _productService.GetProductAsync(item.ProductSku));
 
             var selectedAttributes = _productAttributeProviders
@@ -260,7 +261,7 @@ public class ShoppingCartHelpers : IShoppingCartHelpers
                 fullSku,
                 price,
                 item.Quantity * price,
-                contentItems[TrimSku(item)].ContentItemVersionId,
+                products[TrimSku(item)].ContentItem.ContentItemVersionId,
                 item.Attributes,
                 selectedAttributes);
         });

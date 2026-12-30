@@ -9,14 +9,14 @@ namespace OrchardCore.Commerce.Events;
 
 public class PromotionOrderEvents : IOrderEvents
 {
-    public Task CreatedFreeAsync(OrderPart orderPart, ShoppingCart cart, ShoppingCartViewModel viewModel)
+    public Task CreatedFreeAsync(OrderPart orderPart, ShoppingCart cart, ShoppingCartViewModel? viewModel)
     {
         // Store the current applicable discount info, so they will be available in the future.
-        orderPart.AdditionalData.SetDiscountsByProduct(viewModel
+        orderPart.AdditionalData.SetDiscountsByProduct(viewModel?
             .Lines
-            .Where(line => line.AdditionalData.GetDiscounts().Any())
+            .Where(line => line.ProductSku is not null && line.AdditionalData.GetDiscounts().Any())
             .ToDictionary(
-                line => line.ProductSku,
+                line => line.ProductSku!,
                 line => line.AdditionalData.GetDiscounts()));
 
         return Task.CompletedTask;

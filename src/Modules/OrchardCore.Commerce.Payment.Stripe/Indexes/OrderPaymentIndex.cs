@@ -5,8 +5,8 @@ namespace OrchardCore.Commerce.Payment.Stripe.Indexes;
 
 public class OrderPaymentIndex : MapIndex
 {
-    public string PaymentIntentId { get; set; }
-    public string OrderId { get; set; }
+    public string? PaymentIntentId { get; set; }
+    public string? OrderId { get; set; }
 }
 
 /// <summary>

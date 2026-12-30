@@ -1,5 +1,6 @@
 using OrchardCore.Commerce.Abstractions.Abstractions;
 using OrchardCore.Commerce.Models;
+using System.Diagnostics.CodeAnalysis;
 
 namespace OrchardCore.Commerce.Abstractions;
 
@@ -29,5 +30,5 @@ public interface ISkuService
     /// <returns>
     /// True when an <see cref="ISkuGenerator"/> should be used; otherwise, false.
     /// </returns>
-    bool TryGetGenerator(ProductPart part, out ISkuGenerator skuGenerator);
+    bool TryGetGenerator(ProductPart part, [NotNullWhen(true)] out ISkuGenerator? skuGenerator);
 }

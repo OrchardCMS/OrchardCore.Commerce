@@ -9,9 +9,9 @@ public class ExactlySettings
     public string BaseAddress { get; set; } = "https://api.exactly.com/";
 
     [Required]
-    public string ProjectId { get; set; }
+    public string? ProjectId { get; set; }
 
-    public string ApiKey { get; set; }
+    public string? ApiKey { get; set; }
 
     public void CopyTo(ExactlySettings target)
     {

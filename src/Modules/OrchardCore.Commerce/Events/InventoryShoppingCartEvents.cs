@@ -36,10 +36,11 @@ public class InventoryShoppingCartEvents : ShoppingCartEventsBase
         }
     }
 
-    public override async Task<LocalizedHtmlString> VerifyingItemAsync(ShoppingCartItem item)
+    public override async Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem? item)
     {
         // If the product doesn't have InventoryPart then this event is not applicable.
-        if (await _productService.GetProductAsync(item.ProductSku) is not { } productPart ||
+        if (string.IsNullOrEmpty(item?.ProductSku) ||
+            await _productService.GetProductAsync(item.ProductSku) is not { } productPart ||
             !productPart.ContentItem.TryGet<InventoryPart>(out var inventoryPart))
         {
             return null;
@@ -58,15 +59,15 @@ public class InventoryShoppingCartEvents : ShoppingCartEventsBase
         }
 
         var title = productPart.ContentItem.DisplayText;
-        var fullSku = (await _productService.GetOrderFullSkuAsync(item, productPart))?.TrimEnd('-');
+        var fullSku = (await _productService.GetOrderFullSkuAsync(item, productPart)).TrimEnd('-');
 
         var inventoryIdentifier = string.IsNullOrEmpty(fullSku) ? productPart.Sku : fullSku;
         var relevantInventory = inventoryPart.Inventory.Count == 1
-            ? inventoryPart.Inventory.Single()
-            : inventoryPart.Inventory.FirstOrDefault(entry => entry.Key == inventoryIdentifier);
+            ? inventoryPart.Inventory.Single().Value
+            : inventoryPart.GetCount(inventoryIdentifier);
 
         // Item verification should fail if back ordering is not allowed and quantity exceeds available inventory.
-        if (!inventoryPart.AllowsBackOrder.Value && item.Quantity > relevantInventory.Value)
+        if (!inventoryPart.AllowsBackOrder.Value && item.Quantity > relevantInventory)
         {
             return H["There are not enough {0} left in stock.", title];
         }

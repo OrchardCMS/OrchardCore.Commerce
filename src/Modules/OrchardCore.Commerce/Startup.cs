@@ -49,6 +49,7 @@ using OrchardCore.Deployment;
 using OrchardCore.DisplayManagement.Handlers;
 using OrchardCore.Environment.Shell.Configuration;
 using OrchardCore.Liquid;
+using OrchardCore.Localization;
 using OrchardCore.Modules;
 using OrchardCore.Mvc.Core.Utilities;
 using OrchardCore.Navigation;
@@ -266,7 +267,8 @@ public class DeploymentStartup : StartupBase
 
     private IDisplayDriver<DeploymentStep> ImplementationFactory(IServiceProvider serviceProvider)
     {
-        var localizer = serviceProvider.GetService<IStringLocalizer<DeploymentStartup>>();
+        var localizer = serviceProvider.GetService<IStringLocalizer<DeploymentStartup>>() as IStringLocalizer ??
+            NullStringLocalizer.Instance;
 
         return new SiteSettingsPropertyDeploymentStepDriver<RegionSettings>(
             localizer["Region settings"],

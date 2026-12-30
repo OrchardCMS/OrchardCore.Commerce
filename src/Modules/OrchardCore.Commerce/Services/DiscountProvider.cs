@@ -39,7 +39,7 @@ public class DiscountProvider : IPromotionProvider
     public static PromotionAndTaxProviderContextLineItem ApplyPromotionToShoppingCartItem(
         PromotionAndTaxProviderContextLineItem item,
         DateTime? purchaseDateTime,
-        IEnumerable<DiscountInformation> discountParts = null)
+        IEnumerable<DiscountInformation>? discountParts = null)
     {
         discountParts ??= item.Content.ContentItem.OfType<DiscountPart>().Select(part => (DiscountInformation)part);
         var newPrice = item.UnitPrice;

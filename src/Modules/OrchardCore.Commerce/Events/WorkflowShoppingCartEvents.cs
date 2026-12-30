@@ -44,14 +44,15 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         if (!results.Any()) return (eventContext.Headers, eventContext.Lines);
 
         var headers = GetOutput<IList<SerializableLocalizedHtmlString>>(results, nameof(eventContext.Headers))?
-            .Select(item => (LocalizedHtmlString)item)
+            .Select(item => (LocalizedHtmlString?)item)
+            .NotNull()
             .ToList() ?? eventContext.Headers;
         var lines = GetOutput<IList<ShoppingCartLineViewModel>>(results, nameof(eventContext.Lines)) ?? eventContext.Lines;
 
         return (headers, lines);
     }
 
-    public async Task<LocalizedHtmlString> VerifyingItemAsync(ShoppingCartItem item) =>
+    public async Task<LocalizedHtmlString?> VerifyingItemAsync(ShoppingCartItem? item) =>
         GetOutput<SerializableLocalizedHtmlString>(
             await TriggerEventAsync<CartVerifyingItemEvent>(item),
             "Error");
@@ -61,8 +62,10 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
             await TriggerEventAsync<CartLoadedEvent>(shoppingCart),
             nameof(ShoppingCart)) ?? shoppingCart;
 
-    private async Task<IList<WorkflowExecutionContext>> TriggerEventAsync<T>(object input)
+    private async Task<IList<WorkflowExecutionContext>> TriggerEventAsync<T>(object? input)
     {
+        input ??= new();
+
         var name = typeof(T).Name;
         var values = new Dictionary<string, object>
         {
@@ -82,7 +85,7 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         return contexts;
     }
 
-    private T GetOutput<T>(IEnumerable<WorkflowExecutionContext> contexts, string outputName)
+    private T? GetOutput<T>(IEnumerable<WorkflowExecutionContext> contexts, string outputName)
         where T : class
     {
         var output = contexts
@@ -110,6 +113,7 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         {
             return node
                 .AsArray()
+                .NotNull()
                 .Select(item => item.GetValueKind() == JsonValueKind.String
                     ? Localize(item.GetValue<string>())
                     : item.ToObject<SerializableLocalizedHtmlString>(JOptions.Default))
@@ -125,9 +129,11 @@ public class WorkflowShoppingCartEvents : IShoppingCartEvents
         return new SerializableLocalizedHtmlString(localized.Name, localized.Value);
     }
 
-    internal sealed record SerializableLocalizedHtmlString(string Name, string Value)
+    internal sealed record SerializableLocalizedHtmlString(string? Name, string? Value)
     {
-        public static implicit operator LocalizedHtmlString(SerializableLocalizedHtmlString item) =>
-            item is null ? null : new LocalizedHtmlString(item.Name ?? item.Value, item.Value ?? item.Name);
+        public static implicit operator LocalizedHtmlString?(SerializableLocalizedHtmlString? item) =>
+            item is null or { Name: null, Value: null }
+                ? null
+                : new LocalizedHtmlString((item.Name ?? item.Value)!, (item.Value ?? item.Name)!);
     }
 }

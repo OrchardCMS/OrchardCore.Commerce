@@ -14,8 +14,8 @@ public class OrderPartViewModel
     public IList<Abstractions.Models.Payment> Charges { get; } = [];
 
     [BindNever]
-    public ContentItem ContentItem { get; set; }
+    public ContentItem? ContentItem { get; set; }
 
     [BindNever]
-    public OrderPart OrderPart { get; set; }
+    public OrderPart? OrderPart { get; set; }
 }

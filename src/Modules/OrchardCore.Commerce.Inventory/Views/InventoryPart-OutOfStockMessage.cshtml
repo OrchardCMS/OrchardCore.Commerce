@@ -1,11 +1,9 @@
+@using OrchardCore.Commerce.Inventory.Models
 @{
-    if (Model.Part.Inventory is not IDictionary<string, int> inventory) { return; }
+    var part = Model.Part as InventoryPart;
 
     // If any inventories contain items or back ordering is allowed, the product is not out of stock.
-    foreach (var inventoryEntry in inventory)
-    {
-        if (inventoryEntry.Value > 0 || Model.Part.AllowsBackOrder.Value) { return; }
-    }
+    if (Model.Part.AllowsBackOrder.Value || part?.Inventory.Any(pair => pair.Value > 0) == true) { return; }
 
     var html = Model.Part.OutOfStockMessage.Html is string htmlString && !string.IsNullOrWhiteSpace(htmlString)
         ? htmlString

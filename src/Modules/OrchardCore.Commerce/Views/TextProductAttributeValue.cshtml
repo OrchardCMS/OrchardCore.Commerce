@@ -5,9 +5,10 @@
 
     if (values.Any())
     {
+        var fieldName = attribute?.FieldName ?? string.Empty;
         TagBuilder tag = Tag(Model, "li");
         tag.AddCssClass("list-inline-item");
-        tag.InnerHtml.AppendHtml(T["{0}: {1}", attribute.FieldName, string.Join(T[", "].Value, values)]);
+        tag.InnerHtml.AppendHtml(T["{0}: {1}", fieldName, string.Join(T[", "].Value, values)]);
         @tag
     }
 }

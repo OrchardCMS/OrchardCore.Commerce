@@ -6,7 +6,7 @@ namespace OrchardCore.Commerce.Abstractions.Exceptions;
 [Obsolete("Use the version in Lombiq.HelpfulLibraries.AspNetCore.Exceptions instead.")]
 public class FrontendException : Exception
 {
-    public LocalizedHtmlString HtmlMessage { get; }
+    public LocalizedHtmlString? HtmlMessage { get; }
 
     public FrontendException(LocalizedHtmlString message)
         : base(message.Name) =>

@@ -35,7 +35,7 @@ public class ExactlySettingsDisplayDriver : SiteDisplayDriver<ExactlySettings>
         _ssoSettings = ssoSettings.Value;
     }
 
-    public override async Task<IDisplayResult> EditAsync(ISite model, ExactlySettings section, BuildEditorContext context)
+    public override async Task<IDisplayResult?> EditAsync(ISite model, ExactlySettings section, BuildEditorContext context)
     {
         if (!await AuthorizeAsync()) return null;
 
@@ -50,7 +50,7 @@ public class ExactlySettingsDisplayDriver : SiteDisplayDriver<ExactlySettings>
             .OnGroup(SettingsGroupId);
     }
 
-    public override async Task<IDisplayResult> UpdateAsync(ISite model, ExactlySettings section, UpdateEditorContext context)
+    public override async Task<IDisplayResult?> UpdateAsync(ISite model, ExactlySettings section, UpdateEditorContext context)
     {
         if (await context.CreateModelMaybeAsync<ExactlySettings>(Prefix, AuthorizeAsync) is not { } viewModel)
         {

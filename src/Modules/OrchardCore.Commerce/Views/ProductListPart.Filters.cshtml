@@ -4,6 +4,10 @@
 @model ProductListFiltersViewModel
 
 @{
+    Model.ProductListPart ??= new();
+    Model.OrderByOptions ??= [];
+    Model.FilterIds ??= [];
+
     var filterIdQueryStringKeys = Model.FilterIds.Select(id => "products." + id).ToArray();
     var activeOrderByOption = Context.Request.Query[QueryStringKeyOrderBy].ToString();
     if (string.IsNullOrEmpty(activeOrderByOption))

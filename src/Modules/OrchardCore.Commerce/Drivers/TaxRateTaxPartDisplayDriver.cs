@@ -33,7 +33,7 @@ public class TaxRateTaxPartDisplayDriver : ContentPartDisplayDriver<TaxPart>
         _shoppingCartHelpers = shoppingCartHelpers;
     }
 
-    public override async Task<IDisplayResult> DisplayAsync(TaxPart part, BuildPartDisplayContext context)
+    public override async Task<IDisplayResult?> DisplayAsync(TaxPart part, BuildPartDisplayContext context)
     {
         if (!part.ContentItem.TryGet<ProductPart>(out var product) || _hca.HttpContext is not { } httpContext) return null;
 
@@ -42,11 +42,11 @@ public class TaxRateTaxPartDisplayDriver : ContentPartDisplayDriver<TaxPart>
             var addresses = await _hca.HttpContext.GetUserAddressAsync();
             var model = await _shoppingCartHelpers.EstimateProductAsync(
                 shoppingCartId: null,
-                product.Sku,
+                product.Sku!,
                 addresses?.GetSafeShippingAddress(),
                 addresses?.GetSafeBillingAddress());
 
-            if (!model.AdditionalData.HasGrossPrice()) return null;
+            if (model?.Product == null || !model.AdditionalData.HasGrossPrice()) return null;
 
             httpContext.Items[nameof(TaxRateTaxPartDisplayDriver)] = true;
 

@@ -7,7 +7,7 @@ namespace OrchardCore.Commerce.ViewModels;
 public class RegionSettingsViewModel
 {
     [BindNever]
-    public IEnumerable<SelectListItem> Regions { get; set; }
+    public IEnumerable<SelectListItem>? Regions { get; set; }
 
-    public IEnumerable<string> AllowedRegions { get; set; }
+    public IEnumerable<string>? AllowedRegions { get; set; }
 }

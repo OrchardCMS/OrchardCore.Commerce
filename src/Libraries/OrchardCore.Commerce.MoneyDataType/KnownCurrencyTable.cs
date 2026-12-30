@@ -11,17 +11,17 @@ internal static class KnownCurrencyTable
 {
     private static readonly Lock _lockObject = new();
 
-    internal static IDictionary<string, ICurrency> CurrencyTable { get; private set; }
+    internal static IDictionary<string, ICurrency>? CurrencyTable { get; private set; }
 
     internal static void EnsureCurrencyTable()
     {
         if (CurrencyTable == null) InitCurrencyCodeTable();
     }
 
-    internal static ICurrency FromIsoCode(string isoCode)
+    internal static ICurrency? FromIsoCode(string isoCode)
     {
         EnsureCurrencyTable();
-        return CurrencyTable[isoCode];
+        return CurrencyTable!.TryGetValue(isoCode, out var currency) ? currency : null;
     }
 
     private static void InitCurrencyCodeTable()
@@ -63,7 +63,7 @@ internal static class KnownCurrencyTable
                 .Select(culture => new Currency(culture))
                 .Cast<ICurrency>()
                 .Distinct(new CurrencyEqualityComparer())
-                .ToDictionary(currency => currency.CurrencyIsoCode, currency => currency);
+                .ToDictionary(currency => currency.CurrencyIsoCode, currency => currency, StringComparer.OrdinalIgnoreCase);
 
             AddCurrency(new Currency("BitCoin", "BitCoin", "₿", "BTC", 8));
             AddCurrency(Currency.Euro); // International currency not derived from a culture.
@@ -71,11 +71,11 @@ internal static class KnownCurrencyTable
         }
     }
 
-    private static void AddCurrency(ICurrency currency) => CurrencyTable.Add(currency.CurrencyIsoCode, currency);
+    private static void AddCurrency(ICurrency currency) => CurrencyTable?.Add(currency.CurrencyIsoCode, currency);
 
     private sealed class CurrencyEqualityComparer : IEqualityComparer<ICurrency>
     {
-        public bool Equals(ICurrency left, ICurrency right) =>
+        public bool Equals(ICurrency? left, ICurrency? right) =>
             (left is null && right is null) ||
             StringComparer.OrdinalIgnoreCase.Equals(left?.CurrencyIsoCode, right?.CurrencyIsoCode);
 

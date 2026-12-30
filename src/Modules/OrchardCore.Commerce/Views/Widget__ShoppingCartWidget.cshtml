@@ -1,7 +1,11 @@
 <style asp-name="@ResourceNames.ShoppingCartWidget"></style>
 
 <div class="shopping-cart-widget">
-    <a asp-action="Index" asp-controller="ShoppingCart" asp-area="OrchardCore.Commerce" class="shopping-cart-link nav-link d-flex">
+    <a asp-action="Index"
+       asp-controller="ShoppingCart"
+       asp-area="OrchardCore.Commerce"
+       class="shopping-cart-link nav-link d-flex"
+       aria-label="@T["Shopping Cart"]">
         <i class="fa-2x fa-solid fa-cart-shopping text-white"></i>
         @await DisplayAsync(Model.Content)
     </a>

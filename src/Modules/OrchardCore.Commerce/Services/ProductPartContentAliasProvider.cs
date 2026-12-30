@@ -17,7 +17,7 @@ public class ProductPartContentAliasProvider : IContentHandleProvider
 
     public ProductPartContentAliasProvider(ISession session) => _session = session;
 
-    public async Task<string> GetContentItemIdAsync(string handle)
+    public async Task<string?> GetContentItemIdAsync(string handle)
     {
         if (handle.StartsWith("sku:", StringComparison.OrdinalIgnoreCase))
         {

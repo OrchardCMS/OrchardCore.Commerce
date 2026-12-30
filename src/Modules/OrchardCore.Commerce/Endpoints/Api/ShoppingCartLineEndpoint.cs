@@ -1,4 +1,3 @@
-#nullable enable
 using Lombiq.HelpfulLibraries.AspNetCore.Extensions;
 using Lombiq.HelpfulLibraries.OrchardCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
@@ -98,6 +97,11 @@ public static class ShoppingCartLineEndpoint
             return httpContext.ChallengeOrForbidApi();
         }
 
+        if (viewModel.Cart == null)
+        {
+            return TypedResults.NotFound();
+        }
+
         var errored = await shoppingCartService.UpdateAsync(viewModel.Cart, viewModel.Token, shoppingCartId);
         if (string.IsNullOrEmpty(errored))
         {
@@ -132,6 +136,11 @@ public static class ShoppingCartLineEndpoint
         if (!await authorizationService.AuthorizeAsync(httpContext.User, ApiPermissions.CommerceApi))
         {
             return httpContext.ChallengeOrForbidApi();
+        }
+
+        if (viewModel.Line == null)
+        {
+            return TypedResults.NotFound();
         }
 
         var errored = await shoppingCartService.RemoveLineAsync(viewModel.Line, shoppingCartId);

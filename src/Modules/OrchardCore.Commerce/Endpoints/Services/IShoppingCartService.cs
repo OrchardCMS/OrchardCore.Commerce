@@ -15,7 +15,7 @@ public interface IShoppingCartService
     /// </summary>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>A <see cref="ShoppingCartViewModel"/> that contains all the necessary information a shopping cart have.</returns>
-    Task<ShoppingCartViewModel> GetAsync(string shoppingCartId = null);
+    Task<ShoppingCartViewModel?> GetAsync(string? shoppingCartId = null);
 
     /// <summary>
     /// Update shopping cart.
@@ -24,7 +24,7 @@ public interface IShoppingCartService
     /// <param name="token">Shopping cart token.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>The result.</returns>
-    Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string token, string shoppingCartId = null);
+    Task<string> UpdateAsync(ShoppingCartUpdateModel cart, string? token, string? shoppingCartId = null);
 
     /// <summary>
     /// Add shopping cart line.
@@ -33,7 +33,7 @@ public interface IShoppingCartService
     /// <param name="token">Shopping cart token.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>The result.</returns>
-    Task<string> AddItemAsync(ShoppingCartLineUpdateModel line, string token, string shoppingCartId = null);
+    Task<string?> AddItemAsync(ShoppingCartLineUpdateModel? line, string? token, string? shoppingCartId = null);
 
     /// <summary>
     /// Add shopping cart item.
@@ -41,7 +41,7 @@ public interface IShoppingCartService
     /// <param name="shoppingCartItem">Shopping cart item to be added.</param>
     /// <param name="token">Shopping cart token.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
-    Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string token, string shoppingCartId);
+    Task AddItemToCartAsync(ShoppingCartItem shoppingCartItem, string token, string? shoppingCartId);
 
     /// <summary>
     /// Remove shopping cart line.
@@ -49,5 +49,5 @@ public interface IShoppingCartService
     /// <param name="line">Shopping cart line to be added.</param>
     /// <param name="shoppingCartId">Shopping cart Id.</param>
     /// <returns>The result.</returns>
-    Task<string> RemoveLineAsync(ShoppingCartLineUpdateModel line, string shoppingCartId = null);
+    Task<string> RemoveLineAsync(ShoppingCartLineUpdateModel line, string? shoppingCartId = null);
 }

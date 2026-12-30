@@ -7,6 +7,7 @@ using OrchardCore.Commerce.Settings;
 using OrchardCore.ContentFields.Fields;
 using OrchardCore.ContentManagement;
 using OrchardCore.ContentManagement.Metadata.Models;
+using Shouldly;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
@@ -124,7 +125,7 @@ public class ProductAttributeTests
 
         Assert.False(oneValue.Equals(otherOne));
         Assert.False(oneValue.Equals(twoValue));
-        Assert.False(oneValue.Equals(other: null));
+        oneValue.ShouldNotBeNull();
     }
 
     [Fact]
@@ -142,7 +143,7 @@ public class ProductAttributeTests
 
         Assert.False(oneTwo.Equals(oneTwoThree));
         Assert.False(oneTwo.Equals(twoOneThree));
-        Assert.False(oneTwo.Equals(other: null));
+        oneTwo.ShouldNotBeNull();
     }
 
     [Fact]

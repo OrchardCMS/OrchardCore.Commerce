@@ -17,11 +17,11 @@ public interface IAddressField
     /// Gets a name of the field where <see cref="Address"/> should be saved in the user
     /// settings.
     /// </summary>
-    string UserAddressToSave { get; }
+    string? UserAddressToSave { get; }
 }
 
 public class AddressField : ContentField, IAddressField
 {
     public Address Address { get; set; } = new();
-    public string UserAddressToSave { get; set; }
+    public string? UserAddressToSave { get; set; }
 }

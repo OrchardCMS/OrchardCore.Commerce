@@ -13,7 +13,7 @@ public abstract class ProductAttributeFieldSettings : ICopier<ProductAttributeFi
     /// <summary>
     /// Gets or sets the description text to display for this attribute in the product page.
     /// </summary>
-    public string Hint { get; set; }
+    public string? Hint { get; set; }
 
     public void CopyTo(ProductAttributeFieldSettings target) => target.Hint = Hint;
 }
@@ -26,7 +26,7 @@ public abstract class ProductAttributeFieldSettings<T> : ProductAttributeFieldSe
     /// <summary>
     /// Gets or sets the default value associated with this attribute.
     /// </summary>
-    public T DefaultValue { get; set; }
+    public T? DefaultValue { get; set; }
 
     public void CopyTo(ProductAttributeFieldSettings<T> target)
     {
@@ -43,7 +43,7 @@ public class BooleanProductAttributeFieldSettings : ProductAttributeFieldSetting
     /// <summary>
     /// Gets or sets the text associated to the checkbox for this attribute in the product page.
     /// </summary>
-    public string Label { get; set; }
+    public string? Label { get; set; }
 
     public void CopyTo(BooleanProductAttributeFieldSettings target)
     {
@@ -65,7 +65,7 @@ public class NumericProductAttributeFieldSettings : ProductAttributeFieldSetting
     /// <summary>
     /// Gets or sets the hint to display when the input is empty.
     /// </summary>
-    public string Placeholder { get; set; }
+    public string? Placeholder { get; set; }
 
     /// <summary>
     /// Gets or sets the number of digits after the decimal point.
@@ -108,7 +108,7 @@ public class TextProductAttributeFieldSettings
     /// <summary>
     /// Gets or sets the hint to display when the input is empty.
     /// </summary>
-    public string Placeholder { get; set; }
+    public string? Placeholder { get; set; }
 
     /// <summary>
     /// Gets or sets the set of suggested or allowed values.

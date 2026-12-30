@@ -19,8 +19,8 @@ public class SimplePriceStrategy : IPriceSelectionStrategy
 {
     public Amount SelectPrice(IEnumerable<PrioritizedPrice> prices)
     {
-        var priceCollection = prices as ICollection<PrioritizedPrice> ?? prices?.ToList();
-        if (priceCollection?.Count == 0) return Amount.Unspecified;
+        var priceCollection = prices.AsList();
+        if (priceCollection.Count == 0) return Amount.Unspecified;
 
         return priceCollection
             .GroupBy(prioritizedPrice => prioritizedPrice.Priority)

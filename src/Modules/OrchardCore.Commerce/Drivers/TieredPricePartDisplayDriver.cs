@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Localization;
 using Microsoft.Extensions.Options;
 using OrchardCore.Commerce.Models;
+using OrchardCore.Commerce.MoneyDataType;
 using OrchardCore.Commerce.MoneyDataType.Abstractions;
 using OrchardCore.Commerce.Settings;
 using OrchardCore.Commerce.ViewModels;
@@ -120,6 +121,8 @@ public class TieredPricePartDisplayDriver : ContentPartDisplayDriver<TieredPrice
         model.InitializeTiers(
             part.DefaultPrice,
             priceTiers,
-            part.DefaultPrice.Currency.CurrencyIsoCode ?? _currencyOptions.Value.CurrentDisplayCurrency);
+            part.DefaultPrice.Currency.CurrencyIsoCode ??
+            _currencyOptions.Value.CurrentDisplayCurrency ??
+            Currency.UnspecifiedCurrency.CurrencyIsoCode);
     }
 }

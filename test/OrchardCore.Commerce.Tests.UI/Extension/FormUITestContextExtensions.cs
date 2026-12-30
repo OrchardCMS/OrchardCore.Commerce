@@ -13,11 +13,11 @@ public static class FormUITestContextExtensions
     public static Task ClickCheckoutAsync(this UITestContext context) =>
         context.ClickReliablyOnAsync(By.ClassName("checkout"));
 
-    public static async Task FillAddressAsync(this UITestContext context, string prefix, Address address)
+    public static async Task FillAddressAsync(this UITestContext context, string prefix, Address? address)
     {
         if (address is null) return;
 
-        Task FillAsync(string suffix, string value, bool isDropdown = false)
+        Task FillAsync(string suffix, string? value, bool isDropdown = false)
         {
             var by = By.Id(prefix + suffix);
             if (value is null || context.Get(by).GetAttribute("value") == value) return Task.CompletedTask;
@@ -54,7 +54,7 @@ public static class FormUITestContextExtensions
         await FillAsync(nameof(address.Province), address.Province, isDropdown: true);
     }
 
-    public static async Task FillAddressAsync(this UITestContext context, string fieldName, AddressField field)
+    public static async Task FillAddressAsync(this UITestContext context, string fieldName, AddressField? field)
     {
         if (field is null) return;
 
@@ -67,7 +67,7 @@ public static class FormUITestContextExtensions
             field.UserAddressToSave == fieldName);
     }
 
-    public static async Task FillCheckoutFormAsync(this UITestContext context, OrderPart data)
+    public static async Task FillCheckoutFormAsync(this UITestContext context, OrderPart? data)
     {
         if (data is null) return;
 
@@ -78,7 +78,7 @@ public static class FormUITestContextExtensions
             await context.ClickAndFillInWithRetriesAsync(by, text);
         }
 
-        Task FillBooleanFieldAsync(string fieldName, BooleanField field) =>
+        Task FillBooleanFieldAsync(string fieldName, BooleanField? field) =>
             field is null
                 ? Task.CompletedTask
                 : context.SetCheckboxValueAsync(By.Id($"{nameof(OrderPart)}_{fieldName}_{nameof(field.Value)}"), field.Value);

@@ -29,11 +29,11 @@ public class TextProductAttributeProvider : IProductAttributeProvider
     public IProductAttributeValue Parse(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        string[] value) =>
+        string?[] value) =>
             new TextProductAttributeValue(partDefinition.Name + "." + attributeFieldDefinition.Name, value);
 
     public async Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList)
     {
@@ -42,11 +42,11 @@ public class TextProductAttributeProvider : IProductAttributeProvider
         {
             selectedTextAttributes = selectedTextAttributesRaw
                 .Where(keyValuePair => keyValuePair.Value != null)
-                .ToDictionary(pair => pair.Key, pair => pair.Value);
+                .ToDictionary(pair => pair.Key, pair => pair.Value!);
         }
         else
         {
-            selectedAttributes.Add(Text, new Dictionary<string, string>());
+            selectedAttributes.Add(Text, new Dictionary<string, string?>());
         }
 
         var predefinedAttributes = await _productAttributeService
@@ -64,8 +64,8 @@ public class TextProductAttributeProvider : IProductAttributeProvider
             var (attributePartDefinition, attributeFieldDefinition) = _productAttributeService.GetFieldDefinition(
                 type, type.Name + "." + attribute.Name);
 
-            var settings = (TextProductAttributeFieldSettings)attribute.Settings;
-            var predefinedStrings = settings.PredefinedValues.Select(value => value.ToString());
+            var settings = attribute.Settings as TextProductAttributeFieldSettings;
+            var predefinedStrings = settings?.PredefinedValues.SelectWhere(value => value.ToString()) ?? [];
 
             var value = predefinedStrings.First(item => item == selectedTextAttributes[attribute.Name]);
 
@@ -76,8 +76,8 @@ public class TextProductAttributeProvider : IProductAttributeProvider
         }
     }
 
-    public IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
-        new Dictionary<string, IDictionary<string, string>>
+    public IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
+        new Dictionary<string, IDictionary<string, string?>>
         {
             {
                 Text,

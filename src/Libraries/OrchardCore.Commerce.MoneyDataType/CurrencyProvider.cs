@@ -9,16 +9,18 @@ namespace OrchardCore.Commerce.MoneyDataType;
 public class CurrencyProvider : ICurrencyProvider
 {
     public IEnumerable<ICurrency> Currencies =>
-        KnownCurrencyTable.CurrencyTable.Values;
+        KnownCurrencyTable.CurrencyTable?.Values ?? [];
 
     static CurrencyProvider() => KnownCurrencyTable.EnsureCurrencyTable();
 
-    public ICurrency GetCurrency(string isoCode)
+    public ICurrency? GetCurrency(string? isoCode)
     {
         if (isoCode is null) return Currency.UnspecifiedCurrency;
 
-        return KnownCurrencyTable.CurrencyTable.TryGetValue(isoCode, out var value) ? value : null;
+        return KnownCurrencyTable.CurrencyTable?.TryGetValue(isoCode, out var value) == true ? value : null;
     }
 
-    public bool IsKnownCurrency(string isoCode) => isoCode is not null && KnownCurrencyTable.CurrencyTable.ContainsKey(isoCode);
+    public bool IsKnownCurrency(string? isoCode) =>
+        isoCode is not null &&
+        KnownCurrencyTable.CurrencyTable?.ContainsKey(isoCode) == true;
 }

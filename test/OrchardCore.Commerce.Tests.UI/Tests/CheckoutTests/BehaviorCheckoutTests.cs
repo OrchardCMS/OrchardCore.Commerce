@@ -46,7 +46,7 @@ public class BehaviorCheckoutTests : UITestBase
                 const string total = "$10.00";
                 MatchText("#shopping-cart .order-total", total);
 
-                var orderId = context.Driver.Url.RegexMatch(@".*\/success\/(.*)").Groups[1];
+                var orderId = context.Driver.ShouldNotBeNull().Url.RegexMatch(@".*\/success\/(.*)").Groups[1];
                 MatchText(".order-charge-kind", "Dummy Payment");
                 MatchText(".order-charge-amount", total);
                 MatchText(".order-charge-transaction-id", $"{orderId}:0");

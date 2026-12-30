@@ -22,10 +22,10 @@ public class ProductAttributeProvider : IProductAttributeProvider
         nameof(TextProductAttributeField),
     ];
 
-    public IProductAttributeValue CreateFromValue(
+    public IProductAttributeValue? CreateFromValue(
         ContentTypePartDefinition partDefinition,
         ContentPartFieldDefinition attributeFieldDefinition,
-        object value)
+        object? value)
     {
         var attributeFieldTypeName = attributeFieldDefinition.FieldDefinition.Name;
         if (value == null || !_supportedTypeNames.Contains(attributeFieldTypeName)) return null;
@@ -50,24 +50,24 @@ public class ProductAttributeProvider : IProductAttributeProvider
                 JsonValueKind.Array => new TextProductAttributeValue(
                     name,
                     element.EnumerateArray().Select(el => el.GetString())),
-                _ => new TextProductAttributeValue(name, values: (IEnumerable<string>)null), // The cast prevents S3220.
+                _ => new TextProductAttributeValue(name),
             },
             _ => null,
         };
     }
 
-    public IDictionary<string, IDictionary<string, string>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
-        new Dictionary<string, IDictionary<string, string>>();
+    public IDictionary<string, IDictionary<string, string?>> GetSelectedAttributes(ISet<IProductAttributeValue> attributes) =>
+        new Dictionary<string, IDictionary<string, string?>>();
 
     public Task HandleSelectedAttributesAsync(
-        IDictionary<string, IDictionary<string, string>> selectedAttributes,
+        IDictionary<string, IDictionary<string, string?>> selectedAttributes,
         ProductPart productPart,
         IList<IProductAttributeValue> attributesList) => Task.CompletedTask;
 
-    public IProductAttributeValue Parse(
-        ContentTypePartDefinition partDefinition,
-        ContentPartFieldDefinition attributeFieldDefinition,
-        string[] value)
+    public IProductAttributeValue? Parse(
+        ContentTypePartDefinition? partDefinition,
+        ContentPartFieldDefinition? attributeFieldDefinition,
+        string[]? value)
     {
         if (partDefinition?.Name is not { } partTypeName ||
             attributeFieldDefinition?.Name is not { } attributeFieldName ||
@@ -84,14 +84,14 @@ public class ProductAttributeProvider : IProductAttributeProvider
                     name,
                     value?.Contains("true", StringComparer.InvariantCultureIgnoreCase) == true);
             case nameof(NumericProductAttributeField):
-                if (decimal.TryParse(value.FirstOrDefault(), out var decimalValue))
+                if (decimal.TryParse(value?.FirstOrDefault(), out var decimalValue))
                 {
                     return new NumericProductAttributeValue(name, decimalValue);
                 }
 
                 return new NumericProductAttributeValue(name, value: null);
             case nameof(TextProductAttributeField):
-                return new TextProductAttributeValue(name, value);
+                return new TextProductAttributeValue(name, value ?? []);
             default:
                 return null;
         }

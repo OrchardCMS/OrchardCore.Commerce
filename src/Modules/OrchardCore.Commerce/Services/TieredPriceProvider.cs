@@ -39,7 +39,7 @@ public class TieredPriceProvider : IPriceProvider
             .ToList();
     }
 
-    private ShoppingCartItem AddPriceToShoppingCartItem(ShoppingCartItem item, ProductPart productPart)
+    private ShoppingCartItem? AddPriceToShoppingCartItem(ShoppingCartItem item, ProductPart productPart)
     {
         if (!productPart.ContentItem.TryGet<TieredPricePart>(out var tieredPricePart)) return null;
 

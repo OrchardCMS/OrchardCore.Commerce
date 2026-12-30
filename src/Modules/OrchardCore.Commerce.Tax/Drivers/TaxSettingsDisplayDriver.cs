@@ -1,5 +1,3 @@
-#nullable enable
-
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using OrchardCore.Commerce.Tax.Models;

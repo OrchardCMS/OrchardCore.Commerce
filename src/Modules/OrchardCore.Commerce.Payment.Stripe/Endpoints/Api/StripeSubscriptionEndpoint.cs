@@ -39,13 +39,13 @@ public static class StripeSubscriptionEndpoint
 
         // Get price IDs from the shopping cart.
         var shoppingCartViewModel = await shoppingCartService.GetAsync(viewModel.ShoppingCartId);
-        var priceIds = shoppingCartViewModel.Lines.SelectMany(line => line.AdditionalData.GetPriceIds()).ToList();
+        var priceIds = shoppingCartViewModel?.Lines.SelectMany(line => line.AdditionalData.GetPriceIds()).ToList() ?? [];
         viewModel.PriceIds.AddRange(priceIds);
 
         // Create customer if it doesn't exist.
         if (string.IsNullOrEmpty(viewModel.CustomerId))
         {
-            var orderPart = viewModel.OrderPart;
+            var orderPart = viewModel.OrderPart ?? new();
             var shippingAddress = orderPart.ShippingAddress.Address;
             var billingAddress = orderPart.BillingAddress.Address;
             var options = new CustomerCreateOptions

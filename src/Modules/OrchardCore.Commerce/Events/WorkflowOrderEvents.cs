@@ -14,6 +14,6 @@ public class WorkflowOrderEvents : IOrderEvents
     public WorkflowOrderEvents(IWorkflowManager workflowManager) =>
         _workflowManager = workflowManager;
 
-    public Task OrderedAsync(ContentItem order, string shoppingCartId) =>
+    public Task OrderedAsync(ContentItem order, string? shoppingCartId) =>
         _workflowManager.TriggerContentItemEventAsync<OrderCreatedEvent>(order);
 }

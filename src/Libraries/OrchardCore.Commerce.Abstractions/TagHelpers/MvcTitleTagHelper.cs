@@ -17,7 +17,7 @@ public class MvcTitleTagHelper : TagHelper
     private readonly IDisplayHelper _displayHelper;
 
     [HtmlAttributeName("text")]
-    public IHtmlContent Text { get; set; }
+    public IHtmlContent? Text { get; set; }
     public MvcTitleTagHelper(IContentItemDisplayManager contentItemDisplayManager, IDisplayHelper displayHelper)
     {
         _contentItemDisplayManager = contentItemDisplayManager;
@@ -27,7 +27,12 @@ public class MvcTitleTagHelper : TagHelper
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
         var stringBuilder = new StringBuilder();
-        await using (var writer = new StringWriter(stringBuilder)) Text.WriteTo(writer, NullHtmlEncoder.Default);
+
+        if (Text != null)
+        {
+            await using var writer = new StringWriter(stringBuilder);
+            Text.WriteTo(writer, NullHtmlEncoder.Default);
+        }
 
         var header = new ContentItem { ContentType = MvcTitle, DisplayText = stringBuilder.ToString() };
         var shape = await _contentItemDisplayManager.BuildDisplayAsync(header, updater: null);

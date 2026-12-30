@@ -10,5 +10,5 @@ public interface ICurrencySelector
     /// <summary>
     /// Gets the current currency used for displaying prices to the customer.
     /// </summary>
-    public ICurrency CurrentDisplayCurrency { get; }
+    public ICurrency? CurrentDisplayCurrency { get; }
 }

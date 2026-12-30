@@ -18,7 +18,7 @@ public class InventoryOrderEvents : IOrderEvents
         _shoppingCartHelpers = shoppingCartHelpers;
     }
 
-    public async Task OrderedAsync(ContentItem order, string shoppingCartId)
+    public async Task OrderedAsync(ContentItem order, string? shoppingCartId)
     {
         var cart = await _shoppingCartHelpers.RetrieveAsync(shoppingCartId);
 

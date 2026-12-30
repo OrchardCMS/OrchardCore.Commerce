@@ -1,5 +1,3 @@
-#nullable enable
-
 using OrchardCore.Commerce.Models;
 using System;
 using System.Collections.Generic;
