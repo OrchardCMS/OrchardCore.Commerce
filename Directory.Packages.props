@@ -8,7 +8,7 @@
     <OrchardCoreVersion>3.0.1</OrchardCoreVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="AngleSharp" Version="1.11.1" />
+    <PackageVersion Include="AngleSharp" Version="1.11.3" />
     <PackageVersion Include="GraphQL.MicrosoftDI" Version="8.8.5" />
     <PackageVersion Include="GraphQL.SystemTextJson" Version="8.8.5" />
     <PackageVersion Include="HtmlSanitizer" Version="9.2.1039" />
@@ -48,7 +48,7 @@
     <PackageVersion Include="OrchardCore.Templates" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Title" Version="$(OrchardCoreVersion)" />
     <PackageVersion Include="OrchardCore.Workflows.Abstractions" Version="$(OrchardCoreVersion)" />
-    <PackageVersion Include="Refit.Reflection" Version="17.1.0" />
+    <PackageVersion Include="Refit.Reflection" Version="18.1.0" />
     <PackageVersion Include="Shouldly" Version="4.3.0" />
     <PackageVersion Include="Stripe.net" Version="51.2.0" />
     <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
